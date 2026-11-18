@@ -5,6 +5,7 @@ import 'package:alchemist/alchemist.dart';
 import 'package:ascend/ui/components/angled_card.dart';
 import 'package:ascend/ui/components/ascend_button.dart';
 import 'package:ascend/ui/components/ascend_chip.dart';
+import 'package:ascend/ui/components/ascend_tag.dart';
 import 'package:ascend/ui/components/empty_state.dart';
 import 'package:ascend/ui/components/number_stepper.dart';
 import 'package:ascend/ui/components/stat_tile.dart';
@@ -164,6 +165,69 @@ void main() {
             title: 'Progreso',
             message: 'Disponible en v0.5',
           ),
+        ),
+        width: 280,
+      ),
+    ),
+  );
+
+  goldenTest(
+    'AscendChip compacta en claro y oscuro',
+    fileName: 'ascend_chip_dense',
+    builder: () => GoldenTestGroup(
+      columns: 2,
+      children: themedScenarios(
+        'filtros',
+        (_) => Wrap(
+          spacing: 8,
+          children: [
+            AscendChip(
+              dense: true,
+              showDropdown: true,
+              label: 'Músculo (2)',
+              selected: true,
+              onSelected: (_) {},
+            ),
+            AscendChip(
+              dense: true,
+              showDropdown: true,
+              label: 'Equipo',
+              selected: false,
+              onSelected: (_) {},
+            ),
+            AscendChip(
+              dense: true,
+              label: 'Ocultos',
+              selected: false,
+              onSelected: (_) {},
+            ),
+          ],
+        ),
+        width: 320,
+      ),
+    ),
+  );
+
+  goldenTest(
+    'AscendTag en claro y oscuro',
+    fileName: 'ascend_tag',
+    builder: () => GoldenTestGroup(
+      columns: 2,
+      children: themedScenarios(
+        'tonos',
+        (_) => const Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            AscendTag(label: 'Pecho'),
+            AscendTag(label: 'Mancuernas'),
+            AscendTag(label: 'Propio', tone: AscendTagTone.accent),
+            AscendTag(
+              label: 'Oculto',
+              tone: AscendTagTone.muted,
+              icon: Icons.visibility_off_outlined,
+            ),
+          ],
         ),
         width: 280,
       ),

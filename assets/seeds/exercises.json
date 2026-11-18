@@ -1,0 +1,3855 @@
+{
+  "version": 2,
+  "_comment": "Biblioteca precargada (RF-02), redactada para Ascend. Los id son UUID v7 fijos: no cambiarlos nunca (el seed es idempotente por id). Para añadir o corregir ejercicios, sube 'version'.",
+  "muscles": [
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000001",
+      "code": "chest",
+      "name": "Pecho",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000002",
+      "code": "lats",
+      "name": "Espalda dorsal",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000003",
+      "code": "traps",
+      "name": "Trapecio",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000004",
+      "code": "front_delt",
+      "name": "Deltoide anterior",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000005",
+      "code": "side_delt",
+      "name": "Deltoide lateral",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000006",
+      "code": "rear_delt",
+      "name": "Deltoide posterior",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000007",
+      "code": "biceps",
+      "name": "Bíceps",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000008",
+      "code": "triceps",
+      "name": "Tríceps",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-000000000009",
+      "code": "forearms",
+      "name": "Antebrazo",
+      "region": "upper"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000a",
+      "code": "quads",
+      "name": "Cuádriceps",
+      "region": "lower"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000b",
+      "code": "hamstrings",
+      "name": "Isquiotibiales",
+      "region": "lower"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000c",
+      "code": "glutes",
+      "name": "Glúteos",
+      "region": "lower"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000d",
+      "code": "adductors",
+      "name": "Aductores",
+      "region": "lower"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000e",
+      "code": "calves",
+      "name": "Gemelos",
+      "region": "lower"
+    },
+    {
+      "id": "01a1e6cd-a800-7000-8000-00000000000f",
+      "code": "core",
+      "name": "Core",
+      "region": "core"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000001",
+      "name": "Press de banca con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000002",
+      "name": "Press de banca inclinado con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000003",
+      "name": "Press de banca declinado con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000004",
+      "name": "Press de banca con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000005",
+      "name": "Press inclinado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000006",
+      "name": "Press declinado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000007",
+      "name": "Press de pecho en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000008",
+      "name": "Press inclinado en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000009",
+      "name": "Press de banca en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000a",
+      "name": "Aperturas con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000b",
+      "name": "Aperturas inclinadas con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000c",
+      "name": "Aperturas en máquina (pec deck)",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000d",
+      "name": "Cruce de poleas",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000e",
+      "name": "Cruce de poleas de abajo hacia arriba",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000000f",
+      "name": "Fondos en paralelas",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000010",
+      "name": "Flexiones",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000011",
+      "name": "Pullover con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "lats",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000012",
+      "name": "Dominadas",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000013",
+      "name": "Dominadas supinas",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000014",
+      "name": "Dominadas asistidas en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000015",
+      "name": "Jalón al pecho",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000016",
+      "name": "Jalón al pecho con agarre estrecho",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000017",
+      "name": "Jalón a una mano en polea",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000018",
+      "name": "Remo con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000019",
+      "name": "Remo Pendlay",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001a",
+      "name": "Remo con mancuerna a una mano",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001b",
+      "name": "Remo en polea baja",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001c",
+      "name": "Remo en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001d",
+      "name": "Remo en barra T",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001e",
+      "name": "Remo con pecho apoyado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000001f",
+      "name": "Remo invertido",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps",
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000020",
+      "name": "Pullover en polea alta",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000021",
+      "name": "Encogimientos con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000022",
+      "name": "Encogimientos con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000023",
+      "name": "Remo al mentón",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": [
+        "traps",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000024",
+      "name": "Press militar con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000025",
+      "name": "Press de hombros con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000026",
+      "name": "Press Arnold",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000027",
+      "name": "Press de hombros en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000028",
+      "name": "Press landmine",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "chest",
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000029",
+      "name": "Elevaciones laterales con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002a",
+      "name": "Elevaciones laterales en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002b",
+      "name": "Elevaciones laterales en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002c",
+      "name": "Elevaciones frontales con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002d",
+      "name": "Elevaciones frontales con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002e",
+      "name": "Pájaros con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000002f",
+      "name": "Aperturas inversas en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000030",
+      "name": "Pájaros en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000031",
+      "name": "Face pull en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000032",
+      "name": "Curl con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000033",
+      "name": "Curl con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000034",
+      "name": "Curl con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000035",
+      "name": "Curl martillo",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000036",
+      "name": "Curl inclinado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000037",
+      "name": "Curl concentrado",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000038",
+      "name": "Curl predicador con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000039",
+      "name": "Curl predicador en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003a",
+      "name": "Curl en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003b",
+      "name": "Curl bayesiano en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003c",
+      "name": "Curl araña con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003d",
+      "name": "Press francés con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003e",
+      "name": "Extensión de tríceps en polea con cuerda",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000003f",
+      "name": "Extensión de tríceps en polea con barra",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000040",
+      "name": "Extensión de tríceps sobre la cabeza en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000041",
+      "name": "Extensión de tríceps sobre la cabeza con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000042",
+      "name": "Patada de tríceps con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000043",
+      "name": "Extensión de tríceps en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000044",
+      "name": "Press de banca con agarre cerrado",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000045",
+      "name": "Fondos en banco",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000046",
+      "name": "Fondos en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000047",
+      "name": "Curl de muñeca con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000048",
+      "name": "Curl de muñeca inverso con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000049",
+      "name": "Curl inverso con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004a",
+      "name": "Paseo del granjero",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "traps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004b",
+      "name": "Sentadilla con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004c",
+      "name": "Sentadilla frontal",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004d",
+      "name": "Sentadilla goblet con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004e",
+      "name": "Sentadilla goblet con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000004f",
+      "name": "Sentadilla en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000050",
+      "name": "Sentadilla hack",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000051",
+      "name": "Sentadilla pendular",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000052",
+      "name": "Sentadilla con peso corporal",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000053",
+      "name": "Prensa de piernas",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000054",
+      "name": "Prensa de piernas a una pierna",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000055",
+      "name": "Extensión de cuádriceps",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000056",
+      "name": "Sissy squat",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000057",
+      "name": "Zancadas con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000058",
+      "name": "Zancadas caminando",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000059",
+      "name": "Zancadas hacia atrás con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005a",
+      "name": "Sentadilla búlgara",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005b",
+      "name": "Subidas al cajón",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005c",
+      "name": "Peso muerto convencional",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "quads",
+        "traps",
+        "lats",
+        "forearms",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005d",
+      "name": "Peso muerto sumo",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes",
+        "quads"
+      ],
+      "secondary": [
+        "hamstrings",
+        "adductors",
+        "traps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005e",
+      "name": "Peso muerto con barra hexagonal",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads",
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "traps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000005f",
+      "name": "Peso muerto rumano con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "forearms",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000060",
+      "name": "Peso muerto rumano con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000061",
+      "name": "Peso muerto a una pierna con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000062",
+      "name": "Buenos días con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000063",
+      "name": "Curl femoral tumbado",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "calves"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000064",
+      "name": "Curl femoral sentado",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000065",
+      "name": "Curl femoral de pie a una pierna",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000066",
+      "name": "Curl nórdico",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000067",
+      "name": "Hip thrust con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000068",
+      "name": "Hip thrust en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000069",
+      "name": "Puente de glúteos",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006a",
+      "name": "Patada de glúteo en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006b",
+      "name": "Abducción de cadera en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006c",
+      "name": "Swing con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006d",
+      "name": "Hiperextensiones",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006e",
+      "name": "Pull-through en polea",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000006f",
+      "name": "Aducción de cadera en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000070",
+      "name": "Aducción en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000071",
+      "name": "Plancha de Copenhague",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000072",
+      "name": "Elevación de talones de pie en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000073",
+      "name": "Elevación de talones sentado",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000074",
+      "name": "Elevación de talones en prensa",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000075",
+      "name": "Elevación de talones a una pierna con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000076",
+      "name": "Plancha",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000077",
+      "name": "Plancha lateral",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000078",
+      "name": "Crunch abdominal",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000079",
+      "name": "Crunch en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007a",
+      "name": "Elevación de piernas colgado",
+      "equipment": "pullup_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007b",
+      "name": "Elevación de rodillas en paralelas",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007c",
+      "name": "Rueda abdominal",
+      "equipment": "other",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "lats"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007d",
+      "name": "Pallof press en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007e",
+      "name": "Leñador en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000007f",
+      "name": "Giros rusos",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000080",
+      "name": "Dead bug",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000081",
+      "name": "Press con kettlebell a una mano",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000082",
+      "name": "Levantamiento turco con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "front_delt",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000083",
+      "name": "Remo con kettlebell a una mano",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000084",
+      "name": "Face pull con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000085",
+      "name": "Separación de banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000086",
+      "name": "Remo con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000087",
+      "name": "Curl con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000088",
+      "name": "Extensión de tríceps con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000089",
+      "name": "Press inclinado en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008a",
+      "name": "Press declinado en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008b",
+      "name": "Press de pecho de pie en polea",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008c",
+      "name": "Press de pecho a una mano en polea",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008d",
+      "name": "Aperturas declinadas con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008e",
+      "name": "Cruce de poleas de arriba hacia abajo",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000008f",
+      "name": "Aperturas a una mano en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000090",
+      "name": "Flexiones inclinadas",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000091",
+      "name": "Flexiones declinadas",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "front_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000092",
+      "name": "Flexiones con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000093",
+      "name": "Press de suelo con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000094",
+      "name": "Press con mancuernas juntas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000095",
+      "name": "Fondos asistidos en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000096",
+      "name": "Press de pecho con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "chest"
+      ],
+      "secondary": [
+        "triceps",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000097",
+      "name": "Dominadas con agarre neutro",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000098",
+      "name": "Dominadas con lastre",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000099",
+      "name": "Dominadas asistidas con banda elástica",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009a",
+      "name": "Jalón al pecho con agarre neutro",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009b",
+      "name": "Jalón al pecho con agarre supino",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009c",
+      "name": "Jalón en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "rear_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009d",
+      "name": "Jalón con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009e",
+      "name": "Remo en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000009f",
+      "name": "Remo Seal con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "traps",
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a0",
+      "name": "Remo Kroc con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a1",
+      "name": "Remo a una mano en polea baja",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a2",
+      "name": "Remo a una mano en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a3",
+      "name": "Remo con barra y agarre supino",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "biceps",
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a4",
+      "name": "Remo Meadows",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "lats"
+      ],
+      "secondary": [
+        "rear_delt",
+        "biceps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a5",
+      "name": "Pullover en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "lats"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a6",
+      "name": "Remo alto en polea con cuerda",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a7",
+      "name": "Extensión lumbar en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "glutes",
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a8",
+      "name": "Superman",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000a9",
+      "name": "Encogimientos en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000aa",
+      "name": "Encogimientos en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ab",
+      "name": "Encogimientos en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ac",
+      "name": "Remo al mentón en polea",
+      "equipment": "cable",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": [
+        "traps",
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ad",
+      "name": "Elevación en Y en banco inclinado",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "traps"
+      ],
+      "secondary": [
+        "rear_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ae",
+      "name": "Press militar en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000af",
+      "name": "Press de hombros sentado con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b0",
+      "name": "Press de hombros a una mano con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b1",
+      "name": "Press de hombros con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b2",
+      "name": "Push press con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps",
+        "quads",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b3",
+      "name": "Press Z con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "side_delt",
+        "triceps",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b4",
+      "name": "Flexiones en pica",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "triceps",
+        "side_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b5",
+      "name": "Flexiones en pino contra la pared",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "triceps",
+        "side_delt",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b6",
+      "name": "Elevaciones laterales sentado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b7",
+      "name": "Elevación lateral inclinada con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b8",
+      "name": "Elevaciones laterales con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "side_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000b9",
+      "name": "Elevaciones frontales en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ba",
+      "name": "Elevaciones frontales con disco",
+      "equipment": "other",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000bb",
+      "name": "Pájaros en banco inclinado con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": [
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000bc",
+      "name": "Pájaro a una mano en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "rear_delt"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000bd",
+      "name": "Curl martillo en polea con cuerda",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000be",
+      "name": "Curl de arrastre con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000bf",
+      "name": "Curl Zottman",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c0",
+      "name": "Curl predicador con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c1",
+      "name": "Curl doble en polea alta",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c2",
+      "name": "Curl de bíceps en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c3",
+      "name": "Curl con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c4",
+      "name": "Curl martillo cruzado",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c5",
+      "name": "Curl con barra y agarre ancho",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c6",
+      "name": "Dominadas supinas con agarre estrecho",
+      "equipment": "pullup_bar",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "biceps"
+      ],
+      "secondary": [
+        "lats",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c7",
+      "name": "Press francés con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c8",
+      "name": "Press francés con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000c9",
+      "name": "Press JM con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ca",
+      "name": "Press cerrado en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000cb",
+      "name": "Extensión de tríceps a una mano en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000cc",
+      "name": "Extensión de tríceps en polea con agarre inverso",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000cd",
+      "name": "Extensión de tríceps sobre la cabeza con barra Z",
+      "equipment": "ez_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ce",
+      "name": "Patada de tríceps en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000cf",
+      "name": "Fondos de tríceps en paralelas",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d0",
+      "name": "Flexiones diamante",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "triceps"
+      ],
+      "secondary": [
+        "chest",
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d1",
+      "name": "Curl de muñeca con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d2",
+      "name": "Curl de muñeca en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d3",
+      "name": "Curl inverso con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "biceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d4",
+      "name": "Rodillo de muñeca",
+      "equipment": "other",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d5",
+      "name": "Colgarse de la barra",
+      "equipment": "pullup_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "lats"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d6",
+      "name": "Pinza con discos",
+      "equipment": "other",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d7",
+      "name": "Sentadilla con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d8",
+      "name": "Sentadilla con barra de seguridad",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000d9",
+      "name": "Sentadilla al cajón con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000da",
+      "name": "Sentadilla con pausa",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000db",
+      "name": "Sentadilla Zercher",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000dc",
+      "name": "Sentadilla frontal con kettlebells",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000dd",
+      "name": "Sentadilla búlgara en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000de",
+      "name": "Sentadilla búlgara con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000df",
+      "name": "Zancadas en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e0",
+      "name": "Zancadas laterales con mancuernas",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "adductors",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e1",
+      "name": "Prensa de piernas horizontal",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e2",
+      "name": "Sentadilla con cinturón en máquina",
+      "equipment": "machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e3",
+      "name": "Extensión de cuádriceps a una pierna",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e4",
+      "name": "Sentadilla a una pierna (pistol)",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e5",
+      "name": "Sentadilla con salto",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes",
+        "calves"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e6",
+      "name": "Subidas al cajón con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e7",
+      "name": "Sentadilla con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e8",
+      "name": "Sentadilla isométrica en pared",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000e9",
+      "name": "Thruster con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "quads"
+      ],
+      "secondary": [
+        "front_delt",
+        "glutes",
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ea",
+      "name": "Peso muerto rumano en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000eb",
+      "name": "Peso muerto rumano con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ec",
+      "name": "Peso muerto rumano a una pierna con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ed",
+      "name": "Peso muerto con piernas rígidas",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ee",
+      "name": "Peso muerto con déficit",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondary": [
+        "quads",
+        "traps",
+        "forearms",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ef",
+      "name": "Curl femoral con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f0",
+      "name": "Curl femoral con fitball",
+      "equipment": "other",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f1",
+      "name": "Curl femoral deslizante",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "hamstrings"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f2",
+      "name": "Hip thrust con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f3",
+      "name": "Hip thrust a una pierna",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f4",
+      "name": "Hip thrust en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f5",
+      "name": "Puente de glúteos con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f6",
+      "name": "Puente de glúteos con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f7",
+      "name": "Puente de glúteos en rana",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "adductors"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f8",
+      "name": "Patada de glúteo en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000f9",
+      "name": "Patada de glúteo en cuadrupedia",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000fa",
+      "name": "Abducción de cadera con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000fb",
+      "name": "Abducción de cadera en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000fc",
+      "name": "Paso lateral con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000fd",
+      "name": "Hiperextensiones con peso",
+      "equipment": "other",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000fe",
+      "name": "Peso muerto desde bloques",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "traps",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-0000000000ff",
+      "name": "Peso muerto con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "quads"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000100",
+      "name": "Peso muerto con banda elástica",
+      "equipment": "band",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000101",
+      "name": "Swing con kettlebell a una mano",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000102",
+      "name": "Cargada de potencia con barra",
+      "equipment": "barbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "quads",
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000103",
+      "name": "Sentadilla sumo con mancuerna",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "quads",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000104",
+      "name": "Sentadilla sumo con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "quads",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000105",
+      "name": "Aducción con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000106",
+      "name": "Sentadilla cosaca",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "adductors"
+      ],
+      "secondary": [
+        "quads",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000107",
+      "name": "Elevación de talones en máquina Smith",
+      "equipment": "smith_machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000108",
+      "name": "Elevación de talones con barra",
+      "equipment": "barbell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000109",
+      "name": "Elevación de talones con peso corporal",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010a",
+      "name": "Elevación de talones en sentadilla hack",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010b",
+      "name": "Elevación de talones tipo burro",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "calves"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010c",
+      "name": "Crunch en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010d",
+      "name": "Crunch inverso",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010e",
+      "name": "Crunch en banco declinado",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000010f",
+      "name": "Crunch bicicleta",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000110",
+      "name": "Abdominales completos",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000111",
+      "name": "Elevación de piernas tumbado",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000112",
+      "name": "Elevación de rodillas colgado",
+      "equipment": "pullup_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000113",
+      "name": "Pies a la barra",
+      "equipment": "pullup_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "lats",
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000114",
+      "name": "Limpiaparabrisas colgado",
+      "equipment": "pullup_bar",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "forearms"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000115",
+      "name": "Plancha con toque de hombro",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "front_delt"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000116",
+      "name": "Escaladores",
+      "equipment": "bodyweight",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "front_delt",
+        "quads"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000117",
+      "name": "Posición hueca",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000118",
+      "name": "Pájaro-perro",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000119",
+      "name": "Pallof press con banda elástica",
+      "equipment": "band",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011a",
+      "name": "Leñador inverso en polea",
+      "equipment": "cable",
+      "mechanics": "isolation",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011b",
+      "name": "Paseo de maleta",
+      "equipment": "dumbbell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "forearms",
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011c",
+      "name": "Rotación de tronco en máquina",
+      "equipment": "machine",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": []
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011d",
+      "name": "L-sit en paralelas",
+      "equipment": "bodyweight",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "triceps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011e",
+      "name": "Molino con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "core"
+      ],
+      "secondary": [
+        "front_delt",
+        "glutes"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-00000000011f",
+      "name": "Cargada con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "hamstrings",
+        "traps",
+        "quads"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000120",
+      "name": "Arrancada con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": true,
+      "primary": [
+        "glutes"
+      ],
+      "secondary": [
+        "front_delt",
+        "hamstrings",
+        "traps"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000121",
+      "name": "Halo con kettlebell",
+      "equipment": "kettlebell",
+      "mechanics": "isolation",
+      "unilateral": false,
+      "primary": [
+        "front_delt"
+      ],
+      "secondary": [
+        "core"
+      ]
+    },
+    {
+      "id": "01a1e6cd-a800-7001-8000-000000000122",
+      "name": "Paseo del granjero con kettlebells",
+      "equipment": "kettlebell",
+      "mechanics": "compound",
+      "unilateral": false,
+      "primary": [
+        "forearms"
+      ],
+      "secondary": [
+        "traps",
+        "core"
+      ]
+    }
+  ]
+}

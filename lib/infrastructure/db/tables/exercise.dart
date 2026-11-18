@@ -15,6 +15,9 @@ class MuscleGroups extends Table with SyncColumns {
   TextColumn get name => text()();
   TextColumn get region => text().nullable()();
 
+  /// Orden de presentación (anatómico). v2.
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -33,6 +36,13 @@ class Exercises extends Table with SyncColumns {
   )();
   BoolColumn get isUnilateral => boolean().withDefault(const Constant(false))();
   BoolColumn get isCustom => boolean().withDefault(const Constant(false))();
+
+  /// Oculto (seed) o archivado (propio): no aparece en la biblioteca ni al
+  /// elegir ejercicios, pero sus series históricas se conservan. v2.
+  DateTimeColumn get archivedAt => dateTime().nullable()();
+
+  /// Notas de técnica escritas por el usuario (solo ejercicios propios). v3.
+  TextColumn get techniqueNotes => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};

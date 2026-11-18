@@ -1,6 +1,8 @@
 import 'package:ascend/app/app_config.dart';
 import 'package:ascend/features/diagnostics/design_system_screen.dart';
 import 'package:ascend/features/diagnostics/diagnostics_screen.dart';
+import 'package:ascend/features/exercises/exercise_form_screen.dart';
+import 'package:ascend/features/exercises/exercise_library_screen.dart';
 import 'package:ascend/features/history/history_screen.dart';
 import 'package:ascend/features/levels/level_gallery_screen.dart';
 import 'package:ascend/features/profile/profile_screen.dart';
@@ -15,6 +17,9 @@ import 'package:go_router/go_router.dart';
 abstract final class AppRoutes {
   static const today = '/today';
   static const train = '/train';
+  static const exercises = '/train/exercises';
+  static const exerciseNew = '/train/exercises/new';
+  static String exerciseDetail(String id) => '/train/exercises/$id';
   static const history = '/history';
   static const progress = '/progress';
   static const profile = '/profile';
@@ -55,6 +60,25 @@ GoRouter buildRouter(AppConfig config, {String? initialLocation}) {
               GoRoute(
                 path: AppRoutes.train,
                 builder: (_, _) => const TrainScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'exercises',
+                    builder: (_, _) => const ExerciseLibraryScreen(),
+                    routes: [
+                      // «new» va antes que «:id» para que no se confundan.
+                      GoRoute(
+                        path: 'new',
+                        builder: (_, _) => const ExerciseFormScreen(),
+                      ),
+                      GoRoute(
+                        path: ':id',
+                        builder: (_, state) => ExerciseFormScreen(
+                          exerciseId: state.pathParameters['id'],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

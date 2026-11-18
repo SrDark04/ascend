@@ -79,6 +79,33 @@ void main() {
     });
   });
 
+  testWidgets('la ficha compacta mantiene 48 dp de zona táctil', (t) async {
+    final handle = t.ensureSemantics();
+    var taps = 0;
+    await t.pumpApp(
+      Scaffold(
+        body: Center(
+          child: AscendChip(
+            label: 'Equipo',
+            dense: true,
+            showDropdown: true,
+            selected: false,
+            onSelected: (_) => taps++,
+          ),
+        ),
+      ),
+    );
+    final size = t.getSize(find.byType(AscendChip));
+    expect(size.height, greaterThanOrEqualTo(48));
+    expect(find.byIcon(Icons.arrow_drop_down), findsOneWidget);
+    // Un toque en el margen transparente (fuera de lo visible) también vale.
+    final rect = t.getRect(find.byType(AscendChip));
+    await t.tapAt(Offset(rect.center.dx, rect.top + 2));
+    expect(taps, 1);
+    await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+    handle.dispose();
+  });
+
   group('StatTile', () {
     testWidgets('se lee como una sola frase', (t) async {
       final handle = t.ensureSemantics();

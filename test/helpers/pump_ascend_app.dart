@@ -2,10 +2,13 @@ import 'package:ascend/app/app.dart';
 import 'package:ascend/app/app_config.dart';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
+import 'package:ascend/features/exercises/exercise_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'exercise_seed.dart';
+import 'fake_exercise_repository.dart';
 import 'fakes.dart';
 
 /// Dependencias falsas de la app completa, accesibles desde la prueba.
@@ -15,6 +18,10 @@ class AppFakes {
   final sharer = FakeFileSharer();
   final clock = FixedClock(DateTime(2026, 11, 10, 18));
   final database = FakeDatabaseDiagnostics();
+  final seedSource = FileExerciseSeedSource();
+  final guideSource = FileExerciseGuideSource();
+
+  final exercises = FakeExerciseRepository();
 }
 
 extension PumpAscendApp on WidgetTester {
@@ -23,11 +30,21 @@ extension PumpAscendApp on WidgetTester {
     AppConfig config = AppConfig.dev,
     AppFakes? fakes,
     double textScale = 1,
+    bool disableAnimations = true,
   }) async {
     final f = fakes ?? AppFakes();
+    // Las ilustraciones animan en bucle: sin esto, pumpAndSettle no acaba.
+    if (disableAnimations) {
+      platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(platformDispatcher.clearAccessibilityFeaturesTestValue);
+    }
     await pumpWidget(
       MediaQuery(
-        data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+        data: MediaQueryData(
+          textScaler: TextScaler.linear(textScale),
+          disableAnimations: disableAnimations,
+        ),
         child: ProviderScope(
           overrides: [
             appConfigProvider.overrideWithValue(config),
@@ -36,6 +53,9 @@ extension PumpAscendApp on WidgetTester {
             logStoreProvider.overrideWithValue(f.log),
             fileSharerProvider.overrideWithValue(f.sharer),
             databaseDiagnosticsProvider.overrideWithValue(f.database),
+            exerciseRepositoryProvider.overrideWithValue(f.exercises),
+            exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
+            exerciseGuideSourceProvider.overrideWithValue(f.guideSource),
             settingsRepositoryProvider.overrideWithValue(f.settings),
           ],
           child: const AscendApp(),

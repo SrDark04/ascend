@@ -36,6 +36,8 @@ flutter:
 
   assets:
     - assets/images/streak/
+    - assets/seeds/
+    - assets/guides/
     - assets/fonts/BarlowCondensed/OFL.txt
     - assets/fonts/IBMPlexSans/OFL.txt
     - assets/fonts/IBMPlexMono/OFL.txt

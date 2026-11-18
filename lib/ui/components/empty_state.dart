@@ -9,11 +9,15 @@ class EmptyState extends StatelessWidget {
     required this.title,
     required this.message,
     super.key,
+    this.action,
   });
 
   final IconData icon;
   final String title;
   final String message;
+
+  /// Acción opcional bajo el mensaje (p. ej. un botón).
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -22,29 +26,38 @@ class EmptyState extends StatelessWidget {
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AscendSpacing.xl),
-        child: MergeSemantics(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ExcludeSemantics(
-                child: Icon(icon, size: 56, color: colors.primaryText),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            MergeSemantics(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(icon, size: 56, color: colors.primaryText),
+                  ),
+                  const SizedBox(height: AscendSpacing.lg),
+                  Text(
+                    title.toUpperCase(),
+                    style: theme.textTheme.headlineMedium,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: AscendSpacing.sm),
+                  Text(
+                    message,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: colors.textMuted,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
-              const SizedBox(height: AscendSpacing.lg),
-              Text(
-                title.toUpperCase(),
-                style: theme.textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: AscendSpacing.sm),
-              Text(
-                message,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: colors.textMuted,
-                ),
-                textAlign: TextAlign.center,
-              ),
+            ),
+            if (action != null) ...[
+              const SizedBox(height: AscendSpacing.xl),
+              action!,
             ],
-          ),
+          ],
         ),
       ),
     );

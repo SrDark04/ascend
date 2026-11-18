@@ -14,6 +14,8 @@ class AscendChip extends StatelessWidget {
     required this.onSelected,
     super.key,
     this.semanticLabel,
+    this.dense = false,
+    this.showDropdown = false,
   });
 
   final String label;
@@ -24,6 +26,19 @@ class AscendChip extends StatelessWidget {
 
   /// Texto para el lector de pantalla si [label] es ambiguo (p. ej. «5+»).
   final String? semanticLabel;
+
+  /// Ancho máximo de una ficha.
+  static const maxWidth = 360.0;
+
+  /// Altura visible de la ficha compacta. La zona táctil sigue siendo de
+  /// 48 dp (se amplía con margen transparente).
+  static const denseHeight = 34.0;
+
+  /// Compacta: para barras de filtros.
+  final bool dense;
+
+  /// Muestra ▾: la ficha abre una hoja de opciones.
+  final bool showDropdown;
 
   @override
   Widget build(BuildContext context) {
@@ -38,53 +53,86 @@ class AscendChip extends StatelessWidget {
       borderRadius: BorderRadius.all(Radius.circular(AscendShapes.radius)),
     );
 
+    final onTap = enabled
+        ? () {
+            unawaited(HapticFeedback.selectionClick());
+            onSelected!(!selected);
+          }
+        : null;
+
+    final visual = Opacity(
+      opacity: enabled ? 1 : 0.4,
+      child: Material(
+        color: bg,
+        shape: shape.copyWith(side: BorderSide(color: borderColor)),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            // maxWidth acota el ancho también en listas horizontales
+            // (ancho infinito), para que el texto pueda partirse.
+            constraints: BoxConstraints(
+              minWidth: dense ? 0 : AscendShapes.minTouch,
+              minHeight: dense ? denseHeight : AscendShapes.minTouch,
+              maxWidth: AscendChip.maxWidth,
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: dense ? AscendSpacing.md - 2 : AscendSpacing.md,
+              ),
+              // El texto es Flexible: con letra grande (1.3×) se parte en
+              // varias líneas en lugar de desbordarse.
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (selected) ...[
+                    Icon(Icons.check, size: 16, color: fg),
+                    const SizedBox(width: AscendSpacing.xs),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style:
+                          (dense
+                                  ? theme.textTheme.labelMedium
+                                  : theme.textTheme.labelLarge)
+                              ?.copyWith(color: fg),
+                    ),
+                  ),
+                  if (showDropdown) ...[
+                    const SizedBox(width: 2),
+                    Icon(Icons.arrow_drop_down, size: 18, color: fg),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
     return Semantics(
       button: true,
       selected: selected,
       enabled: enabled,
       label: semanticLabel ?? label,
       excludeSemantics: true,
-      child: Opacity(
-        opacity: enabled ? 1 : 0.4,
-        child: Material(
-          color: bg,
-          shape: shape.copyWith(side: BorderSide(color: borderColor)),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: enabled
-                ? () {
-                    unawaited(HapticFeedback.selectionClick());
-                    onSelected!(!selected);
-                  }
-                : null,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(
-                minWidth: AscendShapes.minTouch,
-                minHeight: AscendShapes.minTouch,
-              ),
+      child: dense
+          // Margen transparente que también responde: zona táctil ≥ 48 dp
+          // aunque la ficha se vea más pequeña.
+          ? GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: AscendSpacing.md,
+                  vertical: (AscendShapes.minTouch - denseHeight) / 2,
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (selected) ...[
-                      Icon(Icons.check, size: 16, color: fg),
-                      const SizedBox(width: AscendSpacing.xs),
-                    ],
-                    Text(
-                      label,
-                      style: theme.textTheme.labelLarge?.copyWith(color: fg),
-                    ),
-                  ],
-                ),
+                child: visual,
               ),
-            ),
-          ),
-        ),
-      ),
+            )
+          : visual,
     );
   }
 }

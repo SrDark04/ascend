@@ -663,6 +663,18 @@ class $MuscleGroupsTable extends MuscleGroups
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -670,6 +682,7 @@ class $MuscleGroupsTable extends MuscleGroups
     id,
     name,
     region,
+    sortOrder,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -716,6 +729,12 @@ class $MuscleGroupsTable extends MuscleGroups
         region.isAcceptableOrUnknown(data['region']!, _regionMeta),
       );
     }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
     return context;
   }
 
@@ -745,6 +764,10 @@ class $MuscleGroupsTable extends MuscleGroups
         DriftSqlType.string,
         data['${effectivePrefix}region'],
       ),
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
     );
   }
 
@@ -760,12 +783,16 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
   final String id;
   final String name;
   final String? region;
+
+  /// Orden de presentación (anatómico). v2.
+  final int sortOrder;
   const MuscleGroupRow({
     required this.updatedAt,
     this.deletedAt,
     required this.id,
     required this.name,
     this.region,
+    required this.sortOrder,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -779,6 +806,7 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
     if (!nullToAbsent || region != null) {
       map['region'] = Variable<String>(region);
     }
+    map['sort_order'] = Variable<int>(sortOrder);
     return map;
   }
 
@@ -793,6 +821,7 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
       region: region == null && nullToAbsent
           ? const Value.absent()
           : Value(region),
+      sortOrder: Value(sortOrder),
     );
   }
 
@@ -807,6 +836,7 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       region: serializer.fromJson<String?>(json['region']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
     );
   }
   @override
@@ -818,6 +848,7 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'region': serializer.toJson<String?>(region),
+      'sortOrder': serializer.toJson<int>(sortOrder),
     };
   }
 
@@ -827,12 +858,14 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
     String? id,
     String? name,
     Value<String?> region = const Value.absent(),
+    int? sortOrder,
   }) => MuscleGroupRow(
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     id: id ?? this.id,
     name: name ?? this.name,
     region: region.present ? region.value : this.region,
+    sortOrder: sortOrder ?? this.sortOrder,
   );
   MuscleGroupRow copyWithCompanion(MuscleGroupsCompanion data) {
     return MuscleGroupRow(
@@ -841,6 +874,7 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       region: data.region.present ? data.region.value : this.region,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
     );
   }
 
@@ -851,13 +885,15 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
           ..write('deletedAt: $deletedAt, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('region: $region')
+          ..write('region: $region, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(updatedAt, deletedAt, id, name, region);
+  int get hashCode =>
+      Object.hash(updatedAt, deletedAt, id, name, region, sortOrder);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -866,7 +902,8 @@ class MuscleGroupRow extends DataClass implements Insertable<MuscleGroupRow> {
           other.deletedAt == this.deletedAt &&
           other.id == this.id &&
           other.name == this.name &&
-          other.region == this.region);
+          other.region == this.region &&
+          other.sortOrder == this.sortOrder);
 }
 
 class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
@@ -875,6 +912,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
   final Value<String> id;
   final Value<String> name;
   final Value<String?> region;
+  final Value<int> sortOrder;
   final Value<int> rowid;
   const MuscleGroupsCompanion({
     this.updatedAt = const Value.absent(),
@@ -882,6 +920,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.region = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MuscleGroupsCompanion.insert({
@@ -890,6 +929,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
     required String id,
     required String name,
     this.region = const Value.absent(),
+    this.sortOrder = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : updatedAt = Value(updatedAt),
        id = Value(id),
@@ -900,6 +940,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? region,
+    Expression<int>? sortOrder,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -908,6 +949,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (region != null) 'region': region,
+      if (sortOrder != null) 'sort_order': sortOrder,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -918,6 +960,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
     Value<String>? id,
     Value<String>? name,
     Value<String?>? region,
+    Value<int>? sortOrder,
     Value<int>? rowid,
   }) {
     return MuscleGroupsCompanion(
@@ -926,6 +969,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
       id: id ?? this.id,
       name: name ?? this.name,
       region: region ?? this.region,
+      sortOrder: sortOrder ?? this.sortOrder,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -948,6 +992,9 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
     if (region.present) {
       map['region'] = Variable<String>(region.value);
     }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -962,6 +1009,7 @@ class MuscleGroupsCompanion extends UpdateCompanion<MuscleGroupRow> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('region: $region, ')
+          ..write('sortOrder: $sortOrder, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1067,6 +1115,28 @@ class $ExercisesTable extends Exercises
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _techniqueNotesMeta = const VerificationMeta(
+    'techniqueNotes',
+  );
+  @override
+  late final GeneratedColumn<String> techniqueNotes = GeneratedColumn<String>(
+    'technique_notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -1077,6 +1147,8 @@ class $ExercisesTable extends Exercises
     mechanics,
     isUnilateral,
     isCustom,
+    archivedAt,
+    techniqueNotes,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1144,6 +1216,21 @@ class $ExercisesTable extends Exercises
         isCustom.isAcceptableOrUnknown(data['is_custom']!, _isCustomMeta),
       );
     }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
+    if (data.containsKey('technique_notes')) {
+      context.handle(
+        _techniqueNotesMeta,
+        techniqueNotes.isAcceptableOrUnknown(
+          data['technique_notes']!,
+          _techniqueNotesMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1185,6 +1272,14 @@ class $ExercisesTable extends Exercises
         DriftSqlType.bool,
         data['${effectivePrefix}is_custom'],
       )!,
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
+      techniqueNotes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}technique_notes'],
+      ),
     );
   }
 
@@ -1203,6 +1298,13 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
   final String? mechanics;
   final bool isUnilateral;
   final bool isCustom;
+
+  /// Oculto (seed) o archivado (propio): no aparece en la biblioteca ni al
+  /// elegir ejercicios, pero sus series históricas se conservan. v2.
+  final DateTime? archivedAt;
+
+  /// Notas de técnica escritas por el usuario (solo ejercicios propios). v3.
+  final String? techniqueNotes;
   const ExerciseRow({
     required this.updatedAt,
     this.deletedAt,
@@ -1212,6 +1314,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     this.mechanics,
     required this.isUnilateral,
     required this.isCustom,
+    this.archivedAt,
+    this.techniqueNotes,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1230,6 +1334,12 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     }
     map['is_unilateral'] = Variable<bool>(isUnilateral);
     map['is_custom'] = Variable<bool>(isCustom);
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
+    if (!nullToAbsent || techniqueNotes != null) {
+      map['technique_notes'] = Variable<String>(techniqueNotes);
+    }
     return map;
   }
 
@@ -1249,6 +1359,12 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           : Value(mechanics),
       isUnilateral: Value(isUnilateral),
       isCustom: Value(isCustom),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
+      techniqueNotes: techniqueNotes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(techniqueNotes),
     );
   }
 
@@ -1266,6 +1382,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       mechanics: serializer.fromJson<String?>(json['mechanics']),
       isUnilateral: serializer.fromJson<bool>(json['isUnilateral']),
       isCustom: serializer.fromJson<bool>(json['isCustom']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
+      techniqueNotes: serializer.fromJson<String?>(json['techniqueNotes']),
     );
   }
   @override
@@ -1280,6 +1398,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       'mechanics': serializer.toJson<String?>(mechanics),
       'isUnilateral': serializer.toJson<bool>(isUnilateral),
       'isCustom': serializer.toJson<bool>(isCustom),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
+      'techniqueNotes': serializer.toJson<String?>(techniqueNotes),
     };
   }
 
@@ -1292,6 +1412,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     Value<String?> mechanics = const Value.absent(),
     bool? isUnilateral,
     bool? isCustom,
+    Value<DateTime?> archivedAt = const Value.absent(),
+    Value<String?> techniqueNotes = const Value.absent(),
   }) => ExerciseRow(
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -1301,6 +1423,10 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     mechanics: mechanics.present ? mechanics.value : this.mechanics,
     isUnilateral: isUnilateral ?? this.isUnilateral,
     isCustom: isCustom ?? this.isCustom,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    techniqueNotes: techniqueNotes.present
+        ? techniqueNotes.value
+        : this.techniqueNotes,
   );
   ExerciseRow copyWithCompanion(ExercisesCompanion data) {
     return ExerciseRow(
@@ -1314,6 +1440,12 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           ? data.isUnilateral.value
           : this.isUnilateral,
       isCustom: data.isCustom.present ? data.isCustom.value : this.isCustom,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
+      techniqueNotes: data.techniqueNotes.present
+          ? data.techniqueNotes.value
+          : this.techniqueNotes,
     );
   }
 
@@ -1327,7 +1459,9 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           ..write('equipment: $equipment, ')
           ..write('mechanics: $mechanics, ')
           ..write('isUnilateral: $isUnilateral, ')
-          ..write('isCustom: $isCustom')
+          ..write('isCustom: $isCustom, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('techniqueNotes: $techniqueNotes')
           ..write(')'))
         .toString();
   }
@@ -1342,6 +1476,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     mechanics,
     isUnilateral,
     isCustom,
+    archivedAt,
+    techniqueNotes,
   );
   @override
   bool operator ==(Object other) =>
@@ -1354,7 +1490,9 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           other.equipment == this.equipment &&
           other.mechanics == this.mechanics &&
           other.isUnilateral == this.isUnilateral &&
-          other.isCustom == this.isCustom);
+          other.isCustom == this.isCustom &&
+          other.archivedAt == this.archivedAt &&
+          other.techniqueNotes == this.techniqueNotes);
 }
 
 class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
@@ -1366,6 +1504,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
   final Value<String?> mechanics;
   final Value<bool> isUnilateral;
   final Value<bool> isCustom;
+  final Value<DateTime?> archivedAt;
+  final Value<String?> techniqueNotes;
   final Value<int> rowid;
   const ExercisesCompanion({
     this.updatedAt = const Value.absent(),
@@ -1376,6 +1516,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     this.mechanics = const Value.absent(),
     this.isUnilateral = const Value.absent(),
     this.isCustom = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.techniqueNotes = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ExercisesCompanion.insert({
@@ -1387,6 +1529,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     this.mechanics = const Value.absent(),
     this.isUnilateral = const Value.absent(),
     this.isCustom = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.techniqueNotes = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : updatedAt = Value(updatedAt),
        id = Value(id),
@@ -1400,6 +1544,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     Expression<String>? mechanics,
     Expression<bool>? isUnilateral,
     Expression<bool>? isCustom,
+    Expression<DateTime>? archivedAt,
+    Expression<String>? techniqueNotes,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1411,6 +1557,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
       if (mechanics != null) 'mechanics': mechanics,
       if (isUnilateral != null) 'is_unilateral': isUnilateral,
       if (isCustom != null) 'is_custom': isCustom,
+      if (archivedAt != null) 'archived_at': archivedAt,
+      if (techniqueNotes != null) 'technique_notes': techniqueNotes,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1424,6 +1572,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     Value<String?>? mechanics,
     Value<bool>? isUnilateral,
     Value<bool>? isCustom,
+    Value<DateTime?>? archivedAt,
+    Value<String?>? techniqueNotes,
     Value<int>? rowid,
   }) {
     return ExercisesCompanion(
@@ -1435,6 +1585,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
       mechanics: mechanics ?? this.mechanics,
       isUnilateral: isUnilateral ?? this.isUnilateral,
       isCustom: isCustom ?? this.isCustom,
+      archivedAt: archivedAt ?? this.archivedAt,
+      techniqueNotes: techniqueNotes ?? this.techniqueNotes,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1466,6 +1618,12 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     if (isCustom.present) {
       map['is_custom'] = Variable<bool>(isCustom.value);
     }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
+    if (techniqueNotes.present) {
+      map['technique_notes'] = Variable<String>(techniqueNotes.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1483,6 +1641,8 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
           ..write('mechanics: $mechanics, ')
           ..write('isUnilateral: $isUnilateral, ')
           ..write('isCustom: $isCustom, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('techniqueNotes: $techniqueNotes, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3760,6 +3920,7 @@ typedef $$MuscleGroupsTableCreateCompanionBuilder =
       required String id,
       required String name,
       Value<String?> region,
+      Value<int> sortOrder,
       Value<int> rowid,
     });
 typedef $$MuscleGroupsTableUpdateCompanionBuilder =
@@ -3769,6 +3930,7 @@ typedef $$MuscleGroupsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> name,
       Value<String?> region,
+      Value<int> sortOrder,
       Value<int> rowid,
     });
 
@@ -3831,6 +3993,11 @@ class $$MuscleGroupsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
   Expression<bool> exerciseMusclesRefs(
     Expression<bool> Function($$ExerciseMusclesTableFilterComposer f) f,
   ) {
@@ -3890,6 +4057,11 @@ class $$MuscleGroupsTableOrderingComposer
     column: $table.region,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$MuscleGroupsTableAnnotationComposer
@@ -3915,6 +4087,9 @@ class $$MuscleGroupsTableAnnotationComposer
 
   GeneratedColumn<String> get region =>
       $composableBuilder(column: $table.region, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
 
   Expression<T> exerciseMusclesRefs<T extends Object>(
     Expression<T> Function($$ExerciseMusclesTableAnnotationComposer a) f,
@@ -3975,6 +4150,7 @@ class $$MuscleGroupsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> region = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MuscleGroupsCompanion(
                 updatedAt: updatedAt,
@@ -3982,6 +4158,7 @@ class $$MuscleGroupsTableTableManager
                 id: id,
                 name: name,
                 region: region,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -3991,6 +4168,7 @@ class $$MuscleGroupsTableTableManager
                 required String id,
                 required String name,
                 Value<String?> region = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MuscleGroupsCompanion.insert(
                 updatedAt: updatedAt,
@@ -3998,6 +4176,7 @@ class $$MuscleGroupsTableTableManager
                 id: id,
                 name: name,
                 region: region,
+                sortOrder: sortOrder,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -4068,6 +4247,8 @@ typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
   Value<String?> mechanics,
   Value<bool> isUnilateral,
   Value<bool> isCustom,
+  Value<DateTime?> archivedAt,
+  Value<String?> techniqueNotes,
   Value<int> rowid,
 });
 typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
@@ -4079,6 +4260,8 @@ typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<String?> mechanics,
   Value<bool> isUnilateral,
   Value<bool> isCustom,
+  Value<DateTime?> archivedAt,
+  Value<String?> techniqueNotes,
   Value<int> rowid,
 });
 
@@ -4171,6 +4354,16 @@ class $$ExercisesTableFilterComposer
 
   ColumnFilters<bool> get isCustom => $composableBuilder(
     column: $table.isCustom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get techniqueNotes => $composableBuilder(
+    column: $table.techniqueNotes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4273,6 +4466,16 @@ class $$ExercisesTableOrderingComposer
     column: $table.isCustom,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get techniqueNotes => $composableBuilder(
+    column: $table.techniqueNotes,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExercisesTableAnnotationComposer
@@ -4309,6 +4512,16 @@ class $$ExercisesTableAnnotationComposer
 
   GeneratedColumn<bool> get isCustom =>
       $composableBuilder(column: $table.isCustom, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get techniqueNotes => $composableBuilder(
+    column: $table.techniqueNotes,
+    builder: (column) => column,
+  );
 
   Expression<T> exerciseMusclesRefs<T extends Object>(
     Expression<T> Function($$ExerciseMusclesTableAnnotationComposer a) f,
@@ -4400,6 +4613,8 @@ class $$ExercisesTableTableManager
                 Value<String?> mechanics = const Value.absent(),
                 Value<bool> isUnilateral = const Value.absent(),
                 Value<bool> isCustom = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
+                Value<String?> techniqueNotes = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion(
                 updatedAt: updatedAt,
@@ -4410,6 +4625,8 @@ class $$ExercisesTableTableManager
                 mechanics: mechanics,
                 isUnilateral: isUnilateral,
                 isCustom: isCustom,
+                archivedAt: archivedAt,
+                techniqueNotes: techniqueNotes,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -4422,6 +4639,8 @@ class $$ExercisesTableTableManager
                 Value<String?> mechanics = const Value.absent(),
                 Value<bool> isUnilateral = const Value.absent(),
                 Value<bool> isCustom = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
+                Value<String?> techniqueNotes = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion.insert(
                 updatedAt: updatedAt,
@@ -4432,6 +4651,8 @@ class $$ExercisesTableTableManager
                 mechanics: mechanics,
                 isUnilateral: isUnilateral,
                 isCustom: isCustom,
+                archivedAt: archivedAt,
+                techniqueNotes: techniqueNotes,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
