@@ -408,5 +408,508 @@
   "diagnosticsLoading": "Cargando…",
   "@diagnosticsLoading": {
     "description": "Texto mientras carga."
+  },
+  "exerciseLibraryTitle": "Ejercicios",
+  "@exerciseLibraryTitle": {
+    "description": "Título de la biblioteca."
+  },
+  "exerciseLibraryOpen": "Biblioteca de ejercicios",
+  "@exerciseLibraryOpen": {
+    "description": "Botón que abre la biblioteca."
+  },
+  "trainEmptyMessageLibrary": "Pronto podrás registrar tus series aquí (v0.2). Mientras tanto, explora y personaliza tu biblioteca.",
+  "@trainEmptyMessageLibrary": {
+    "description": "Estado vacío de Entrenar con acceso a la biblioteca."
+  },
+  "exerciseSearchHint": "Buscar ejercicio",
+  "@exerciseSearchHint": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseSearchClear": "Borrar búsqueda",
+  "@exerciseSearchClear": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterMuscle": "Músculo",
+  "@exerciseFilterMuscle": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterEquipment": "Equipo",
+  "@exerciseFilterEquipment": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterWithCount": "{label} ({count})",
+  "@exerciseFilterWithCount": {
+    "description": "Filtro con elementos elegidos.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseFilterShowHidden": "Ocultos",
+  "@exerciseFilterShowHidden": {
+    "description": "Filtro para mostrar ocultos y archivados."
+  },
+  "exerciseFilterShowHiddenSemantics": "Mostrar ejercicios ocultos y archivados",
+  "@exerciseFilterShowHiddenSemantics": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterClear": "Limpiar",
+  "@exerciseFilterClear": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterApply": "Listo",
+  "@exerciseFilterApply": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseFilterMuscleHelp": "Muestra los ejercicios cuyo músculo principal sea alguno de los elegidos.",
+  "@exerciseFilterMuscleHelp": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseResultCount": "{count, plural, =0{Sin resultados} =1{1 ejercicio} other{{count} ejercicios}}",
+  "@exerciseResultCount": {
+    "description": "Biblioteca de ejercicios (1.1).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseNoResultsTitle": "Sin resultados",
+  "@exerciseNoResultsTitle": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseNoResultsMessage": "Prueba con otra búsqueda o quita algún filtro.",
+  "@exerciseNoResultsMessage": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseLoadError": "No se pudo cargar la biblioteca de ejercicios.",
+  "@exerciseLoadError": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseCustomBadge": "Propio",
+  "@exerciseCustomBadge": {
+    "description": "Marca de ejercicio creado por el usuario."
+  },
+  "exerciseHiddenBadge": "Oculto",
+  "@exerciseHiddenBadge": {
+    "description": "Marca de ejercicio del seed oculto."
+  },
+  "exerciseArchivedBadge": "Archivado",
+  "@exerciseArchivedBadge": {
+    "description": "Marca de ejercicio propio archivado."
+  },
+  "exerciseUnilateralBadge": "Unilateral",
+  "@exerciseUnilateralBadge": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseNew": "Nuevo ejercicio",
+  "@exerciseNew": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseEdit": "Editar ejercicio",
+  "@exerciseEdit": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseDetail": "Ejercicio",
+  "@exerciseDetail": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseNameLabel": "Nombre",
+  "@exerciseNameLabel": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseEquipmentLabel": "Equipo",
+  "@exerciseEquipmentLabel": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseMechanicsLabel": "Tipo",
+  "@exerciseMechanicsLabel": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseUnilateralLabel": "Unilateral",
+  "@exerciseUnilateralLabel": {
+    "description": "Interruptor de ejercicio unilateral."
+  },
+  "exerciseUnilateralHelp": "Se trabaja un lado cada vez (p. ej. remo a una mano).",
+  "@exerciseUnilateralHelp": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exercisePrimaryLabel": "Músculos principales",
+  "@exercisePrimaryLabel": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseSecondaryLabel": "Músculos secundarios (opcional)",
+  "@exerciseSecondaryLabel": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseSave": "Guardar",
+  "@exerciseSave": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseSaved": "Ejercicio guardado",
+  "@exerciseSaved": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseHide": "Ocultar de la biblioteca",
+  "@exerciseHide": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseUnhide": "Volver a mostrar",
+  "@exerciseUnhide": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseArchive": "Archivar",
+  "@exerciseArchive": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseRestore": "Restaurar",
+  "@exerciseRestore": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseHiddenDone": "Ejercicio oculto. Sus series anteriores se conservan.",
+  "@exerciseHiddenDone": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseArchivedDone": "Ejercicio archivado. Sus series anteriores se conservan.",
+  "@exerciseArchivedDone": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseRestoredDone": "Ejercicio visible de nuevo.",
+  "@exerciseRestoredDone": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseSeedNote": "Este ejercicio viene con la app: no se puede editar, pero puedes ocultarlo. Para cambiarlo, crea uno propio.",
+  "@exerciseSeedNote": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseNotFound": "El ejercicio no existe.",
+  "@exerciseNotFound": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "equipmentBarbell": "Barra",
+  "@equipmentBarbell": {
+    "description": "Equipo."
+  },
+  "equipmentDumbbell": "Mancuernas",
+  "@equipmentDumbbell": {
+    "description": "Equipo."
+  },
+  "equipmentMachine": "Máquina",
+  "@equipmentMachine": {
+    "description": "Equipo."
+  },
+  "equipmentCable": "Polea",
+  "@equipmentCable": {
+    "description": "Equipo."
+  },
+  "equipmentBodyweight": "Peso corporal",
+  "@equipmentBodyweight": {
+    "description": "Equipo."
+  },
+  "equipmentKettlebell": "Kettlebell",
+  "@equipmentKettlebell": {
+    "description": "Equipo."
+  },
+  "equipmentEzBar": "Barra Z",
+  "@equipmentEzBar": {
+    "description": "Equipo."
+  },
+  "equipmentBand": "Banda elástica",
+  "@equipmentBand": {
+    "description": "Equipo."
+  },
+  "equipmentOther": "Otro",
+  "@equipmentOther": {
+    "description": "Equipo."
+  },
+  "mechanicsCompound": "Compuesto",
+  "@mechanicsCompound": {
+    "description": "Ejercicio multiarticular."
+  },
+  "mechanicsIsolation": "Aislamiento",
+  "@mechanicsIsolation": {
+    "description": "Ejercicio monoarticular."
+  },
+  "exerciseErrorNameShort": "Escribe un nombre de al menos {min} caracteres.",
+  "@exerciseErrorNameShort": {
+    "description": "Biblioteca de ejercicios (1.1).",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseErrorNameLong": "El nombre no puede pasar de {max} caracteres.",
+  "@exerciseErrorNameLong": {
+    "description": "Biblioteca de ejercicios (1.1).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseErrorDuplicate": "Ya existe un ejercicio con ese nombre.",
+  "@exerciseErrorDuplicate": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseErrorEquipment": "Elige el equipo.",
+  "@exerciseErrorEquipment": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseErrorMechanics": "Elige si es compuesto o de aislamiento.",
+  "@exerciseErrorMechanics": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseErrorPrimary": "Elige al menos un músculo principal.",
+  "@exerciseErrorPrimary": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "exerciseErrorBoth": "Un músculo no puede ser principal y secundario a la vez.",
+  "@exerciseErrorBoth": {
+    "description": "Biblioteca de ejercicios (1.1)."
+  },
+  "equipmentSmithMachine": "Máquina Smith",
+  "@equipmentSmithMachine": {
+    "description": "Equipo."
+  },
+  "equipmentPullupBar": "Barra de dominadas",
+  "@equipmentPullupBar": {
+    "description": "Equipo."
+  },
+  "muscleRegionUpper": "Tren superior",
+  "@muscleRegionUpper": {
+    "description": "Zona del cuerpo."
+  },
+  "muscleRegionLower": "Tren inferior",
+  "@muscleRegionLower": {
+    "description": "Zona del cuerpo."
+  },
+  "muscleRegionCore": "Core",
+  "@muscleRegionCore": {
+    "description": "Zona del cuerpo."
+  },
+  "exerciseFilterOpenSemantics": "{label}: abrir filtro",
+  "@exerciseFilterOpenSemantics": {
+    "description": "Ficha que abre una hoja de filtro.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "guideTitle": "Cómo hacerlo",
+  "@guideTitle": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guidePreparation": "Preparación",
+  "@guidePreparation": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guideSteps": "Ejecución",
+  "@guideSteps": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guideCues": "Claves",
+  "@guideCues": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guideErrors": "Errores comunes",
+  "@guideErrors": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guideSafety": "Seguridad",
+  "@guideSafety": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guidePendingTitle": "Guía en preparación",
+  "@guidePendingTitle": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guidePendingMessage": "Todavía no hay guía escrita para este ejercicio. Si no conoces la técnica, pide orientación a un profesional antes de cargar peso.",
+  "@guidePendingMessage": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "guideDisclaimer": "Orientativo: no sustituye la supervisión de un profesional. Si sientes dolor, detente.",
+  "@guideDisclaimer": {
+    "description": "Aviso de las guías (§9)."
+  },
+  "illustrationSemantics": "Ilustración del movimiento «{pattern}»: de la posición inicial a la final.",
+  "@illustrationSemantics": {
+    "description": "Guía de técnica (1.1b).",
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "illustrationStart": "Inicio",
+  "@illustrationStart": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "illustrationEnd": "Final",
+  "@illustrationEnd": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "illustrationCaption": "Esquema del patrón de movimiento: {pattern}",
+  "@illustrationCaption": {
+    "description": "Guía de técnica (1.1b).",
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
+  "techniqueNotesLabel": "Notas de técnica (opcional)",
+  "@techniqueNotesLabel": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "techniqueNotesHint": "Posición, recorrido, claves que te funcionan…",
+  "@techniqueNotesHint": {
+    "description": "Guía de técnica (1.1b)."
+  },
+  "exerciseErrorNotesLong": "Las notas no pueden pasar de {max} caracteres.",
+  "@exerciseErrorNotesLong": {
+    "description": "Guía de técnica (1.1b).",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSquat": "Sentadilla",
+  "@patternSquat": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHinge": "Bisagra de cadera",
+  "@patternHinge": {
+    "description": "Patrón de movimiento."
+  },
+  "patternLunge": "Zancada / pierna atrasada",
+  "@patternLunge": {
+    "description": "Patrón de movimiento."
+  },
+  "patternLegPress": "Prensa",
+  "@patternLegPress": {
+    "description": "Patrón de movimiento."
+  },
+  "patternLegExtension": "Extensión de rodilla",
+  "@patternLegExtension": {
+    "description": "Patrón de movimiento."
+  },
+  "patternLegCurl": "Flexión de rodilla",
+  "@patternLegCurl": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHipThrust": "Empuje de cadera",
+  "@patternHipThrust": {
+    "description": "Patrón de movimiento."
+  },
+  "patternCalfRaise": "Elevación de talones",
+  "@patternCalfRaise": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHorizontalPush": "Empuje horizontal",
+  "@patternHorizontalPush": {
+    "description": "Patrón de movimiento."
+  },
+  "patternPushUp": "Flexión de brazos",
+  "@patternPushUp": {
+    "description": "Patrón de movimiento."
+  },
+  "patternVerticalPush": "Empuje vertical",
+  "@patternVerticalPush": {
+    "description": "Patrón de movimiento."
+  },
+  "patternVerticalPull": "Tirón vertical (colgado)",
+  "@patternVerticalPull": {
+    "description": "Patrón de movimiento."
+  },
+  "patternVerticalPullSeated": "Tirón vertical (sentado)",
+  "@patternVerticalPullSeated": {
+    "description": "Patrón de movimiento."
+  },
+  "patternRow": "Remo inclinado",
+  "@patternRow": {
+    "description": "Patrón de movimiento."
+  },
+  "patternRowSeated": "Remo sentado",
+  "@patternRowSeated": {
+    "description": "Patrón de movimiento."
+  },
+  "patternCurl": "Flexión de codo",
+  "@patternCurl": {
+    "description": "Patrón de movimiento."
+  },
+  "patternTricepsPushdown": "Extensión de codo (polea)",
+  "@patternTricepsPushdown": {
+    "description": "Patrón de movimiento."
+  },
+  "patternTricepsOverhead": "Extensión de codo sobre la cabeza",
+  "@patternTricepsOverhead": {
+    "description": "Patrón de movimiento."
+  },
+  "patternFrontRaise": "Elevación frontal",
+  "@patternFrontRaise": {
+    "description": "Patrón de movimiento."
+  },
+  "patternLateralRaise": "Elevación lateral",
+  "@patternLateralRaise": {
+    "description": "Patrón de movimiento."
+  },
+  "patternFly": "Aperturas",
+  "@patternFly": {
+    "description": "Patrón de movimiento."
+  },
+  "patternShrug": "Encogimiento",
+  "@patternShrug": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHipAbduction": "Abducción de cadera",
+  "@patternHipAbduction": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHipAdduction": "Aducción de cadera",
+  "@patternHipAdduction": {
+    "description": "Patrón de movimiento."
+  },
+  "patternPullover": "Pullover",
+  "@patternPullover": {
+    "description": "Patrón de movimiento."
+  },
+  "patternDip": "Fondos",
+  "@patternDip": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHangingLegRaise": "Elevación de piernas",
+  "@patternHangingLegRaise": {
+    "description": "Patrón de movimiento."
+  },
+  "patternCrunch": "Encogimiento abdominal",
+  "@patternCrunch": {
+    "description": "Patrón de movimiento."
+  },
+  "patternPlank": "Plancha (isométrico)",
+  "@patternPlank": {
+    "description": "Patrón de movimiento."
+  },
+  "patternHipExtension": "Extensión de cadera",
+  "@patternHipExtension": {
+    "description": "Patrón de movimiento."
+  },
+  "patternSwing": "Swing",
+  "@patternSwing": {
+    "description": "Patrón de movimiento."
+  },
+  "patternCarry": "Acarreo",
+  "@patternCarry": {
+    "description": "Patrón de movimiento."
+  },
+  "patternPallofPress": "Antirrotación",
+  "@patternPallofPress": {
+    "description": "Patrón de movimiento."
   }
 }

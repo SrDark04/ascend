@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class UserProfile extends Table with TableInfo {
+class UserProfile extends Table with TableInfo<UserProfile, UserProfileData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -112,8 +112,50 @@ class UserProfile extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  UserProfileData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserProfileData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      ),
+      sex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sex'],
+      ),
+      birthDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}birth_date'],
+      ),
+      heightCm: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}height_cm'],
+      ),
+      unitSystem: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_system'],
+      )!,
+      theme: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
   }
 
   @override
@@ -127,7 +169,352 @@ class UserProfile extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class MuscleGroup extends Table with TableInfo {
+class UserProfileData extends DataClass implements Insertable<UserProfileData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String id;
+  final String? name;
+  final String? sex;
+  final String? birthDate;
+  final double? heightCm;
+  final String unitSystem;
+  final String theme;
+  final String createdAt;
+  const UserProfileData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    this.name,
+    this.sex,
+    this.birthDate,
+    this.heightCm,
+    required this.unitSystem,
+    required this.theme,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || sex != null) {
+      map['sex'] = Variable<String>(sex);
+    }
+    if (!nullToAbsent || birthDate != null) {
+      map['birth_date'] = Variable<String>(birthDate);
+    }
+    if (!nullToAbsent || heightCm != null) {
+      map['height_cm'] = Variable<double>(heightCm);
+    }
+    map['unit_system'] = Variable<String>(unitSystem);
+    map['theme'] = Variable<String>(theme);
+    map['created_at'] = Variable<String>(createdAt);
+    return map;
+  }
+
+  UserProfileCompanion toCompanion(bool nullToAbsent) {
+    return UserProfileCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      sex: sex == null && nullToAbsent ? const Value.absent() : Value(sex),
+      birthDate: birthDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(birthDate),
+      heightCm: heightCm == null && nullToAbsent
+          ? const Value.absent()
+          : Value(heightCm),
+      unitSystem: Value(unitSystem),
+      theme: Value(theme),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory UserProfileData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserProfileData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String?>(json['name']),
+      sex: serializer.fromJson<String?>(json['sex']),
+      birthDate: serializer.fromJson<String?>(json['birthDate']),
+      heightCm: serializer.fromJson<double?>(json['heightCm']),
+      unitSystem: serializer.fromJson<String>(json['unitSystem']),
+      theme: serializer.fromJson<String>(json['theme']),
+      createdAt: serializer.fromJson<String>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String?>(name),
+      'sex': serializer.toJson<String?>(sex),
+      'birthDate': serializer.toJson<String?>(birthDate),
+      'heightCm': serializer.toJson<double?>(heightCm),
+      'unitSystem': serializer.toJson<String>(unitSystem),
+      'theme': serializer.toJson<String>(theme),
+      'createdAt': serializer.toJson<String>(createdAt),
+    };
+  }
+
+  UserProfileData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? id,
+    Value<String?> name = const Value.absent(),
+    Value<String?> sex = const Value.absent(),
+    Value<String?> birthDate = const Value.absent(),
+    Value<double?> heightCm = const Value.absent(),
+    String? unitSystem,
+    String? theme,
+    String? createdAt,
+  }) => UserProfileData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    name: name.present ? name.value : this.name,
+    sex: sex.present ? sex.value : this.sex,
+    birthDate: birthDate.present ? birthDate.value : this.birthDate,
+    heightCm: heightCm.present ? heightCm.value : this.heightCm,
+    unitSystem: unitSystem ?? this.unitSystem,
+    theme: theme ?? this.theme,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  UserProfileData copyWithCompanion(UserProfileCompanion data) {
+    return UserProfileData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      sex: data.sex.present ? data.sex.value : this.sex,
+      birthDate: data.birthDate.present ? data.birthDate.value : this.birthDate,
+      heightCm: data.heightCm.present ? data.heightCm.value : this.heightCm,
+      unitSystem: data.unitSystem.present
+          ? data.unitSystem.value
+          : this.unitSystem,
+      theme: data.theme.present ? data.theme.value : this.theme,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserProfileData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('sex: $sex, ')
+          ..write('birthDate: $birthDate, ')
+          ..write('heightCm: $heightCm, ')
+          ..write('unitSystem: $unitSystem, ')
+          ..write('theme: $theme, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    updatedAt,
+    deletedAt,
+    id,
+    name,
+    sex,
+    birthDate,
+    heightCm,
+    unitSystem,
+    theme,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserProfileData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.sex == this.sex &&
+          other.birthDate == this.birthDate &&
+          other.heightCm == this.heightCm &&
+          other.unitSystem == this.unitSystem &&
+          other.theme == this.theme &&
+          other.createdAt == this.createdAt);
+}
+
+class UserProfileCompanion extends UpdateCompanion<UserProfileData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> id;
+  final Value<String?> name;
+  final Value<String?> sex;
+  final Value<String?> birthDate;
+  final Value<double?> heightCm;
+  final Value<String> unitSystem;
+  final Value<String> theme;
+  final Value<String> createdAt;
+  final Value<int> rowid;
+  const UserProfileCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.sex = const Value.absent(),
+    this.birthDate = const Value.absent(),
+    this.heightCm = const Value.absent(),
+    this.unitSystem = const Value.absent(),
+    this.theme = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserProfileCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String id,
+    this.name = const Value.absent(),
+    this.sex = const Value.absent(),
+    this.birthDate = const Value.absent(),
+    this.heightCm = const Value.absent(),
+    this.unitSystem = const Value.absent(),
+    this.theme = const Value.absent(),
+    required String createdAt,
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       id = Value(id),
+       createdAt = Value(createdAt);
+  static Insertable<UserProfileData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? sex,
+    Expression<String>? birthDate,
+    Expression<double>? heightCm,
+    Expression<String>? unitSystem,
+    Expression<String>? theme,
+    Expression<String>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (sex != null) 'sex': sex,
+      if (birthDate != null) 'birth_date': birthDate,
+      if (heightCm != null) 'height_cm': heightCm,
+      if (unitSystem != null) 'unit_system': unitSystem,
+      if (theme != null) 'theme': theme,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserProfileCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? id,
+    Value<String?>? name,
+    Value<String?>? sex,
+    Value<String?>? birthDate,
+    Value<double?>? heightCm,
+    Value<String>? unitSystem,
+    Value<String>? theme,
+    Value<String>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return UserProfileCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      sex: sex ?? this.sex,
+      birthDate: birthDate ?? this.birthDate,
+      heightCm: heightCm ?? this.heightCm,
+      unitSystem: unitSystem ?? this.unitSystem,
+      theme: theme ?? this.theme,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (sex.present) {
+      map['sex'] = Variable<String>(sex.value);
+    }
+    if (birthDate.present) {
+      map['birth_date'] = Variable<String>(birthDate.value);
+    }
+    if (heightCm.present) {
+      map['height_cm'] = Variable<double>(heightCm.value);
+    }
+    if (unitSystem.present) {
+      map['unit_system'] = Variable<String>(unitSystem.value);
+    }
+    if (theme.present) {
+      map['theme'] = Variable<String>(theme.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserProfileCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('sex: $sex, ')
+          ..write('birthDate: $birthDate, ')
+          ..write('heightCm: $heightCm, ')
+          ..write('unitSystem: $unitSystem, ')
+          ..write('theme: $theme, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class MuscleGroup extends Table with TableInfo<MuscleGroup, MuscleGroupData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -188,8 +575,30 @@ class MuscleGroup extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  MuscleGroupData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MuscleGroupData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      region: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}region'],
+      ),
+    );
   }
 
   @override
@@ -203,7 +612,221 @@ class MuscleGroup extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Exercise extends Table with TableInfo {
+class MuscleGroupData extends DataClass implements Insertable<MuscleGroupData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String id;
+  final String name;
+  final String? region;
+  const MuscleGroupData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    required this.name,
+    this.region,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || region != null) {
+      map['region'] = Variable<String>(region);
+    }
+    return map;
+  }
+
+  MuscleGroupCompanion toCompanion(bool nullToAbsent) {
+    return MuscleGroupCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      name: Value(name),
+      region: region == null && nullToAbsent
+          ? const Value.absent()
+          : Value(region),
+    );
+  }
+
+  factory MuscleGroupData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MuscleGroupData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      region: serializer.fromJson<String?>(json['region']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'region': serializer.toJson<String?>(region),
+    };
+  }
+
+  MuscleGroupData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? id,
+    String? name,
+    Value<String?> region = const Value.absent(),
+  }) => MuscleGroupData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    region: region.present ? region.value : this.region,
+  );
+  MuscleGroupData copyWithCompanion(MuscleGroupCompanion data) {
+    return MuscleGroupData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      region: data.region.present ? data.region.value : this.region,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MuscleGroupData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('region: $region')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(updatedAt, deletedAt, id, name, region);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MuscleGroupData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.region == this.region);
+}
+
+class MuscleGroupCompanion extends UpdateCompanion<MuscleGroupData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String?> region;
+  final Value<int> rowid;
+  const MuscleGroupCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.region = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MuscleGroupCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String id,
+    required String name,
+    this.region = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       id = Value(id),
+       name = Value(name);
+  static Insertable<MuscleGroupData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? region,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (region != null) 'region': region,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MuscleGroupCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? region,
+    Value<int>? rowid,
+  }) {
+    return MuscleGroupCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      region: region ?? this.region,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (region.present) {
+      map['region'] = Variable<String>(region.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MuscleGroupCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('region: $region, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Exercise extends Table with TableInfo<Exercise, ExerciseData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -294,8 +917,42 @@ class Exercise extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ExerciseData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExerciseData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      equipment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}equipment'],
+      ),
+      mechanics: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mechanics'],
+      ),
+      isUnilateral: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_unilateral'],
+      )!,
+      isCustom: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_custom'],
+      )!,
+    );
   }
 
   @override
@@ -309,7 +966,303 @@ class Exercise extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class ExerciseMuscle extends Table with TableInfo {
+class ExerciseData extends DataClass implements Insertable<ExerciseData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String id;
+  final String name;
+  final String? equipment;
+  final String? mechanics;
+  final int isUnilateral;
+  final int isCustom;
+  const ExerciseData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    required this.name,
+    this.equipment,
+    this.mechanics,
+    required this.isUnilateral,
+    required this.isCustom,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || equipment != null) {
+      map['equipment'] = Variable<String>(equipment);
+    }
+    if (!nullToAbsent || mechanics != null) {
+      map['mechanics'] = Variable<String>(mechanics);
+    }
+    map['is_unilateral'] = Variable<int>(isUnilateral);
+    map['is_custom'] = Variable<int>(isCustom);
+    return map;
+  }
+
+  ExerciseCompanion toCompanion(bool nullToAbsent) {
+    return ExerciseCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      name: Value(name),
+      equipment: equipment == null && nullToAbsent
+          ? const Value.absent()
+          : Value(equipment),
+      mechanics: mechanics == null && nullToAbsent
+          ? const Value.absent()
+          : Value(mechanics),
+      isUnilateral: Value(isUnilateral),
+      isCustom: Value(isCustom),
+    );
+  }
+
+  factory ExerciseData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExerciseData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      equipment: serializer.fromJson<String?>(json['equipment']),
+      mechanics: serializer.fromJson<String?>(json['mechanics']),
+      isUnilateral: serializer.fromJson<int>(json['isUnilateral']),
+      isCustom: serializer.fromJson<int>(json['isCustom']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'equipment': serializer.toJson<String?>(equipment),
+      'mechanics': serializer.toJson<String?>(mechanics),
+      'isUnilateral': serializer.toJson<int>(isUnilateral),
+      'isCustom': serializer.toJson<int>(isCustom),
+    };
+  }
+
+  ExerciseData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? id,
+    String? name,
+    Value<String?> equipment = const Value.absent(),
+    Value<String?> mechanics = const Value.absent(),
+    int? isUnilateral,
+    int? isCustom,
+  }) => ExerciseData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    equipment: equipment.present ? equipment.value : this.equipment,
+    mechanics: mechanics.present ? mechanics.value : this.mechanics,
+    isUnilateral: isUnilateral ?? this.isUnilateral,
+    isCustom: isCustom ?? this.isCustom,
+  );
+  ExerciseData copyWithCompanion(ExerciseCompanion data) {
+    return ExerciseData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      equipment: data.equipment.present ? data.equipment.value : this.equipment,
+      mechanics: data.mechanics.present ? data.mechanics.value : this.mechanics,
+      isUnilateral: data.isUnilateral.present
+          ? data.isUnilateral.value
+          : this.isUnilateral,
+      isCustom: data.isCustom.present ? data.isCustom.value : this.isCustom,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('equipment: $equipment, ')
+          ..write('mechanics: $mechanics, ')
+          ..write('isUnilateral: $isUnilateral, ')
+          ..write('isCustom: $isCustom')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    updatedAt,
+    deletedAt,
+    id,
+    name,
+    equipment,
+    mechanics,
+    isUnilateral,
+    isCustom,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExerciseData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.equipment == this.equipment &&
+          other.mechanics == this.mechanics &&
+          other.isUnilateral == this.isUnilateral &&
+          other.isCustom == this.isCustom);
+}
+
+class ExerciseCompanion extends UpdateCompanion<ExerciseData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String?> equipment;
+  final Value<String?> mechanics;
+  final Value<int> isUnilateral;
+  final Value<int> isCustom;
+  final Value<int> rowid;
+  const ExerciseCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.equipment = const Value.absent(),
+    this.mechanics = const Value.absent(),
+    this.isUnilateral = const Value.absent(),
+    this.isCustom = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExerciseCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String id,
+    required String name,
+    this.equipment = const Value.absent(),
+    this.mechanics = const Value.absent(),
+    this.isUnilateral = const Value.absent(),
+    this.isCustom = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       id = Value(id),
+       name = Value(name);
+  static Insertable<ExerciseData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? equipment,
+    Expression<String>? mechanics,
+    Expression<int>? isUnilateral,
+    Expression<int>? isCustom,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (equipment != null) 'equipment': equipment,
+      if (mechanics != null) 'mechanics': mechanics,
+      if (isUnilateral != null) 'is_unilateral': isUnilateral,
+      if (isCustom != null) 'is_custom': isCustom,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExerciseCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? equipment,
+    Value<String?>? mechanics,
+    Value<int>? isUnilateral,
+    Value<int>? isCustom,
+    Value<int>? rowid,
+  }) {
+    return ExerciseCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      equipment: equipment ?? this.equipment,
+      mechanics: mechanics ?? this.mechanics,
+      isUnilateral: isUnilateral ?? this.isUnilateral,
+      isCustom: isCustom ?? this.isCustom,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (equipment.present) {
+      map['equipment'] = Variable<String>(equipment.value);
+    }
+    if (mechanics.present) {
+      map['mechanics'] = Variable<String>(mechanics.value);
+    }
+    if (isUnilateral.present) {
+      map['is_unilateral'] = Variable<int>(isUnilateral.value);
+    }
+    if (isCustom.present) {
+      map['is_custom'] = Variable<int>(isCustom.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('equipment: $equipment, ')
+          ..write('mechanics: $mechanics, ')
+          ..write('isUnilateral: $isUnilateral, ')
+          ..write('isCustom: $isCustom, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class ExerciseMuscle extends Table
+    with TableInfo<ExerciseMuscle, ExerciseMuscleData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -370,8 +1323,30 @@ class ExerciseMuscle extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {exerciseId, muscleId};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ExerciseMuscleData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExerciseMuscleData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      )!,
+      muscleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}muscle_id'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+    );
   }
 
   @override
@@ -387,7 +1362,223 @@ class ExerciseMuscle extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class WorkoutSession extends Table with TableInfo {
+class ExerciseMuscleData extends DataClass
+    implements Insertable<ExerciseMuscleData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String exerciseId;
+  final String muscleId;
+  final String role;
+  const ExerciseMuscleData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.exerciseId,
+    required this.muscleId,
+    required this.role,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['exercise_id'] = Variable<String>(exerciseId);
+    map['muscle_id'] = Variable<String>(muscleId);
+    map['role'] = Variable<String>(role);
+    return map;
+  }
+
+  ExerciseMuscleCompanion toCompanion(bool nullToAbsent) {
+    return ExerciseMuscleCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      exerciseId: Value(exerciseId),
+      muscleId: Value(muscleId),
+      role: Value(role),
+    );
+  }
+
+  factory ExerciseMuscleData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExerciseMuscleData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      exerciseId: serializer.fromJson<String>(json['exerciseId']),
+      muscleId: serializer.fromJson<String>(json['muscleId']),
+      role: serializer.fromJson<String>(json['role']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'exerciseId': serializer.toJson<String>(exerciseId),
+      'muscleId': serializer.toJson<String>(muscleId),
+      'role': serializer.toJson<String>(role),
+    };
+  }
+
+  ExerciseMuscleData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? exerciseId,
+    String? muscleId,
+    String? role,
+  }) => ExerciseMuscleData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    exerciseId: exerciseId ?? this.exerciseId,
+    muscleId: muscleId ?? this.muscleId,
+    role: role ?? this.role,
+  );
+  ExerciseMuscleData copyWithCompanion(ExerciseMuscleCompanion data) {
+    return ExerciseMuscleData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      muscleId: data.muscleId.present ? data.muscleId.value : this.muscleId,
+      role: data.role.present ? data.role.value : this.role,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseMuscleData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('muscleId: $muscleId, ')
+          ..write('role: $role')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(updatedAt, deletedAt, exerciseId, muscleId, role);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExerciseMuscleData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.exerciseId == this.exerciseId &&
+          other.muscleId == this.muscleId &&
+          other.role == this.role);
+}
+
+class ExerciseMuscleCompanion extends UpdateCompanion<ExerciseMuscleData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> exerciseId;
+  final Value<String> muscleId;
+  final Value<String> role;
+  final Value<int> rowid;
+  const ExerciseMuscleCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.exerciseId = const Value.absent(),
+    this.muscleId = const Value.absent(),
+    this.role = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExerciseMuscleCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String exerciseId,
+    required String muscleId,
+    required String role,
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       exerciseId = Value(exerciseId),
+       muscleId = Value(muscleId),
+       role = Value(role);
+  static Insertable<ExerciseMuscleData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? exerciseId,
+    Expression<String>? muscleId,
+    Expression<String>? role,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (muscleId != null) 'muscle_id': muscleId,
+      if (role != null) 'role': role,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExerciseMuscleCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? exerciseId,
+    Value<String>? muscleId,
+    Value<String>? role,
+    Value<int>? rowid,
+  }) {
+    return ExerciseMuscleCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      exerciseId: exerciseId ?? this.exerciseId,
+      muscleId: muscleId ?? this.muscleId,
+      role: role ?? this.role,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (muscleId.present) {
+      map['muscle_id'] = Variable<String>(muscleId.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExerciseMuscleCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('muscleId: $muscleId, ')
+          ..write('role: $role, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class WorkoutSession extends Table
+    with TableInfo<WorkoutSession, WorkoutSessionData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -503,8 +1694,54 @@ class WorkoutSession extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  WorkoutSessionData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorkoutSessionData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      programDayId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}program_day_id'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}started_at'],
+      )!,
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ended_at'],
+      ),
+      localDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_date'],
+      )!,
+      sessionRpe: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}session_rpe'],
+      ),
+      isDeload: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_deload'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
   }
 
   @override
@@ -518,7 +1755,384 @@ class WorkoutSession extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class WorkoutSet extends Table with TableInfo {
+class WorkoutSessionData extends DataClass
+    implements Insertable<WorkoutSessionData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String id;
+  final String userId;
+  final String? programDayId;
+  final String startedAt;
+  final String? endedAt;
+  final String localDate;
+  final double? sessionRpe;
+  final int isDeload;
+  final String? notes;
+  const WorkoutSessionData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    required this.userId,
+    this.programDayId,
+    required this.startedAt,
+    this.endedAt,
+    required this.localDate,
+    this.sessionRpe,
+    required this.isDeload,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    if (!nullToAbsent || programDayId != null) {
+      map['program_day_id'] = Variable<String>(programDayId);
+    }
+    map['started_at'] = Variable<String>(startedAt);
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<String>(endedAt);
+    }
+    map['local_date'] = Variable<String>(localDate);
+    if (!nullToAbsent || sessionRpe != null) {
+      map['session_rpe'] = Variable<double>(sessionRpe);
+    }
+    map['is_deload'] = Variable<int>(isDeload);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  WorkoutSessionCompanion toCompanion(bool nullToAbsent) {
+    return WorkoutSessionCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      userId: Value(userId),
+      programDayId: programDayId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(programDayId),
+      startedAt: Value(startedAt),
+      endedAt: endedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAt),
+      localDate: Value(localDate),
+      sessionRpe: sessionRpe == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sessionRpe),
+      isDeload: Value(isDeload),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory WorkoutSessionData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorkoutSessionData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      programDayId: serializer.fromJson<String?>(json['programDayId']),
+      startedAt: serializer.fromJson<String>(json['startedAt']),
+      endedAt: serializer.fromJson<String?>(json['endedAt']),
+      localDate: serializer.fromJson<String>(json['localDate']),
+      sessionRpe: serializer.fromJson<double?>(json['sessionRpe']),
+      isDeload: serializer.fromJson<int>(json['isDeload']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'programDayId': serializer.toJson<String?>(programDayId),
+      'startedAt': serializer.toJson<String>(startedAt),
+      'endedAt': serializer.toJson<String?>(endedAt),
+      'localDate': serializer.toJson<String>(localDate),
+      'sessionRpe': serializer.toJson<double?>(sessionRpe),
+      'isDeload': serializer.toJson<int>(isDeload),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  WorkoutSessionData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? id,
+    String? userId,
+    Value<String?> programDayId = const Value.absent(),
+    String? startedAt,
+    Value<String?> endedAt = const Value.absent(),
+    String? localDate,
+    Value<double?> sessionRpe = const Value.absent(),
+    int? isDeload,
+    Value<String?> notes = const Value.absent(),
+  }) => WorkoutSessionData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    programDayId: programDayId.present ? programDayId.value : this.programDayId,
+    startedAt: startedAt ?? this.startedAt,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    localDate: localDate ?? this.localDate,
+    sessionRpe: sessionRpe.present ? sessionRpe.value : this.sessionRpe,
+    isDeload: isDeload ?? this.isDeload,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  WorkoutSessionData copyWithCompanion(WorkoutSessionCompanion data) {
+    return WorkoutSessionData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      programDayId: data.programDayId.present
+          ? data.programDayId.value
+          : this.programDayId,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      localDate: data.localDate.present ? data.localDate.value : this.localDate,
+      sessionRpe: data.sessionRpe.present
+          ? data.sessionRpe.value
+          : this.sessionRpe,
+      isDeload: data.isDeload.present ? data.isDeload.value : this.isDeload,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSessionData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('programDayId: $programDayId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('localDate: $localDate, ')
+          ..write('sessionRpe: $sessionRpe, ')
+          ..write('isDeload: $isDeload, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    updatedAt,
+    deletedAt,
+    id,
+    userId,
+    programDayId,
+    startedAt,
+    endedAt,
+    localDate,
+    sessionRpe,
+    isDeload,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorkoutSessionData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.programDayId == this.programDayId &&
+          other.startedAt == this.startedAt &&
+          other.endedAt == this.endedAt &&
+          other.localDate == this.localDate &&
+          other.sessionRpe == this.sessionRpe &&
+          other.isDeload == this.isDeload &&
+          other.notes == this.notes);
+}
+
+class WorkoutSessionCompanion extends UpdateCompanion<WorkoutSessionData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String?> programDayId;
+  final Value<String> startedAt;
+  final Value<String?> endedAt;
+  final Value<String> localDate;
+  final Value<double?> sessionRpe;
+  final Value<int> isDeload;
+  final Value<String?> notes;
+  final Value<int> rowid;
+  const WorkoutSessionCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.programDayId = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.localDate = const Value.absent(),
+    this.sessionRpe = const Value.absent(),
+    this.isDeload = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkoutSessionCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String id,
+    required String userId,
+    this.programDayId = const Value.absent(),
+    required String startedAt,
+    this.endedAt = const Value.absent(),
+    required String localDate,
+    this.sessionRpe = const Value.absent(),
+    this.isDeload = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       id = Value(id),
+       userId = Value(userId),
+       startedAt = Value(startedAt),
+       localDate = Value(localDate);
+  static Insertable<WorkoutSessionData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? programDayId,
+    Expression<String>? startedAt,
+    Expression<String>? endedAt,
+    Expression<String>? localDate,
+    Expression<double>? sessionRpe,
+    Expression<int>? isDeload,
+    Expression<String>? notes,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (programDayId != null) 'program_day_id': programDayId,
+      if (startedAt != null) 'started_at': startedAt,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (localDate != null) 'local_date': localDate,
+      if (sessionRpe != null) 'session_rpe': sessionRpe,
+      if (isDeload != null) 'is_deload': isDeload,
+      if (notes != null) 'notes': notes,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkoutSessionCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String?>? programDayId,
+    Value<String>? startedAt,
+    Value<String?>? endedAt,
+    Value<String>? localDate,
+    Value<double?>? sessionRpe,
+    Value<int>? isDeload,
+    Value<String?>? notes,
+    Value<int>? rowid,
+  }) {
+    return WorkoutSessionCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      programDayId: programDayId ?? this.programDayId,
+      startedAt: startedAt ?? this.startedAt,
+      endedAt: endedAt ?? this.endedAt,
+      localDate: localDate ?? this.localDate,
+      sessionRpe: sessionRpe ?? this.sessionRpe,
+      isDeload: isDeload ?? this.isDeload,
+      notes: notes ?? this.notes,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (programDayId.present) {
+      map['program_day_id'] = Variable<String>(programDayId.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<String>(startedAt.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<String>(endedAt.value);
+    }
+    if (localDate.present) {
+      map['local_date'] = Variable<String>(localDate.value);
+    }
+    if (sessionRpe.present) {
+      map['session_rpe'] = Variable<double>(sessionRpe.value);
+    }
+    if (isDeload.present) {
+      map['is_deload'] = Variable<int>(isDeload.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSessionCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('programDayId: $programDayId, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('localDate: $localDate, ')
+          ..write('sessionRpe: $sessionRpe, ')
+          ..write('isDeload: $isDeload, ')
+          ..write('notes: $notes, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class WorkoutSet extends Table with TableInfo<WorkoutSet, WorkoutSetData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -652,8 +2266,62 @@ class WorkoutSet extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  WorkoutSetData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WorkoutSetData(
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      sessionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}session_id'],
+      )!,
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      )!,
+      setIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}set_index'],
+      )!,
+      setType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}set_type'],
+      )!,
+      weightKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}weight_kg'],
+      ),
+      reps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}reps'],
+      ),
+      rir: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}rir'],
+      ),
+      rpe: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}rpe'],
+      ),
+      restS: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rest_s'],
+      ),
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}completed_at'],
+      ),
+    );
   }
 
   @override
@@ -665,6 +2333,430 @@ class WorkoutSet extends Table with TableInfo {
   List<String> get customConstraints => const ['PRIMARY KEY(id)'];
   @override
   bool get dontWriteConstraints => true;
+}
+
+class WorkoutSetData extends DataClass implements Insertable<WorkoutSetData> {
+  final String updatedAt;
+  final String? deletedAt;
+  final String id;
+  final String sessionId;
+  final String exerciseId;
+  final int setIndex;
+  final String setType;
+  final double? weightKg;
+  final int? reps;
+  final double? rir;
+  final double? rpe;
+  final int? restS;
+  final String? completedAt;
+  const WorkoutSetData({
+    required this.updatedAt,
+    this.deletedAt,
+    required this.id,
+    required this.sessionId,
+    required this.exerciseId,
+    required this.setIndex,
+    required this.setType,
+    this.weightKg,
+    this.reps,
+    this.rir,
+    this.rpe,
+    this.restS,
+    this.completedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['updated_at'] = Variable<String>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<String>(deletedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['session_id'] = Variable<String>(sessionId);
+    map['exercise_id'] = Variable<String>(exerciseId);
+    map['set_index'] = Variable<int>(setIndex);
+    map['set_type'] = Variable<String>(setType);
+    if (!nullToAbsent || weightKg != null) {
+      map['weight_kg'] = Variable<double>(weightKg);
+    }
+    if (!nullToAbsent || reps != null) {
+      map['reps'] = Variable<int>(reps);
+    }
+    if (!nullToAbsent || rir != null) {
+      map['rir'] = Variable<double>(rir);
+    }
+    if (!nullToAbsent || rpe != null) {
+      map['rpe'] = Variable<double>(rpe);
+    }
+    if (!nullToAbsent || restS != null) {
+      map['rest_s'] = Variable<int>(restS);
+    }
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<String>(completedAt);
+    }
+    return map;
+  }
+
+  WorkoutSetCompanion toCompanion(bool nullToAbsent) {
+    return WorkoutSetCompanion(
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      id: Value(id),
+      sessionId: Value(sessionId),
+      exerciseId: Value(exerciseId),
+      setIndex: Value(setIndex),
+      setType: Value(setType),
+      weightKg: weightKg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weightKg),
+      reps: reps == null && nullToAbsent ? const Value.absent() : Value(reps),
+      rir: rir == null && nullToAbsent ? const Value.absent() : Value(rir),
+      rpe: rpe == null && nullToAbsent ? const Value.absent() : Value(rpe),
+      restS: restS == null && nullToAbsent
+          ? const Value.absent()
+          : Value(restS),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+    );
+  }
+
+  factory WorkoutSetData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WorkoutSetData(
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      deletedAt: serializer.fromJson<String?>(json['deletedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      sessionId: serializer.fromJson<String>(json['sessionId']),
+      exerciseId: serializer.fromJson<String>(json['exerciseId']),
+      setIndex: serializer.fromJson<int>(json['setIndex']),
+      setType: serializer.fromJson<String>(json['setType']),
+      weightKg: serializer.fromJson<double?>(json['weightKg']),
+      reps: serializer.fromJson<int?>(json['reps']),
+      rir: serializer.fromJson<double?>(json['rir']),
+      rpe: serializer.fromJson<double?>(json['rpe']),
+      restS: serializer.fromJson<int?>(json['restS']),
+      completedAt: serializer.fromJson<String?>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'deletedAt': serializer.toJson<String?>(deletedAt),
+      'id': serializer.toJson<String>(id),
+      'sessionId': serializer.toJson<String>(sessionId),
+      'exerciseId': serializer.toJson<String>(exerciseId),
+      'setIndex': serializer.toJson<int>(setIndex),
+      'setType': serializer.toJson<String>(setType),
+      'weightKg': serializer.toJson<double?>(weightKg),
+      'reps': serializer.toJson<int?>(reps),
+      'rir': serializer.toJson<double?>(rir),
+      'rpe': serializer.toJson<double?>(rpe),
+      'restS': serializer.toJson<int?>(restS),
+      'completedAt': serializer.toJson<String?>(completedAt),
+    };
+  }
+
+  WorkoutSetData copyWith({
+    String? updatedAt,
+    Value<String?> deletedAt = const Value.absent(),
+    String? id,
+    String? sessionId,
+    String? exerciseId,
+    int? setIndex,
+    String? setType,
+    Value<double?> weightKg = const Value.absent(),
+    Value<int?> reps = const Value.absent(),
+    Value<double?> rir = const Value.absent(),
+    Value<double?> rpe = const Value.absent(),
+    Value<int?> restS = const Value.absent(),
+    Value<String?> completedAt = const Value.absent(),
+  }) => WorkoutSetData(
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    id: id ?? this.id,
+    sessionId: sessionId ?? this.sessionId,
+    exerciseId: exerciseId ?? this.exerciseId,
+    setIndex: setIndex ?? this.setIndex,
+    setType: setType ?? this.setType,
+    weightKg: weightKg.present ? weightKg.value : this.weightKg,
+    reps: reps.present ? reps.value : this.reps,
+    rir: rir.present ? rir.value : this.rir,
+    rpe: rpe.present ? rpe.value : this.rpe,
+    restS: restS.present ? restS.value : this.restS,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+  );
+  WorkoutSetData copyWithCompanion(WorkoutSetCompanion data) {
+    return WorkoutSetData(
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      id: data.id.present ? data.id.value : this.id,
+      sessionId: data.sessionId.present ? data.sessionId.value : this.sessionId,
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      setIndex: data.setIndex.present ? data.setIndex.value : this.setIndex,
+      setType: data.setType.present ? data.setType.value : this.setType,
+      weightKg: data.weightKg.present ? data.weightKg.value : this.weightKg,
+      reps: data.reps.present ? data.reps.value : this.reps,
+      rir: data.rir.present ? data.rir.value : this.rir,
+      rpe: data.rpe.present ? data.rpe.value : this.rpe,
+      restS: data.restS.present ? data.restS.value : this.restS,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSetData(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('setIndex: $setIndex, ')
+          ..write('setType: $setType, ')
+          ..write('weightKg: $weightKg, ')
+          ..write('reps: $reps, ')
+          ..write('rir: $rir, ')
+          ..write('rpe: $rpe, ')
+          ..write('restS: $restS, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    updatedAt,
+    deletedAt,
+    id,
+    sessionId,
+    exerciseId,
+    setIndex,
+    setType,
+    weightKg,
+    reps,
+    rir,
+    rpe,
+    restS,
+    completedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WorkoutSetData &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.id == this.id &&
+          other.sessionId == this.sessionId &&
+          other.exerciseId == this.exerciseId &&
+          other.setIndex == this.setIndex &&
+          other.setType == this.setType &&
+          other.weightKg == this.weightKg &&
+          other.reps == this.reps &&
+          other.rir == this.rir &&
+          other.rpe == this.rpe &&
+          other.restS == this.restS &&
+          other.completedAt == this.completedAt);
+}
+
+class WorkoutSetCompanion extends UpdateCompanion<WorkoutSetData> {
+  final Value<String> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<String> id;
+  final Value<String> sessionId;
+  final Value<String> exerciseId;
+  final Value<int> setIndex;
+  final Value<String> setType;
+  final Value<double?> weightKg;
+  final Value<int?> reps;
+  final Value<double?> rir;
+  final Value<double?> rpe;
+  final Value<int?> restS;
+  final Value<String?> completedAt;
+  final Value<int> rowid;
+  const WorkoutSetCompanion({
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.sessionId = const Value.absent(),
+    this.exerciseId = const Value.absent(),
+    this.setIndex = const Value.absent(),
+    this.setType = const Value.absent(),
+    this.weightKg = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.rir = const Value.absent(),
+    this.rpe = const Value.absent(),
+    this.restS = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkoutSetCompanion.insert({
+    required String updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String id,
+    required String sessionId,
+    required String exerciseId,
+    required int setIndex,
+    this.setType = const Value.absent(),
+    this.weightKg = const Value.absent(),
+    this.reps = const Value.absent(),
+    this.rir = const Value.absent(),
+    this.rpe = const Value.absent(),
+    this.restS = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : updatedAt = Value(updatedAt),
+       id = Value(id),
+       sessionId = Value(sessionId),
+       exerciseId = Value(exerciseId),
+       setIndex = Value(setIndex);
+  static Insertable<WorkoutSetData> custom({
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<String>? id,
+    Expression<String>? sessionId,
+    Expression<String>? exerciseId,
+    Expression<int>? setIndex,
+    Expression<String>? setType,
+    Expression<double>? weightKg,
+    Expression<int>? reps,
+    Expression<double>? rir,
+    Expression<double>? rpe,
+    Expression<int>? restS,
+    Expression<String>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (id != null) 'id': id,
+      if (sessionId != null) 'session_id': sessionId,
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (setIndex != null) 'set_index': setIndex,
+      if (setType != null) 'set_type': setType,
+      if (weightKg != null) 'weight_kg': weightKg,
+      if (reps != null) 'reps': reps,
+      if (rir != null) 'rir': rir,
+      if (rpe != null) 'rpe': rpe,
+      if (restS != null) 'rest_s': restS,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkoutSetCompanion copyWith({
+    Value<String>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<String>? id,
+    Value<String>? sessionId,
+    Value<String>? exerciseId,
+    Value<int>? setIndex,
+    Value<String>? setType,
+    Value<double?>? weightKg,
+    Value<int?>? reps,
+    Value<double?>? rir,
+    Value<double?>? rpe,
+    Value<int?>? restS,
+    Value<String?>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return WorkoutSetCompanion(
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      id: id ?? this.id,
+      sessionId: sessionId ?? this.sessionId,
+      exerciseId: exerciseId ?? this.exerciseId,
+      setIndex: setIndex ?? this.setIndex,
+      setType: setType ?? this.setType,
+      weightKg: weightKg ?? this.weightKg,
+      reps: reps ?? this.reps,
+      rir: rir ?? this.rir,
+      rpe: rpe ?? this.rpe,
+      restS: restS ?? this.restS,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (sessionId.present) {
+      map['session_id'] = Variable<String>(sessionId.value);
+    }
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (setIndex.present) {
+      map['set_index'] = Variable<int>(setIndex.value);
+    }
+    if (setType.present) {
+      map['set_type'] = Variable<String>(setType.value);
+    }
+    if (weightKg.present) {
+      map['weight_kg'] = Variable<double>(weightKg.value);
+    }
+    if (reps.present) {
+      map['reps'] = Variable<int>(reps.value);
+    }
+    if (rir.present) {
+      map['rir'] = Variable<double>(rir.value);
+    }
+    if (rpe.present) {
+      map['rpe'] = Variable<double>(rpe.value);
+    }
+    if (restS.present) {
+      map['rest_s'] = Variable<int>(restS.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<String>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkoutSetCompanion(')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('id: $id, ')
+          ..write('sessionId: $sessionId, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('setIndex: $setIndex, ')
+          ..write('setType: $setType, ')
+          ..write('weightKg: $weightKg, ')
+          ..write('reps: $reps, ')
+          ..write('rir: $rir, ')
+          ..write('rpe: $rpe, ')
+          ..write('restS: $restS, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

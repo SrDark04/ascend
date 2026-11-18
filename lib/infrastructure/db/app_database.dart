@@ -1,5 +1,6 @@
 import 'package:ascend/application/ports/database_diagnostics.dart';
 import 'package:ascend/domain/common/local_date.dart';
+import 'package:ascend/infrastructure/db/app_database.steps.dart';
 import 'package:ascend/infrastructure/db/converters.dart';
 import 'package:ascend/infrastructure/db/tables/exercise.dart';
 import 'package:ascend/infrastructure/db/tables/user_profile.dart';
@@ -29,11 +30,24 @@ class AppDatabase extends _$AppDatabase implements DatabaseDiagnostics {
   new(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: stepByStep(
+      // v2 (1.1): ocultar/archivar ejercicios y orden de músculos. Solo
+      // añade columnas con valor por defecto: no toca datos existentes.
+      from1To2: (m, schema) async {
+        await m.addColumn(schema.exercise, schema.exercise.archivedAt);
+        await m.addColumn(schema.muscleGroup, schema.muscleGroup.sortOrder);
+      },
+      // v3 (1.1b): notas de técnica de los ejercicios propios. Columna
+      // nueva y vacía: no toca datos existentes.
+      from2To3: (m, schema) async {
+        await m.addColumn(schema.exercise, schema.exercise.techniqueNotes);
+      },
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

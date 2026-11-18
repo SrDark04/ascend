@@ -1,0 +1,1368 @@
+{
+  "version": 1,
+  "_comment": "Guías de técnica de Ascend (orientativas). Generado por tool/guides/build_guides.py.",
+  "patterns": {
+    "01a1e6cd-a800-7001-8000-000000000001": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000002": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000003": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000004": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000005": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000006": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000007": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000008": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000009": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-00000000000a": "fly",
+    "01a1e6cd-a800-7001-8000-00000000000b": "fly",
+    "01a1e6cd-a800-7001-8000-00000000000c": "fly",
+    "01a1e6cd-a800-7001-8000-00000000000d": "fly",
+    "01a1e6cd-a800-7001-8000-00000000000e": "fly",
+    "01a1e6cd-a800-7001-8000-00000000000f": "dip",
+    "01a1e6cd-a800-7001-8000-000000000010": "pushUp",
+    "01a1e6cd-a800-7001-8000-000000000011": "pullover",
+    "01a1e6cd-a800-7001-8000-000000000012": "verticalPull",
+    "01a1e6cd-a800-7001-8000-000000000013": "verticalPull",
+    "01a1e6cd-a800-7001-8000-000000000014": "verticalPull",
+    "01a1e6cd-a800-7001-8000-000000000015": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-000000000016": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-000000000017": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-000000000018": "row",
+    "01a1e6cd-a800-7001-8000-000000000019": "row",
+    "01a1e6cd-a800-7001-8000-00000000001a": "row",
+    "01a1e6cd-a800-7001-8000-00000000001b": "rowSeated",
+    "01a1e6cd-a800-7001-8000-00000000001c": "rowSeated",
+    "01a1e6cd-a800-7001-8000-00000000001d": "row",
+    "01a1e6cd-a800-7001-8000-00000000001e": "row",
+    "01a1e6cd-a800-7001-8000-000000000020": "pullover",
+    "01a1e6cd-a800-7001-8000-000000000021": "shrug",
+    "01a1e6cd-a800-7001-8000-000000000022": "shrug",
+    "01a1e6cd-a800-7001-8000-000000000023": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-000000000024": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000025": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000026": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000027": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000028": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000029": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-00000000002a": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-00000000002b": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-00000000002c": "frontRaise",
+    "01a1e6cd-a800-7001-8000-00000000002d": "frontRaise",
+    "01a1e6cd-a800-7001-8000-00000000002e": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-00000000002f": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-000000000030": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-000000000032": "curl",
+    "01a1e6cd-a800-7001-8000-000000000033": "curl",
+    "01a1e6cd-a800-7001-8000-000000000034": "curl",
+    "01a1e6cd-a800-7001-8000-000000000035": "curl",
+    "01a1e6cd-a800-7001-8000-000000000036": "curl",
+    "01a1e6cd-a800-7001-8000-000000000037": "curl",
+    "01a1e6cd-a800-7001-8000-000000000038": "curl",
+    "01a1e6cd-a800-7001-8000-000000000039": "curl",
+    "01a1e6cd-a800-7001-8000-00000000003a": "curl",
+    "01a1e6cd-a800-7001-8000-00000000003b": "curl",
+    "01a1e6cd-a800-7001-8000-00000000003c": "curl",
+    "01a1e6cd-a800-7001-8000-00000000003d": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-00000000003e": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-00000000003f": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-000000000040": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-000000000041": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-000000000042": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-000000000043": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-000000000044": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000045": "dip",
+    "01a1e6cd-a800-7001-8000-000000000046": "dip",
+    "01a1e6cd-a800-7001-8000-000000000049": "curl",
+    "01a1e6cd-a800-7001-8000-00000000004a": "carry",
+    "01a1e6cd-a800-7001-8000-00000000004b": "squat",
+    "01a1e6cd-a800-7001-8000-00000000004c": "squat",
+    "01a1e6cd-a800-7001-8000-00000000004d": "squat",
+    "01a1e6cd-a800-7001-8000-00000000004e": "squat",
+    "01a1e6cd-a800-7001-8000-00000000004f": "squat",
+    "01a1e6cd-a800-7001-8000-000000000050": "squat",
+    "01a1e6cd-a800-7001-8000-000000000051": "squat",
+    "01a1e6cd-a800-7001-8000-000000000052": "squat",
+    "01a1e6cd-a800-7001-8000-000000000053": "legPress",
+    "01a1e6cd-a800-7001-8000-000000000054": "legPress",
+    "01a1e6cd-a800-7001-8000-000000000055": "legExtension",
+    "01a1e6cd-a800-7001-8000-000000000056": "squat",
+    "01a1e6cd-a800-7001-8000-000000000057": "lunge",
+    "01a1e6cd-a800-7001-8000-000000000058": "lunge",
+    "01a1e6cd-a800-7001-8000-000000000059": "lunge",
+    "01a1e6cd-a800-7001-8000-00000000005a": "lunge",
+    "01a1e6cd-a800-7001-8000-00000000005b": "lunge",
+    "01a1e6cd-a800-7001-8000-00000000005c": "hinge",
+    "01a1e6cd-a800-7001-8000-00000000005d": "hinge",
+    "01a1e6cd-a800-7001-8000-00000000005e": "hinge",
+    "01a1e6cd-a800-7001-8000-00000000005f": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000060": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000061": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000062": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000063": "legCurl",
+    "01a1e6cd-a800-7001-8000-000000000064": "legCurl",
+    "01a1e6cd-a800-7001-8000-000000000065": "legCurl",
+    "01a1e6cd-a800-7001-8000-000000000066": "legCurl",
+    "01a1e6cd-a800-7001-8000-000000000067": "hipThrust",
+    "01a1e6cd-a800-7001-8000-000000000068": "hipThrust",
+    "01a1e6cd-a800-7001-8000-000000000069": "hipThrust",
+    "01a1e6cd-a800-7001-8000-00000000006b": "hipAbduction",
+    "01a1e6cd-a800-7001-8000-00000000006c": "swing",
+    "01a1e6cd-a800-7001-8000-00000000006d": "hipExtension",
+    "01a1e6cd-a800-7001-8000-00000000006e": "hinge",
+    "01a1e6cd-a800-7001-8000-00000000006f": "hipAdduction",
+    "01a1e6cd-a800-7001-8000-000000000070": "hipAdduction",
+    "01a1e6cd-a800-7001-8000-000000000072": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000073": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000074": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000075": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000076": "plank",
+    "01a1e6cd-a800-7001-8000-000000000077": "plank",
+    "01a1e6cd-a800-7001-8000-000000000078": "crunch",
+    "01a1e6cd-a800-7001-8000-000000000079": "crunch",
+    "01a1e6cd-a800-7001-8000-00000000007a": "hangingLegRaise",
+    "01a1e6cd-a800-7001-8000-00000000007b": "hangingLegRaise",
+    "01a1e6cd-a800-7001-8000-00000000007c": "plank",
+    "01a1e6cd-a800-7001-8000-00000000007d": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-00000000007e": "pallofPress",
+    "01a1e6cd-a800-7001-8000-00000000007f": "crunch",
+    "01a1e6cd-a800-7001-8000-000000000081": "verticalPush",
+    "01a1e6cd-a800-7001-8000-000000000083": "row",
+    "01a1e6cd-a800-7001-8000-000000000085": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-000000000086": "row",
+    "01a1e6cd-a800-7001-8000-000000000087": "curl",
+    "01a1e6cd-a800-7001-8000-000000000088": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-000000000089": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-00000000008a": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-00000000008b": "pallofPress",
+    "01a1e6cd-a800-7001-8000-00000000008c": "pallofPress",
+    "01a1e6cd-a800-7001-8000-00000000008d": "fly",
+    "01a1e6cd-a800-7001-8000-00000000008e": "fly",
+    "01a1e6cd-a800-7001-8000-00000000008f": "fly",
+    "01a1e6cd-a800-7001-8000-000000000090": "pushUp",
+    "01a1e6cd-a800-7001-8000-000000000091": "pushUp",
+    "01a1e6cd-a800-7001-8000-000000000092": "pushUp",
+    "01a1e6cd-a800-7001-8000-000000000093": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000094": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000095": "dip",
+    "01a1e6cd-a800-7001-8000-000000000096": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-000000000097": "verticalPull",
+    "01a1e6cd-a800-7001-8000-000000000098": "verticalPull",
+    "01a1e6cd-a800-7001-8000-000000000099": "verticalPull",
+    "01a1e6cd-a800-7001-8000-00000000009a": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-00000000009b": "verticalPush",
+    "01a1e6cd-a800-7001-8000-00000000009c": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-00000000009d": "verticalPullSeated",
+    "01a1e6cd-a800-7001-8000-00000000009e": "rowSeated",
+    "01a1e6cd-a800-7001-8000-00000000009f": "row",
+    "01a1e6cd-a800-7001-8000-0000000000a0": "row",
+    "01a1e6cd-a800-7001-8000-0000000000a1": "rowSeated",
+    "01a1e6cd-a800-7001-8000-0000000000a2": "rowSeated",
+    "01a1e6cd-a800-7001-8000-0000000000a3": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000a4": "row",
+    "01a1e6cd-a800-7001-8000-0000000000a5": "pullover",
+    "01a1e6cd-a800-7001-8000-0000000000a6": "rowSeated",
+    "01a1e6cd-a800-7001-8000-0000000000a7": "hipExtension",
+    "01a1e6cd-a800-7001-8000-0000000000a9": "shrug",
+    "01a1e6cd-a800-7001-8000-0000000000aa": "shrug",
+    "01a1e6cd-a800-7001-8000-0000000000ab": "shrug",
+    "01a1e6cd-a800-7001-8000-0000000000ac": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000ad": "frontRaise",
+    "01a1e6cd-a800-7001-8000-0000000000ae": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000af": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b0": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b1": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b2": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b3": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b4": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b5": "verticalPush",
+    "01a1e6cd-a800-7001-8000-0000000000b6": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000b7": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000b8": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000b9": "frontRaise",
+    "01a1e6cd-a800-7001-8000-0000000000ba": "frontRaise",
+    "01a1e6cd-a800-7001-8000-0000000000bb": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000bc": "lateralRaise",
+    "01a1e6cd-a800-7001-8000-0000000000bd": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000be": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000bf": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c0": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c1": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c2": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c3": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c4": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c5": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000c6": "verticalPull",
+    "01a1e6cd-a800-7001-8000-0000000000c7": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-0000000000c8": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-0000000000c9": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-0000000000ca": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-0000000000cb": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-0000000000cc": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-0000000000cd": "tricepsOverhead",
+    "01a1e6cd-a800-7001-8000-0000000000ce": "tricepsPushdown",
+    "01a1e6cd-a800-7001-8000-0000000000cf": "dip",
+    "01a1e6cd-a800-7001-8000-0000000000d0": "pushUp",
+    "01a1e6cd-a800-7001-8000-0000000000d3": "curl",
+    "01a1e6cd-a800-7001-8000-0000000000d5": "verticalPull",
+    "01a1e6cd-a800-7001-8000-0000000000d7": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000d8": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000d9": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000da": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000db": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000dc": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000dd": "lunge",
+    "01a1e6cd-a800-7001-8000-0000000000de": "lunge",
+    "01a1e6cd-a800-7001-8000-0000000000df": "lunge",
+    "01a1e6cd-a800-7001-8000-0000000000e0": "lunge",
+    "01a1e6cd-a800-7001-8000-0000000000e1": "legPress",
+    "01a1e6cd-a800-7001-8000-0000000000e2": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000e3": "legExtension",
+    "01a1e6cd-a800-7001-8000-0000000000e4": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000e5": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000e6": "lunge",
+    "01a1e6cd-a800-7001-8000-0000000000e7": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000e8": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000e9": "squat",
+    "01a1e6cd-a800-7001-8000-0000000000ea": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000eb": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000ec": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000ed": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000ee": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000ef": "legCurl",
+    "01a1e6cd-a800-7001-8000-0000000000f0": "legCurl",
+    "01a1e6cd-a800-7001-8000-0000000000f1": "legCurl",
+    "01a1e6cd-a800-7001-8000-0000000000f2": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000f3": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000f4": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000f5": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000f6": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000f7": "hipThrust",
+    "01a1e6cd-a800-7001-8000-0000000000fa": "hipAbduction",
+    "01a1e6cd-a800-7001-8000-0000000000fb": "hipAbduction",
+    "01a1e6cd-a800-7001-8000-0000000000fc": "hipAbduction",
+    "01a1e6cd-a800-7001-8000-0000000000fd": "hipExtension",
+    "01a1e6cd-a800-7001-8000-0000000000fe": "hinge",
+    "01a1e6cd-a800-7001-8000-0000000000ff": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000100": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000101": "swing",
+    "01a1e6cd-a800-7001-8000-000000000102": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000103": "squat",
+    "01a1e6cd-a800-7001-8000-000000000104": "squat",
+    "01a1e6cd-a800-7001-8000-000000000105": "hipAdduction",
+    "01a1e6cd-a800-7001-8000-000000000106": "lunge",
+    "01a1e6cd-a800-7001-8000-000000000107": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000108": "calfRaise",
+    "01a1e6cd-a800-7001-8000-000000000109": "calfRaise",
+    "01a1e6cd-a800-7001-8000-00000000010a": "calfRaise",
+    "01a1e6cd-a800-7001-8000-00000000010b": "calfRaise",
+    "01a1e6cd-a800-7001-8000-00000000010c": "crunch",
+    "01a1e6cd-a800-7001-8000-00000000010d": "crunch",
+    "01a1e6cd-a800-7001-8000-00000000010e": "crunch",
+    "01a1e6cd-a800-7001-8000-00000000010f": "crunch",
+    "01a1e6cd-a800-7001-8000-000000000110": "crunch",
+    "01a1e6cd-a800-7001-8000-000000000112": "hangingLegRaise",
+    "01a1e6cd-a800-7001-8000-000000000113": "hangingLegRaise",
+    "01a1e6cd-a800-7001-8000-000000000114": "hangingLegRaise",
+    "01a1e6cd-a800-7001-8000-000000000115": "plank",
+    "01a1e6cd-a800-7001-8000-000000000116": "plank",
+    "01a1e6cd-a800-7001-8000-000000000119": "horizontalPush",
+    "01a1e6cd-a800-7001-8000-00000000011a": "pallofPress",
+    "01a1e6cd-a800-7001-8000-00000000011b": "carry",
+    "01a1e6cd-a800-7001-8000-00000000011f": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000120": "hinge",
+    "01a1e6cd-a800-7001-8000-000000000122": "carry"
+  },
+  "guides": {
+    "01a1e6cd-a800-7001-8000-00000000004b": {
+      "prep": [
+        "Coloca la barra en el rack a la altura de la parte media del pecho.",
+        "Apoya la barra sobre la parte alta de la espalda (no sobre el cuello) y agárrala con las manos a una anchura cómoda.",
+        "Sácala del rack con un paso atrás y separa los pies un poco más que la anchura de las caderas, con las puntas ligeramente hacia fuera."
+      ],
+      "steps": [
+        "Toma aire y tensa el abdomen como si fueras a recibir un empujón.",
+        "Baja flexionando caderas y rodillas a la vez, como si te sentaras entre los talones.",
+        "Desciende hasta donde puedas mantener la espalda neutra y los talones apoyados.",
+        "Sube empujando el suelo con todo el pie hasta quedar de pie."
+      ],
+      "cues": [
+        "Rodillas en la misma dirección que las puntas de los pies.",
+        "Peso repartido en todo el pie, sin despegar los talones.",
+        "Pecho orgulloso y espalda neutra durante todo el recorrido."
+      ],
+      "errors": [
+        "Juntar las rodillas hacia dentro al subir.",
+        "Redondear la zona lumbar al final de la bajada.",
+        "Subir primero la cadera y dejar el pecho atrás."
+      ],
+      "safety": "Si vas a acercarte al fallo, usa topes de seguridad o pide a alguien que te asista."
+    },
+    "01a1e6cd-a800-7001-8000-00000000004c": {
+      "prep": [
+        "Coloca la barra en el rack a la altura de los hombros.",
+        "Apóyala sobre la parte delantera de los hombros, cerca del cuello, con los codos altos y los dedos sujetando la barra.",
+        "Sácala del rack y separa los pies a la anchura de las caderas o un poco más."
+      ],
+      "steps": [
+        "Toma aire y tensa el abdomen.",
+        "Baja manteniendo el tronco lo más vertical posible y los codos altos.",
+        "Desciende hasta donde mantengas la espalda neutra.",
+        "Sube empujando el suelo sin dejar caer los codos."
+      ],
+      "cues": [
+        "Codos apuntando hacia delante durante todo el movimiento.",
+        "Rodillas alineadas con las puntas de los pies."
+      ],
+      "errors": [
+        "Dejar caer los codos: la barra se va hacia delante.",
+        "Inclinar demasiado el tronco."
+      ],
+      "safety": "Si vas a acercarte al fallo, usa topes de seguridad o pide a alguien que te asista."
+    },
+    "01a1e6cd-a800-7001-8000-00000000004d": {
+      "prep": [
+        "Sujeta una mancuerna en vertical, pegada al pecho, con ambas manos bajo el disco superior.",
+        "Separa los pies algo más que la anchura de las caderas, con las puntas ligeramente hacia fuera."
+      ],
+      "steps": [
+        "Tensa el abdomen.",
+        "Baja entre las piernas manteniendo la mancuerna pegada al pecho y el tronco erguido.",
+        "Desciende hasta donde mantengas la espalda neutra.",
+        "Sube empujando el suelo con todo el pie."
+      ],
+      "cues": [
+        "Codos por dentro de las rodillas al bajar.",
+        "Talones siempre apoyados."
+      ],
+      "errors": [
+        "Separar la mancuerna del cuerpo.",
+        "Juntar las rodillas al subir."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000050": {
+      "prep": [
+        "Apoya la espalda y los hombros en las almohadillas de la máquina.",
+        "Coloca los pies en la plataforma a la anchura de las caderas.",
+        "Quita los seguros de la máquina."
+      ],
+      "steps": [
+        "Baja de forma controlada flexionando las rodillas.",
+        "Desciende hasta donde mantengas la zona lumbar apoyada en el respaldo.",
+        "Sube empujando la plataforma con todo el pie sin bloquear las rodillas de golpe.",
+        "Al terminar, vuelve a poner los seguros."
+      ],
+      "cues": [
+        "Espalda siempre en contacto con el respaldo.",
+        "Rodillas en la dirección de las puntas de los pies."
+      ],
+      "errors": [
+        "Despegar la zona lumbar al bajar mucho.",
+        "Bloquear las rodillas con un golpe al subir."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000053": {
+      "prep": [
+        "Siéntate con la espalda y la cadera bien apoyadas en el respaldo.",
+        "Coloca los pies en la plataforma a la anchura de las caderas.",
+        "Extiende las piernas y quita los seguros."
+      ],
+      "steps": [
+        "Baja la plataforma de forma controlada flexionando las rodillas.",
+        "Detente antes de que la cadera se despegue del asiento.",
+        "Empuja con todo el pie hasta casi extender las piernas.",
+        "Al terminar, vuelve a poner los seguros."
+      ],
+      "cues": [
+        "Cadera y zona lumbar siempre apoyadas.",
+        "Rodillas alineadas con las puntas de los pies."
+      ],
+      "errors": [
+        "Bajar tanto que la cadera se levanta del asiento.",
+        "Bloquear las rodillas de golpe arriba.",
+        "Empujar solo con las puntas de los pies."
+      ],
+      "safety": "Nunca quites las manos de los seguros hasta tener la plataforma controlada."
+    },
+    "01a1e6cd-a800-7001-8000-00000000005a": {
+      "prep": [
+        "Colócate de espaldas a un banco, a una zancada de distancia.",
+        "Apoya el empeine del pie trasero sobre el banco y sujeta una mancuerna en cada mano."
+      ],
+      "steps": [
+        "Baja flexionando la rodilla delantera hasta que la trasera se acerque al suelo.",
+        "Mantén el tronco estable y el peso sobre la pierna delantera.",
+        "Sube empujando con el pie delantero.",
+        "Completa las repeticiones y cambia de pierna."
+      ],
+      "cues": [
+        "Rodilla delantera alineada con el pie.",
+        "Pie delantero completamente apoyado."
+      ],
+      "errors": [
+        "Colocar el pie delantero demasiado cerca del banco.",
+        "Dejar que la rodilla delantera se vaya hacia dentro."
+      ],
+      "safety": "Empieza sin peso hasta dominar el equilibrio."
+    },
+    "01a1e6cd-a800-7001-8000-000000000057": {
+      "prep": [
+        "De pie, con los pies a la anchura de las caderas y una mancuerna en cada mano."
+      ],
+      "steps": [
+        "Da un paso largo hacia delante.",
+        "Baja hasta que la rodilla trasera se acerque al suelo, con el tronco erguido.",
+        "Empuja con el pie delantero para volver a la posición inicial.",
+        "Alterna las piernas o completa una serie con cada una."
+      ],
+      "cues": [
+        "Rodilla delantera alineada con el pie.",
+        "Paso lo bastante largo para que el talón delantero no se despegue."
+      ],
+      "errors": [
+        "Dar un paso demasiado corto.",
+        "Golpear la rodilla trasera contra el suelo."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000055": {
+      "prep": [
+        "Ajusta el respaldo para que tus rodillas queden alineadas con el eje de la máquina.",
+        "Coloca el rodillo sobre la parte baja de las espinillas, por encima de los tobillos.",
+        "Sujeta las asas laterales."
+      ],
+      "steps": [
+        "Extiende las rodillas hasta casi estirar las piernas.",
+        "Mantén un instante arriba.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Espalda apoyada y cadera en el asiento.",
+        "Movimiento controlado en ambos sentidos."
+      ],
+      "errors": [
+        "Dar impulso con la cadera.",
+        "Dejar caer el peso en la bajada."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000005c": {
+      "prep": [
+        "Colócate con la barra sobre la mitad del pie y los pies a la anchura de las caderas.",
+        "Agarra la barra por fuera de las piernas con los brazos estirados.",
+        "Baja la cadera hasta que las espinillas toquen la barra, con el pecho alto y la espalda neutra."
+      ],
+      "steps": [
+        "Toma aire, tensa el abdomen y «aprieta» la barra contra el cuerpo.",
+        "Empuja el suelo con las piernas y extiende la cadera, con la barra pegada al cuerpo.",
+        "Termina de pie, con la cadera extendida, sin echarte hacia atrás.",
+        "Baja la barra invirtiendo el movimiento: primero la cadera hacia atrás y después las rodillas."
+      ],
+      "cues": [
+        "La barra sube en línea recta, rozando las piernas.",
+        "Espalda neutra de principio a fin.",
+        "Hombros por encima o ligeramente por delante de la barra al empezar."
+      ],
+      "errors": [
+        "Redondear la espalda.",
+        "Alejar la barra del cuerpo.",
+        "Hiperextender la zona lumbar al terminar."
+      ],
+      "safety": "Es un ejercicio técnico: aprende la posición con poco peso y aumenta poco a poco."
+    },
+    "01a1e6cd-a800-7001-8000-00000000005d": {
+      "prep": [
+        "Separa mucho los pies, con las puntas hacia fuera, y coloca la barra sobre la mitad del pie.",
+        "Agarra la barra por dentro de las piernas con los brazos estirados.",
+        "Baja la cadera con el pecho alto y las rodillas abiertas hacia las puntas."
+      ],
+      "steps": [
+        "Tensa el abdomen y empuja el suelo «hacia fuera» con los pies.",
+        "Sube extendiendo cadera y rodillas a la vez, con la barra pegada al cuerpo.",
+        "Termina de pie y baja controlando."
+      ],
+      "cues": [
+        "Rodillas abiertas en la dirección de los pies.",
+        "Tronco más vertical que en el peso muerto convencional."
+      ],
+      "errors": [
+        "Dejar que las rodillas se cierren.",
+        "Levantar la cadera antes que la barra."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000005f": {
+      "prep": [
+        "De pie, con la barra en las manos a la anchura de los hombros y los pies a la anchura de las caderas.",
+        "Rodillas ligeramente flexionadas."
+      ],
+      "steps": [
+        "Lleva la cadera hacia atrás mientras la barra baja pegada a los muslos.",
+        "Baja hasta notar estiramiento en la parte posterior del muslo, manteniendo la espalda neutra.",
+        "Vuelve extendiendo la cadera y apretando los glúteos."
+      ],
+      "cues": [
+        "El movimiento es de cadera, no de espalda.",
+        "La flexión de rodillas apenas cambia.",
+        "Barra cerca de las piernas."
+      ],
+      "errors": [
+        "Redondear la espalda para bajar más.",
+        "Convertirlo en una sentadilla doblando mucho las rodillas."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000060": {
+      "prep": [
+        "De pie, con una mancuerna en cada mano delante de los muslos.",
+        "Rodillas ligeramente flexionadas."
+      ],
+      "steps": [
+        "Lleva la cadera hacia atrás mientras las mancuernas bajan cerca de las piernas.",
+        "Baja hasta notar estiramiento en la parte posterior del muslo, con la espalda neutra.",
+        "Vuelve extendiendo la cadera."
+      ],
+      "cues": [
+        "Espalda neutra todo el recorrido.",
+        "Mancuernas cerca del cuerpo."
+      ],
+      "errors": [
+        "Redondear la espalda.",
+        "Bajar las mancuernas lejos del cuerpo."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000067": {
+      "prep": [
+        "Siéntate en el suelo con la parte alta de la espalda apoyada en un banco.",
+        "Coloca la barra sobre la cadera (usa una almohadilla) y los pies apoyados a la anchura de las caderas."
+      ],
+      "steps": [
+        "Empuja con los talones y eleva la cadera hasta alinear hombros, cadera y rodillas.",
+        "Aprieta los glúteos un instante arriba.",
+        "Baja la cadera de forma controlada."
+      ],
+      "cues": [
+        "Arriba, las espinillas quedan más o menos verticales.",
+        "Barbilla ligeramente hacia el pecho."
+      ],
+      "errors": [
+        "Arquear la zona lumbar para subir más.",
+        "Pies demasiado cerca o demasiado lejos."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000069": {
+      "prep": [
+        "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados a la anchura de las caderas.",
+        "Brazos a los lados."
+      ],
+      "steps": [
+        "Empuja con los talones y eleva la cadera hasta alinear hombros, cadera y rodillas.",
+        "Aprieta los glúteos un instante arriba.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "El esfuerzo sale de los glúteos, no de la zona lumbar."
+      ],
+      "errors": [
+        "Arquear la espalda al subir."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000063": {
+      "prep": [
+        "Túmbate boca abajo con las rodillas justo por fuera del borde del banco.",
+        "Coloca el rodillo sobre la parte baja de las pantorrillas, por encima de los talones.",
+        "Sujeta las asas."
+      ],
+      "steps": [
+        "Flexiona las rodillas llevando los talones hacia los glúteos.",
+        "Mantén un instante arriba.",
+        "Baja de forma controlada sin dejar caer el peso."
+      ],
+      "cues": [
+        "Cadera pegada al banco."
+      ],
+      "errors": [
+        "Levantar la cadera para ayudarte.",
+        "Bajar sin control."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000064": {
+      "prep": [
+        "Ajusta el respaldo para que las rodillas queden alineadas con el eje de la máquina.",
+        "Coloca el rodillo bajo las pantorrillas y baja la almohadilla sobre los muslos."
+      ],
+      "steps": [
+        "Flexiona las rodillas llevando los talones hacia abajo y atrás.",
+        "Mantén un instante al final.",
+        "Vuelve de forma controlada."
+      ],
+      "cues": [
+        "Espalda apoyada y muslos sujetos."
+      ],
+      "errors": [
+        "Hacer el recorrido incompleto.",
+        "Soltar el peso en la vuelta."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000072": {
+      "prep": [
+        "Colócate bajo las almohadillas con la parte delantera de los pies en el borde de la plataforma.",
+        "Piernas casi estiradas."
+      ],
+      "steps": [
+        "Baja los talones hasta notar estiramiento en la pantorrilla.",
+        "Sube sobre las puntas de los pies lo más alto que puedas.",
+        "Mantén un instante arriba y baja despacio."
+      ],
+      "cues": [
+        "Recorrido completo: abajo estirado, arriba contraído."
+      ],
+      "errors": [
+        "Rebotar abajo.",
+        "Doblar las rodillas para ayudarte."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000073": {
+      "prep": [
+        "Siéntate con la parte delantera de los pies en la plataforma y la almohadilla sobre los muslos, cerca de las rodillas."
+      ],
+      "steps": [
+        "Baja los talones hasta notar estiramiento.",
+        "Sube sobre las puntas de los pies.",
+        "Mantén un instante arriba y baja despacio."
+      ],
+      "cues": [
+        "Movimiento lento y completo."
+      ],
+      "errors": [
+        "Rebotar abajo.",
+        "Recorrido corto."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000006b": {
+      "prep": [
+        "Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas."
+      ],
+      "steps": [
+        "Separa las piernas empujando hacia fuera.",
+        "Mantén un instante en la apertura máxima cómoda.",
+        "Vuelve de forma controlada."
+      ],
+      "cues": [
+        "Espalda apoyada y movimiento controlado."
+      ],
+      "errors": [
+        "Dar impulso con el tronco.",
+        "Dejar que el peso cierre las piernas de golpe."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000006f": {
+      "prep": [
+        "Siéntate con la espalda apoyada y las almohadillas por dentro de las rodillas.",
+        "Ajusta la apertura inicial a una posición cómoda."
+      ],
+      "steps": [
+        "Junta las piernas apretando hacia dentro.",
+        "Vuelve de forma controlada hasta la posición inicial."
+      ],
+      "cues": [
+        "No fuerces una apertura inicial que te resulte incómoda."
+      ],
+      "errors": [
+        "Dejar que el peso abra las piernas de golpe."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000006d": {
+      "prep": [
+        "Colócate en el banco de hiperextensiones con el borde del apoyo justo bajo la cadera.",
+        "Sujeta los pies bajo los rodillos y cruza los brazos sobre el pecho."
+      ],
+      "steps": [
+        "Baja el tronco flexionando la cadera, con la espalda neutra.",
+        "Sube extendiendo la cadera y apretando los glúteos hasta alinear el tronco con las piernas."
+      ],
+      "cues": [
+        "El movimiento sale de la cadera."
+      ],
+      "errors": [
+        "Subir por encima de la línea del cuerpo arqueando la zona lumbar."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000006c": {
+      "prep": [
+        "Coloca la kettlebell un poco por delante de ti y separa los pies algo más que la anchura de las caderas.",
+        "Agárrala con ambas manos llevando la cadera hacia atrás, con la espalda neutra."
+      ],
+      "steps": [
+        "Lleva la kettlebell hacia atrás entre las piernas.",
+        "Extiende la cadera con fuerza y deja que los brazos acompañen la kettlebell hasta la altura del pecho.",
+        "Deja que baje y vuelve a llevar la cadera hacia atrás."
+      ],
+      "cues": [
+        "El impulso sale de la cadera, no de los brazos.",
+        "Arriba, el cuerpo queda recto y los glúteos apretados."
+      ],
+      "errors": [
+        "Hacer una sentadilla en vez de una bisagra de cadera.",
+        "Levantar la kettlebell con los hombros."
+      ],
+      "safety": "Asegúrate de tener espacio libre delante y detrás."
+    },
+    "01a1e6cd-a800-7001-8000-000000000001": {
+      "prep": [
+        "Túmbate en el banco con los ojos bajo la barra.",
+        "Agarra la barra algo más abierto que los hombros.",
+        "Junta las escápulas, apoya los pies firmes en el suelo y mantén los glúteos en el banco."
+      ],
+      "steps": [
+        "Saca la barra del soporte con los brazos estirados.",
+        "Bájala de forma controlada hasta rozar la parte media-baja del pecho.",
+        "Empuja hasta estirar los brazos, sin despegar los hombros del banco."
+      ],
+      "cues": [
+        "Codos ligeramente cerrados respecto al tronco, no a 90°.",
+        "Muñecas firmes, alineadas sobre los codos.",
+        "Escápulas juntas todo el tiempo."
+      ],
+      "errors": [
+        "Rebotar la barra en el pecho.",
+        "Despegar la cadera del banco.",
+        "Abrir los codos completamente hacia los lados."
+      ],
+      "safety": "Si vas a acercarte al fallo, usa topes de seguridad o pide a alguien que te asista."
+    },
+    "01a1e6cd-a800-7001-8000-000000000004": {
+      "prep": [
+        "Siéntate con las mancuernas sobre los muslos y túmbate llevándolas a la altura del pecho.",
+        "Junta las escápulas y apoya los pies en el suelo."
+      ],
+      "steps": [
+        "Empuja las mancuernas hacia arriba hasta casi estirar los brazos.",
+        "Bájalas de forma controlada a los lados del pecho."
+      ],
+      "cues": [
+        "Codos ligeramente cerrados respecto al tronco.",
+        "Muñecas firmes sobre los codos."
+      ],
+      "errors": [
+        "Bajar sin control.",
+        "Chocar las mancuernas arriba."
+      ],
+      "safety": "Al terminar, apoya las mancuernas en los muslos antes de incorporarte; no las sueltes por los lados."
+    },
+    "01a1e6cd-a800-7001-8000-000000000005": {
+      "prep": [
+        "Ajusta el banco con una inclinación moderada.",
+        "Siéntate y túmbate llevando las mancuernas a la altura de la parte alta del pecho.",
+        "Junta las escápulas y apoya los pies."
+      ],
+      "steps": [
+        "Empuja las mancuernas hacia arriba hasta casi estirar los brazos.",
+        "Bájalas de forma controlada a los lados de la parte alta del pecho."
+      ],
+      "cues": [
+        "Escápulas juntas y pecho alto."
+      ],
+      "errors": [
+        "Inclinar demasiado el banco: el trabajo pasa a los hombros.",
+        "Arquear en exceso la espalda."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000007": {
+      "prep": [
+        "Ajusta el asiento para que las asas queden a la altura de la mitad del pecho.",
+        "Apoya la espalda y junta las escápulas."
+      ],
+      "steps": [
+        "Empuja las asas hasta casi estirar los brazos.",
+        "Vuelve de forma controlada hasta notar estiramiento en el pecho."
+      ],
+      "cues": [
+        "Espalda siempre apoyada."
+      ],
+      "errors": [
+        "Despegar los hombros del respaldo.",
+        "Soltar el peso en la vuelta."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000000a": {
+      "prep": [
+        "Túmbate en un banco plano con las mancuernas sobre el pecho y las palmas enfrentadas.",
+        "Codos ligeramente flexionados."
+      ],
+      "steps": [
+        "Abre los brazos en arco hasta notar estiramiento en el pecho.",
+        "Vuelve juntando las mancuernas por el mismo arco."
+      ],
+      "cues": [
+        "La flexión de los codos no cambia: no es un press.",
+        "Recorrido cómodo, sin forzar el hombro."
+      ],
+      "errors": [
+        "Bajar demasiado y forzar el hombro.",
+        "Convertirlo en un press doblando los codos."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000000d": {
+      "prep": [
+        "Coloca las poleas en la parte alta y agarra un asa con cada mano.",
+        "Da un paso adelante, con un pie delante del otro y el tronco ligeramente inclinado."
+      ],
+      "steps": [
+        "Con los codos ligeramente flexionados, junta las manos delante del pecho en un arco.",
+        "Vuelve de forma controlada hasta notar estiramiento en el pecho."
+      ],
+      "cues": [
+        "El movimiento es de abrazo, con los codos fijos."
+      ],
+      "errors": [
+        "Tirar con los brazos doblando los codos.",
+        "Dejar que las poleas tiren de ti hacia atrás."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000000f": {
+      "prep": [
+        "Sujétate en las paralelas con los brazos estirados y los hombros lejos de las orejas."
+      ],
+      "steps": [
+        "Baja flexionando los codos con el tronco ligeramente inclinado hacia delante.",
+        "Desciende hasta donde puedas sin molestia en los hombros.",
+        "Sube empujando hasta estirar los brazos."
+      ],
+      "cues": [
+        "Hombros abajo, alejados de las orejas.",
+        "Bajada controlada."
+      ],
+      "errors": [
+        "Bajar en exceso con los hombros hacia delante.",
+        "Balancear las piernas."
+      ],
+      "safety": "Si sientes molestias en los hombros, reduce el recorrido o usa la máquina asistida."
+    },
+    "01a1e6cd-a800-7001-8000-000000000010": {
+      "prep": [
+        "Apoya las manos en el suelo algo más abiertas que los hombros.",
+        "Estira las piernas: el cuerpo forma una línea recta de la cabeza a los talones."
+      ],
+      "steps": [
+        "Baja el pecho hacia el suelo flexionando los codos.",
+        "Empuja el suelo hasta estirar los brazos."
+      ],
+      "cues": [
+        "Abdomen y glúteos tensos: el cuerpo no se dobla.",
+        "Codos ligeramente cerrados respecto al tronco."
+      ],
+      "errors": [
+        "Dejar caer la cadera.",
+        "Hacer medio recorrido."
+      ],
+      "safety": "Si aún no puedes hacerlas completas, apoya las manos en un banco o las rodillas en el suelo."
+    },
+    "01a1e6cd-a800-7001-8000-000000000012": {
+      "prep": [
+        "Cuélgate de la barra con las palmas hacia delante, algo más abiertas que los hombros."
+      ],
+      "steps": [
+        "Baja los hombros alejándolos de las orejas.",
+        "Tira llevando los codos hacia abajo hasta que la barbilla supere la barra.",
+        "Baja de forma controlada hasta estirar los brazos."
+      ],
+      "cues": [
+        "Pecho hacia la barra.",
+        "Sin balanceo."
+      ],
+      "errors": [
+        "Hacer medio recorrido.",
+        "Balancearse o dar patadas para subir."
+      ],
+      "safety": "Si aún no puedes hacerlas, usa banda elástica, máquina asistida o jalón al pecho."
+    },
+    "01a1e6cd-a800-7001-8000-000000000013": {
+      "prep": [
+        "Cuélgate de la barra con las palmas hacia ti, a la anchura de los hombros."
+      ],
+      "steps": [
+        "Baja los hombros alejándolos de las orejas.",
+        "Tira hasta que la barbilla supere la barra.",
+        "Baja de forma controlada hasta estirar los brazos."
+      ],
+      "cues": [
+        "Codos hacia abajo y pegados al cuerpo."
+      ],
+      "errors": [
+        "Balancearse.",
+        "No estirar los brazos abajo."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000015": {
+      "prep": [
+        "Ajusta la almohadilla para que fije los muslos.",
+        "Agarra la barra algo más abierto que los hombros y siéntate."
+      ],
+      "steps": [
+        "Inclina ligeramente el tronco hacia atrás.",
+        "Tira de la barra hacia la parte alta del pecho llevando los codos hacia abajo.",
+        "Vuelve de forma controlada hasta estirar los brazos."
+      ],
+      "cues": [
+        "El movimiento empieza bajando los hombros.",
+        "Pecho hacia la barra."
+      ],
+      "errors": [
+        "Echarse muy atrás para tirar con el peso del cuerpo.",
+        "Llevar la barra por detrás de la nuca."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000018": {
+      "prep": [
+        "De pie, con la barra en las manos algo más abierta que los hombros.",
+        "Flexiona un poco las rodillas e inclina el tronco llevando la cadera hacia atrás, con la espalda neutra."
+      ],
+      "steps": [
+        "Tira de la barra hacia la parte baja del pecho o el abdomen, llevando los codos hacia atrás.",
+        "Junta las escápulas arriba.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "El tronco no sube ni baja durante la serie.",
+        "Espalda neutra."
+      ],
+      "errors": [
+        "Dar tirones con la espalda.",
+        "Redondear la zona lumbar."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000001a": {
+      "prep": [
+        "Apoya una mano y la rodilla del mismo lado en un banco.",
+        "Con la otra mano sujeta la mancuerna, brazo estirado y espalda neutra."
+      ],
+      "steps": [
+        "Tira de la mancuerna hacia la cadera llevando el codo hacia atrás.",
+        "Baja de forma controlada hasta estirar el brazo.",
+        "Completa la serie y cambia de lado."
+      ],
+      "cues": [
+        "El tronco no gira.",
+        "Codo cerca del cuerpo."
+      ],
+      "errors": [
+        "Girar el tronco para subir el peso.",
+        "Tirar con el bíceps en vez de con la espalda."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000001b": {
+      "prep": [
+        "Siéntate con los pies apoyados y las rodillas ligeramente flexionadas.",
+        "Agarra el asa con los brazos estirados y el tronco erguido."
+      ],
+      "steps": [
+        "Tira del asa hacia el abdomen llevando los codos hacia atrás.",
+        "Junta las escápulas.",
+        "Vuelve de forma controlada estirando los brazos."
+      ],
+      "cues": [
+        "El tronco apenas se mueve.",
+        "Pecho alto."
+      ],
+      "errors": [
+        "Balancear el tronco adelante y atrás.",
+        "Encoger los hombros."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000001c": {
+      "prep": [
+        "Ajusta el asiento para que las asas queden a la altura de la parte baja del pecho.",
+        "Apoya el pecho en la almohadilla."
+      ],
+      "steps": [
+        "Tira de las asas llevando los codos hacia atrás.",
+        "Junta las escápulas.",
+        "Vuelve de forma controlada."
+      ],
+      "cues": [
+        "Pecho siempre apoyado."
+      ],
+      "errors": [
+        "Separar el pecho de la almohadilla para dar impulso."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000011": {
+      "prep": [
+        "Túmbate en un banco sujetando una mancuerna con ambas manos sobre el pecho.",
+        "Codos ligeramente flexionados."
+      ],
+      "steps": [
+        "Lleva la mancuerna hacia atrás por encima de la cabeza en arco.",
+        "Baja hasta notar estiramiento cómodo.",
+        "Vuelve por el mismo arco hasta encima del pecho."
+      ],
+      "cues": [
+        "Los codos no cambian su flexión."
+      ],
+      "errors": [
+        "Bajar en exceso y forzar el hombro.",
+        "Arquear mucho la espalda."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000024": {
+      "prep": [
+        "De pie, con la barra en el rack a la altura de los hombros.",
+        "Agárrala algo más abierto que los hombros y apóyala sobre la parte delantera de los hombros.",
+        "Pies a la anchura de las caderas."
+      ],
+      "steps": [
+        "Tensa abdomen y glúteos.",
+        "Empuja la barra hacia arriba, apartando un poco la cabeza para que pase.",
+        "Termina con los brazos estirados y la barra sobre la cabeza.",
+        "Baja de forma controlada hasta los hombros."
+      ],
+      "cues": [
+        "Cuerpo firme: no te eches hacia atrás.",
+        "Muñecas sobre los codos."
+      ],
+      "errors": [
+        "Arquear la zona lumbar.",
+        "Empujar la barra hacia delante en vez de hacia arriba."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000025": {
+      "prep": [
+        "Siéntate en un banco con respaldo vertical o casi vertical.",
+        "Sube las mancuernas a la altura de los hombros."
+      ],
+      "steps": [
+        "Empuja las mancuernas hacia arriba hasta casi estirar los brazos.",
+        "Baja de forma controlada hasta la altura de los hombros."
+      ],
+      "cues": [
+        "Espalda apoyada.",
+        "Muñecas sobre los codos."
+      ],
+      "errors": [
+        "Arquear la zona lumbar.",
+        "Bajar sin control."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000029": {
+      "prep": [
+        "De pie, con una mancuerna en cada mano a los lados y los codos ligeramente flexionados."
+      ],
+      "steps": [
+        "Eleva los brazos hacia los lados hasta la altura de los hombros.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Sube con los codos, no con las manos.",
+        "Hombros lejos de las orejas."
+      ],
+      "errors": [
+        "Balancear el cuerpo para subir.",
+        "Subir por encima de los hombros encogiendo el trapecio."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000002e": {
+      "prep": [
+        "Inclina el tronco hacia delante con la espalda neutra y una mancuerna en cada mano.",
+        "Codos ligeramente flexionados."
+      ],
+      "steps": [
+        "Abre los brazos hacia los lados hasta la altura del tronco.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Movimiento lento: el peso debe ser ligero."
+      ],
+      "errors": [
+        "Dar impulso con el tronco.",
+        "Juntar las escápulas en exceso (pasa a ser un remo)."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000031": {
+      "prep": [
+        "Coloca la polea a la altura de la cara con una cuerda.",
+        "Agarra la cuerda con las palmas hacia abajo y da un paso atrás."
+      ],
+      "steps": [
+        "Tira de la cuerda hacia la cara separando las manos.",
+        "Lleva los codos hacia atrás y hacia fuera, a la altura de los hombros.",
+        "Vuelve de forma controlada."
+      ],
+      "cues": [
+        "Pecho alto y tronco quieto."
+      ],
+      "errors": [
+        "Inclinarse hacia atrás para tirar.",
+        "Usar demasiado peso."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000022": {
+      "prep": [
+        "De pie, con una mancuerna en cada mano a los lados."
+      ],
+      "steps": [
+        "Eleva los hombros hacia las orejas.",
+        "Mantén un instante arriba.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Movimiento vertical: sube y baja."
+      ],
+      "errors": [
+        "Hacer círculos con los hombros.",
+        "Doblar los codos."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000032": {
+      "prep": [
+        "De pie, con la barra agarrada con las palmas hacia delante a la anchura de los hombros."
+      ],
+      "steps": [
+        "Flexiona los codos subiendo la barra hacia los hombros.",
+        "Baja de forma controlada hasta estirar los brazos."
+      ],
+      "cues": [
+        "Codos pegados a los costados y quietos.",
+        "Tronco firme."
+      ],
+      "errors": [
+        "Balancear el cuerpo para subir.",
+        "Adelantar los codos."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000034": {
+      "prep": [
+        "De pie, con una mancuerna en cada mano y los brazos estirados a los lados."
+      ],
+      "steps": [
+        "Flexiona los codos girando las palmas hacia arriba mientras subes.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Codos quietos junto al cuerpo."
+      ],
+      "errors": [
+        "Balancearse.",
+        "Bajar sin control."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000035": {
+      "prep": [
+        "De pie, con una mancuerna en cada mano y las palmas enfrentadas."
+      ],
+      "steps": [
+        "Flexiona los codos manteniendo las palmas enfrentadas.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Codos quietos junto al cuerpo."
+      ],
+      "errors": [
+        "Balancear el cuerpo.",
+        "Mover los codos hacia delante."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000003a": {
+      "prep": [
+        "Coloca la polea abajo con una barra recta o en V.",
+        "De pie frente a la polea, con los brazos estirados."
+      ],
+      "steps": [
+        "Flexiona los codos subiendo la barra hacia los hombros.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "Codos quietos junto al cuerpo."
+      ],
+      "errors": [
+        "Inclinarse hacia atrás."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000003e": {
+      "prep": [
+        "Coloca la polea arriba con una cuerda.",
+        "Agárrala con los codos pegados a los costados y los antebrazos a la altura del pecho."
+      ],
+      "steps": [
+        "Extiende los codos llevando la cuerda hacia abajo y separando las manos al final.",
+        "Vuelve de forma controlada hasta la altura del pecho."
+      ],
+      "cues": [
+        "Solo se mueven los antebrazos.",
+        "Codos pegados al cuerpo."
+      ],
+      "errors": [
+        "Mover los hombros para empujar.",
+        "Inclinarse sobre la cuerda."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000003d": {
+      "prep": [
+        "Túmbate en un banco con la barra Z sobre el pecho, brazos estirados."
+      ],
+      "steps": [
+        "Flexiona los codos bajando la barra hacia la frente o justo por detrás de la cabeza.",
+        "Extiende los codos para volver arriba."
+      ],
+      "cues": [
+        "Los codos apuntan al techo y apenas se mueven."
+      ],
+      "errors": [
+        "Abrir los codos.",
+        "Bajar sin control hacia la cara."
+      ],
+      "safety": "Usa un peso que puedas controlar: la barra pasa cerca de la cabeza."
+    },
+    "01a1e6cd-a800-7001-8000-000000000041": {
+      "prep": [
+        "Sentado o de pie, sujeta una mancuerna con ambas manos sobre la cabeza, brazos estirados."
+      ],
+      "steps": [
+        "Flexiona los codos bajando la mancuerna por detrás de la cabeza.",
+        "Extiende los codos para volver arriba."
+      ],
+      "cues": [
+        "Codos cerca de la cabeza, apuntando hacia arriba.",
+        "Abdomen tenso."
+      ],
+      "errors": [
+        "Abrir los codos.",
+        "Arquear la zona lumbar."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000044": {
+      "prep": [
+        "Túmbate en el banco y agarra la barra a la anchura de los hombros.",
+        "Junta las escápulas y apoya los pies."
+      ],
+      "steps": [
+        "Baja la barra a la parte baja del pecho con los codos pegados al cuerpo.",
+        "Empuja hasta estirar los brazos."
+      ],
+      "cues": [
+        "Codos cerca del tronco.",
+        "Muñecas rectas."
+      ],
+      "errors": [
+        "Agarrar demasiado cerrado y forzar las muñecas.",
+        "Rebotar en el pecho."
+      ],
+      "safety": "Si vas a acercarte al fallo, usa topes de seguridad o pide a alguien que te asista."
+    },
+    "01a1e6cd-a800-7001-8000-000000000076": {
+      "prep": [
+        "Apoya los antebrazos en el suelo con los codos bajo los hombros.",
+        "Estira las piernas apoyando las puntas de los pies."
+      ],
+      "steps": [
+        "Mantén el cuerpo en línea recta de la cabeza a los talones.",
+        "Respira con normalidad durante todo el tiempo."
+      ],
+      "cues": [
+        "Abdomen y glúteos tensos.",
+        "Mirada al suelo."
+      ],
+      "errors": [
+        "Dejar caer la cadera.",
+        "Subir demasiado la cadera.",
+        "Contener la respiración."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000077": {
+      "prep": [
+        "Túmbate de lado con el antebrazo apoyado bajo el hombro y las piernas estiradas."
+      ],
+      "steps": [
+        "Eleva la cadera hasta alinear cabeza, cadera y pies.",
+        "Mantén la posición respirando con normalidad.",
+        "Repite del otro lado."
+      ],
+      "cues": [
+        "Cadera alta y cuerpo recto."
+      ],
+      "errors": [
+        "Dejar caer la cadera.",
+        "Girar el tronco hacia el suelo."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-000000000078": {
+      "prep": [
+        "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados.",
+        "Coloca las manos a los lados de la cabeza o cruzadas sobre el pecho."
+      ],
+      "steps": [
+        "Eleva los hombros del suelo flexionando el tronco.",
+        "Baja de forma controlada."
+      ],
+      "cues": [
+        "El movimiento es corto: no hace falta sentarse."
+      ],
+      "errors": [
+        "Tirar del cuello con las manos.",
+        "Dar impulso."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000007a": {
+      "prep": [
+        "Cuélgate de la barra con los brazos estirados."
+      ],
+      "steps": [
+        "Eleva las piernas hacia delante, rectas o con las rodillas flexionadas.",
+        "Baja de forma controlada sin balancearte."
+      ],
+      "cues": [
+        "Intenta inclinar la pelvis hacia arriba al final."
+      ],
+      "errors": [
+        "Balancearse para subir.",
+        "Dejar caer las piernas."
+      ],
+      "safety": "Si te cuesta, empieza llevando las rodillas al pecho."
+    },
+    "01a1e6cd-a800-7001-8000-00000000007d": {
+      "prep": [
+        "Coloca la polea a la altura del pecho y ponte de lado respecto a ella.",
+        "Sujeta el asa con ambas manos pegada al pecho, pies a la anchura de las caderas."
+      ],
+      "steps": [
+        "Estira los brazos al frente sin dejar que la polea gire tu cuerpo.",
+        "Mantén un instante y vuelve al pecho.",
+        "Repite del otro lado."
+      ],
+      "cues": [
+        "El tronco no gira: ese es el ejercicio."
+      ],
+      "errors": [
+        "Girar el tronco hacia la polea.",
+        "Usar demasiado peso."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000004a": {
+      "prep": [
+        "Coge una mancuerna pesada en cada mano con la espalda neutra, como en un peso muerto."
+      ],
+      "steps": [
+        "Camina con pasos cortos y firmes manteniendo el cuerpo erguido.",
+        "Al terminar, deja las mancuernas en el suelo con la espalda neutra."
+      ],
+      "cues": [
+        "Hombros abajo y atrás.",
+        "Abdomen tenso."
+      ],
+      "errors": [
+        "Inclinarse hacia un lado.",
+        "Encorvar la espalda."
+      ]
+    },
+    "01a1e6cd-a800-7001-8000-00000000001f": {
+      "prep": [
+        "Coloca una barra a la altura de la cintura en un rack o máquina Smith.",
+        "Túmbate debajo, agárrala algo más abierto que los hombros y apoya los talones con el cuerpo recto."
+      ],
+      "steps": [
+        "Tira del pecho hacia la barra llevando los codos hacia atrás.",
+        "Baja de forma controlada hasta estirar los brazos."
+      ],
+      "cues": [
+        "El cuerpo se mantiene recto como en una plancha."
+      ],
+      "errors": [
+        "Dejar caer la cadera."
+      ],
+      "safety": "Cuanto más vertical esté el cuerpo, más fácil; ajusta la altura de la barra."
+    }
+  }
+}

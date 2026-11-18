@@ -817,6 +817,14 @@ CREATE TABLE personal_record (
 
 Las tablas `program`, `program_day` y `program_exercise` (series/reps/RIR objetivo) se añaden en la fase 5. En Flutter estas tablas se declaran como clases `Table` de **Drift** (el SQL anterior es la referencia del esquema generado). Todas las tablas incluyen además `updated_at` y `deleted_at` para poder fusionar respaldos (5.6). Si en el futuro se añadiera nube, el mismo esquema se replicaría en Postgres sin rediseño.
 
+> **[Cambio 2026-11-17 — implementación Fase 1]** Columnas añadidas al esquema
+> con su migración probada (Drift `make-migrations`): **v2** `exercise.archived_at`
+> (ocultar ejercicios del seed / archivar propios) y `muscle_group.sort_order`;
+> **v3** `exercise.technique_notes` (notas de técnica de ejercicios propios).
+> Todas las tablas llevan `updated_at` y `deleted_at`. El cifrado usa SQLCipher a
+> través de `package:sqlite3` 3.x (`hooks: user_defines: sqlite3: source: sqlcipher`);
+> `sqlcipher_flutter_libs` quedó obsoleto y no se usa.
+
 ---
 ## 7. Diseño UI/UX — identidad rojo/negro/blanco
 
@@ -928,6 +936,24 @@ Tabs:
 **Pantalla de serie (la más importante):** fila con `NumberStepper` (widget propio) grande (+/− 2.5 kg, mantener presionado para acelerar), autocompletado con los valores de la última sesión en gris («fantasma»), RIR como chips 0–4, botón ✓ de 56 pt. Al completar: `HapticFeedback.mediumImpact()`, animación de sello rojo (`flutter_animate`), inicio automático del temporizador. Widgets `.adaptive` para switches, diálogos y *pickers* (aspecto Cupertino en iOS, Material en Android).
 
 ---
+
+> **[Cambio 2026-11-17 — decisión del usuario] Biblioteca de ejercicios y guías de técnica.**
+> - **Biblioteca (RF-02):** 290 ejercicios redactados para Ascend (`assets/seeds/exercises.json`,
+>   ids UUID v7 fijos), 15 grupos musculares y equipos: barra, mancuernas, máquina,
+>   máquina Smith, polea, barra de dominadas, peso corporal, kettlebell, barra Z,
+>   banda elástica y otro. **No** se reutiliza contenido de terceros (p. ej. SmartWorkout:
+>   sus condiciones prohíben el *scraping* y la copia). El seed se aplica en cada
+>   arranque: inserta lo nuevo y corrige lo cambiado, sin tocar ejercicios propios ni
+>   lo que el usuario ocultó.
+> - **Guías de técnica (nuevo, incremento 1.1b):** cada ficha muestra una
+>   **ilustración esquemática animada** por patrón de movimiento (33 patrones, sin red,
+>   respeta «reducir animaciones») y una **guía de texto** (preparación, ejecución,
+>   claves, errores comunes, seguridad) con el aviso «orientativo, no sustituye a un
+>   profesional». Se completa por fases: fase 1 = 59 ejercicios básicos con texto;
+>   267 de 290 con ilustración. Contenido en `assets/guides/exercise_guides_es.json`,
+>   generado por `tool/guides/` y `tool/illustrations/poses.py`.
+> - **Lista A–Z con etiquetas** (músculo principal, equipo, propio/oculto) y filtros
+>   compactos con zona táctil de 48 dp.
 
 ## 8. Métricas y gráficas
 

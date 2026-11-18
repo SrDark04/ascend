@@ -10,6 +10,7 @@ import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/units.dart';
 import 'package:ascend/domain/settings/theme_preference.dart';
+import 'package:ascend/features/exercises/exercise_providers.dart';
 import 'package:ascend/infrastructure/db/app_database.dart';
 import 'package:ascend/infrastructure/db/database_key.dart';
 import 'package:ascend/infrastructure/db/open_database.dart';
@@ -50,20 +51,27 @@ Future<void> bootstrap(AppConfig config) async {
     log.warning('No se pudieron leer los ajustes', e, s);
   }
 
+  final container = ProviderContainer(
+    overrides: [
+      appConfigProvider.overrideWithValue(config),
+      clockProvider.overrideWithValue(clock),
+      appDatabaseProvider.overrideWithValue(database),
+      appLogProvider.overrideWithValue(log),
+      logStoreProvider.overrideWithValue(log),
+      settingsRepositoryProvider.overrideWithValue(settings),
+      initialThemePreferenceProvider.overrideWithValue(theme),
+      initialWeightUnitProvider.overrideWithValue(unit),
+    ],
+  );
+
+  // Biblioteca de ejercicios: el seed es idempotente y se aplica en
+  // segundo plano; la pantalla de biblioteca espera a que termine.
+  unawaited(
+    container.read(exerciseSeedProvider.future).catchError((Object _) {}),
+  );
+
   runApp(
-    ProviderScope(
-      overrides: [
-        appConfigProvider.overrideWithValue(config),
-        clockProvider.overrideWithValue(clock),
-        appDatabaseProvider.overrideWithValue(database),
-        appLogProvider.overrideWithValue(log),
-        logStoreProvider.overrideWithValue(log),
-        settingsRepositoryProvider.overrideWithValue(settings),
-        initialThemePreferenceProvider.overrideWithValue(theme),
-        initialWeightUnitProvider.overrideWithValue(unit),
-      ],
-      child: const AscendApp(),
-    ),
+    UncontrolledProviderScope(container: container, child: const AscendApp()),
   );
 }
 
