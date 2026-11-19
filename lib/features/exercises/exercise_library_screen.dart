@@ -16,7 +16,12 @@ import 'package:go_router/go_router.dart';
 /// Biblioteca de ejercicios: búsqueda, filtros por músculo y equipo, y
 /// acceso a crear o ver cada ejercicio (RF-01, RF-02).
 class ExerciseLibraryScreen extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({super.key, this.pickMode = false});
+
+  /// Modo «elegir»: sirve para añadir ejercicios a la sesión. Tocar un
+  /// ejercicio lo marca (selección múltiple) y el botón de abajo devuelve
+  /// los ids elegidos en lugar de abrir la ficha.
+  final bool pickMode;
 
   @override
   ConsumerState<ExerciseLibraryScreen> createState() =>
@@ -24,6 +29,8 @@ class ExerciseLibraryScreen extends ConsumerStatefulWidget {
 }
 
 class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
+  final Set<String> _selected = {};
+
   late final TextEditingController _search = TextEditingController(
     text: ref.read(exerciseFilterProvider).query,
   );
@@ -50,15 +57,33 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.exerciseLibraryTitle),
+        title: Text(
+          widget.pickMode ? l10n.pickTitle : l10n.exerciseLibraryTitle,
+        ),
         actions: [
-          IconButton(
-            tooltip: l10n.exerciseNew,
-            icon: const Icon(Icons.add),
-            onPressed: () => context.go(AppRoutes.exerciseNew),
-          ),
+          if (!widget.pickMode)
+            IconButton(
+              tooltip: l10n.exerciseNew,
+              icon: const Icon(Icons.add),
+              onPressed: () => context.go(AppRoutes.exerciseNew),
+            ),
         ],
       ),
+      bottomNavigationBar: widget.pickMode
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(AscendSpacing.md),
+                child: AscendButton(
+                  label: l10n.pickAdd(_selected.length),
+                  icon: Icons.add,
+                  expanded: true,
+                  onPressed: _selected.isEmpty
+                      ? null
+                      : () => context.pop(_selected.toList()),
+                ),
+              ),
+            )
+          : null,
       body: Column(
         children: [
           Padding(
@@ -187,8 +212,21 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
                 itemCount: list.length,
                 separatorBuilder: (_, _) =>
                     const Divider(height: 1, indent: AscendSpacing.lg),
-                itemBuilder: (context, i) =>
-                    _ExerciseTile(exercise: list[i], muscleNames: muscleNames),
+                itemBuilder: (context, i) {
+                  final e = list[i];
+                  return _ExerciseTile(
+                    exercise: e,
+                    muscleNames: muscleNames,
+                    selected: widget.pickMode ? _selected.contains(e.id) : null,
+                    onTap: widget.pickMode
+                        ? () => setState(
+                            () => _selected.contains(e.id)
+                                ? _selected.remove(e.id)
+                                : _selected.add(e.id),
+                          )
+                        : null,
+                  );
+                },
               ),
             },
           ),
@@ -246,10 +284,21 @@ class _ExerciseLibraryScreenState extends ConsumerState<ExerciseLibraryScreen> {
 }
 
 class _ExerciseTile extends StatelessWidget {
-  const new({required this.exercise, required this.muscleNames});
+  const new({
+    required this.exercise,
+    required this.muscleNames,
+    this.selected,
+    this.onTap,
+  });
 
   final Exercise exercise;
   final Map<String, String> muscleNames;
+
+  /// En modo «elegir»: si está marcado. `null` fuera de ese modo.
+  final bool? selected;
+
+  /// Por defecto abre la ficha.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -272,41 +321,51 @@ class _ExerciseTile extends StatelessWidget {
           icon: Icons.visibility_off_outlined,
         ),
     ];
+    final picked = selected;
     return MergeSemantics(
-      child: InkWell(
-        onTap: () => context.go(AppRoutes.exerciseDetail(e.id)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AscendSpacing.lg,
-              AscendSpacing.md,
-              AscendSpacing.sm,
-              AscendSpacing.md,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        e.name,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: e.isArchived ? colors.textMuted : null,
+      child: Semantics(
+        selected: picked,
+        child: InkWell(
+          onTap: onTap ?? () => context.go(AppRoutes.exerciseDetail(e.id)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AscendSpacing.lg,
+                AscendSpacing.md,
+                AscendSpacing.sm,
+                AscendSpacing.md,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          e.name,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: e.isArchived ? colors.textMuted : null,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: AscendSpacing.xs + 2),
-                      Wrap(
-                        spacing: AscendSpacing.xs + 2,
-                        runSpacing: AscendSpacing.xs,
-                        children: tags,
-                      ),
-                    ],
+                        const SizedBox(height: AscendSpacing.xs + 2),
+                        Wrap(
+                          spacing: AscendSpacing.xs + 2,
+                          runSpacing: AscendSpacing.xs,
+                          children: tags,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                Icon(Icons.chevron_right, color: colors.textMuted),
-              ],
+                  if (picked == null)
+                    Icon(Icons.chevron_right, color: colors.textMuted)
+                  else
+                    Icon(
+                      picked ? Icons.check_circle : Icons.circle_outlined,
+                      color: picked ? colors.primaryText : colors.textMuted,
+                    ),
+                ],
+              ),
             ),
           ),
         ),

@@ -23,6 +23,7 @@ part 'app_database.g.dart';
     Exercises,
     ExerciseMuscles,
     WorkoutSessions,
+    SessionExercises,
     WorkoutSets,
   ],
 )
@@ -30,7 +31,7 @@ class AppDatabase extends _$AppDatabase implements DatabaseDiagnostics {
   new(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -46,6 +47,13 @@ class AppDatabase extends _$AppDatabase implements DatabaseDiagnostics {
       // nueva y vacía: no toca datos existentes.
       from2To3: (m, schema) async {
         await m.addColumn(schema.exercise, schema.exercise.techniqueNotes);
+      },
+      // v4 (1.2): orden de los ejercicios de una sesión. Tabla nueva: no
+      // toca datos existentes. (En v3 la app no podía crear sesiones, así
+      // que no hay filas antiguas que rellenar.)
+      from3To4: (m, schema) async {
+        await m.createTable(schema.sessionExercise);
+        await m.createIndex(schema.idxSessionExerciseOrder);
       },
     ),
     beforeOpen: (details) async {

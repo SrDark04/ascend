@@ -955,6 +955,23 @@ Tabs:
 > - **Lista A–Z con etiquetas** (músculo principal, equipo, propio/oculto) y filtros
 >   compactos con zona táctil de 48 dp.
 
+> **[Cambio 2026-11-19 — implementación del incremento 1.2, sesión activa]**
+> - **Esquema v4:** tabla `session_exercise` (`id`, `session_id`, `exercise_id`,
+>   `position`, `updated_at`, `deleted_at`) para guardar los ejercicios de una sesión
+>   **y su orden**. Un ejercicio aparece una sola vez por sesión; sus series se enlazan
+>   por (`session_id`, `exercise_id`). Una sesión «en curso» es la que no tiene
+>   `ended_at` ni `deleted_at`: así sobrevive a un cierre forzado (RNF-05).
+> - **Cada ✓ es una transacción** (§5.4): valida (reps ≥ 1, kg ≥ 0, RIR 0–10) y
+>   guarda la serie entera o nada. La UI es **optimista**: la serie se ve completada
+>   al instante y se revierte si la escritura falla.
+> - **Corregir una serie:** se toca la serie guardada y se edita; la BD solo cambia al
+>   volver a tocar ✓ (misma serie, mismo orden). «5+» de RIR se guarda como 5.
+> - **sRPE al terminar:** escala 0–10 (CR-10, §3.1); es opcional («guardar sin valorar»).
+>   Una sesión sin series no se guarda: se ofrece descartarla.
+> - **Borrado lógico** al descartar sesiones, quitar ejercicios y eliminar series.
+> - Fuera de este incremento (siguen en el plan): valores «fantasma» y e1RM (1.3),
+>   temporizador de descanso (1.4), historial (1.5) y respaldo (1.6).
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

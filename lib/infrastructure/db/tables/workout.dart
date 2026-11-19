@@ -34,6 +34,29 @@ class WorkoutSessions extends Table with SyncColumns {
   Set<Column> get primaryKey => {id};
 }
 
+/// Ejercicios de una sesión, con su orden (v4, incremento 1.2). Un
+/// ejercicio aparece una sola vez por sesión; sus series se enlazan por
+/// (session_id, exercise_id).
+@DataClassName('SessionExerciseRow')
+@TableIndex(
+  name: 'idx_session_exercise_order',
+  columns: {#sessionId, #position},
+)
+class SessionExercises extends Table with SyncColumns {
+  @override
+  String get tableName => 'session_exercise';
+
+  TextColumn get id => text()();
+  TextColumn get sessionId => text().references(WorkoutSessions, #id)();
+  TextColumn get exerciseId => text().references(Exercises, #id)();
+
+  /// Orden de presentación dentro de la sesión (0, 1, 2…).
+  IntColumn get position => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 /// §6.2 `workout_set`. La carga se guarda SIEMPRE en kg.
 @DataClassName('WorkoutSetRow')
 @TableIndex(name: 'idx_set_exercise_date', columns: {#exerciseId, #completedAt})

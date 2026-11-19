@@ -911,5 +911,420 @@
   "patternPallofPress": "Antirrotación",
   "@patternPallofPress": {
     "description": "Patrón de movimiento."
+  },
+  "sessionStartEmpty": "Empezar sesión vacía",
+  "@sessionStartEmpty": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionRepeatPrevious": "Repetir una anterior",
+  "@sessionRepeatPrevious": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionContinue": "Continuar sesión",
+  "@sessionContinue": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionInProgress": "Sesión en curso",
+  "@sessionInProgress": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionStartTitle": "Sin sesión en curso",
+  "@sessionStartTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionStartMessage": "Empieza una sesión y añade los ejercicios que vayas a hacer. Se guarda al instante, también sin conexión.",
+  "@sessionStartMessage": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionElapsed": "Tiempo {time}",
+  "@sessionElapsed": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionElapsedSemantics": "Tiempo de sesión: {time}",
+  "@sessionElapsedSemantics": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionSetsCount": "{count, plural, =0{Sin series} =1{1 serie} other{{count} series}}",
+  "@sessionSetsCount": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionAddExercise": "Añadir ejercicio",
+  "@sessionAddExercise": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionFinish": "Terminar sesión",
+  "@sessionFinish": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionEmptyTitle": "Sesión vacía",
+  "@sessionEmptyTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionEmptyMessage": "Añade el primer ejercicio para empezar a registrar series.",
+  "@sessionEmptyMessage": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionDiscard": "Descartar sesión",
+  "@sessionDiscard": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionDiscardTitle": "¿Descartar la sesión?",
+  "@sessionDiscardTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionDiscardMessage": "Se descartarán la sesión y sus series. No se puede deshacer.",
+  "@sessionDiscardMessage": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionDiscardConfirm": "Descartar",
+  "@sessionDiscardConfirm": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionDiscarded": "Sesión descartada",
+  "@sessionDiscarded": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionClosedError": "La sesión ya terminó.",
+  "@sessionClosedError": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionSaveFailed": "No se pudo guardar la serie. Inténtalo de nuevo.",
+  "@sessionSaveFailed": {
+    "description": "Sesión activa (1.2)."
+  },
+  "sessionInvalidSet": "Revisa la serie: las repeticiones deben ser al menos 1 y el RIR estar entre 0 y 10.",
+  "@sessionInvalidSet": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setNumber": "Serie {n}",
+  "@setNumber": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setTypeLabel": "Tipo de serie",
+  "@setTypeLabel": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setTypeWarmup": "Calentamiento",
+  "@setTypeWarmup": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setTypeWorking": "Efectiva",
+  "@setTypeWorking": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setTypeDrop": "Drop set",
+  "@setTypeDrop": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setTypeFailure": "Al fallo",
+  "@setTypeFailure": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setTypeBackoff": "Back-off",
+  "@setTypeBackoff": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setWeightLabel": "Carga",
+  "@setWeightLabel": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setComplete": "Completar serie",
+  "@setComplete": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setCompleteSemantics": "Completar la serie {n}",
+  "@setCompleteSemantics": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setSummary": "{weight} × {reps}",
+  "@setSummary": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "setRirSummary": "RIR {rir}",
+  "@setRirSummary": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "rir": {
+        "type": "String"
+      }
+    }
+  },
+  "setRirNone": "sin RIR",
+  "@setRirNone": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setCompletedSemantics": "Serie {n}, {type}: {weight} por {reps} repeticiones, {rir}. Toca para editar.",
+  "@setCompletedSemantics": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "type": {
+        "type": "String"
+      },
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      },
+      "rir": {
+        "type": "String"
+      }
+    }
+  },
+  "setEditing": "Editando la serie {n}",
+  "@setEditing": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setSaveChanges": "Guardar cambios",
+  "@setSaveChanges": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setDiscardChanges": "Descartar cambios",
+  "@setDiscardChanges": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setDelete": "Eliminar serie",
+  "@setDelete": {
+    "description": "Sesión activa (1.2)."
+  },
+  "setDeleted": "Serie eliminada",
+  "@setDeleted": {
+    "description": "Sesión activa (1.2)."
+  },
+  "entryMoveUp": "Subir",
+  "@entryMoveUp": {
+    "description": "Sesión activa (1.2)."
+  },
+  "entryMoveDown": "Bajar",
+  "@entryMoveDown": {
+    "description": "Sesión activa (1.2)."
+  },
+  "entryRemove": "Quitar de la sesión",
+  "@entryRemove": {
+    "description": "Sesión activa (1.2)."
+  },
+  "entryMenu": "Opciones de {name}",
+  "@entryMenu": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDragHandle": "Arrastrar para reordenar {name}",
+  "@entryDragHandle": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "entryRemoveTitle": "¿Quitar el ejercicio?",
+  "@entryRemoveTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "entryRemoveMessage": "{count, plural, =1{Se descartará 1 serie registrada.} other{Se descartarán {count} series registradas.}}",
+  "@entryRemoveMessage": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entryRemoveConfirm": "Quitar",
+  "@entryRemoveConfirm": {
+    "description": "Sesión activa (1.2)."
+  },
+  "repeatTitle": "Repetir una sesión",
+  "@repeatTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "repeatEmpty": "Todavía no tienes sesiones terminadas para repetir.",
+  "@repeatEmpty": {
+    "description": "Sesión activa (1.2)."
+  },
+  "repeatSummary": "{exercises} ejercicios · {sets} series",
+  "@repeatSummary": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "exercises": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "repeatSemantics": "Repetir la sesión del {date}: {summary}",
+  "@repeatSemantics": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "pickTitle": "Añadir ejercicios",
+  "@pickTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "pickAdd": "{count, plural, =0{Elige ejercicios} =1{Añadir 1 ejercicio} other{Añadir {count} ejercicios}}",
+  "@pickAdd": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickSelected": "seleccionado",
+  "@pickSelected": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishTitle": "Terminar sesión",
+  "@finishTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishDuration": "Duración: {duration}",
+  "@finishDuration": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "finishRpeQuestion": "¿Qué tan dura fue la sesión?",
+  "@finishRpeQuestion": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishRpeHelp": "Escala de 0 a 10: 0 = reposo, 10 = esfuerzo máximo.",
+  "@finishRpeHelp": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishRpeSemantics": "Esfuerzo {value} de 10",
+  "@finishRpeSemantics": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "finishNotesLabel": "Notas (opcional)",
+  "@finishNotesLabel": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishSave": "Guardar sesión",
+  "@finishSave": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishSkipRpe": "Guardar sin valorar el esfuerzo",
+  "@finishSkipRpe": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishSaved": "Sesión guardada · {duration} · {sets}",
+  "@finishSaved": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "finishNoSetsTitle": "Sin series registradas",
+  "@finishNoSetsTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "finishNoSetsMessage": "Esta sesión no tiene ninguna serie. ¿La descartamos?",
+  "@finishNoSetsMessage": {
+    "description": "Sesión activa (1.2)."
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "description": "Sesión activa (1.2).",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "unitLb": "lb",
+  "@unitLb": {
+    "description": "Sesión activa (1.2)."
+  },
+  "todayTrainingTitle": "Entrenamiento de hoy",
+  "@todayTrainingTitle": {
+    "description": "Sesión activa (1.2)."
+  },
+  "todayNoSession": "Todavía no has empezado ninguna sesión.",
+  "@todayNoSession": {
+    "description": "Sesión activa (1.2)."
+  },
+  "todayStreakSoon": "Aquí verás tu racha cuando esté lista (v0.4).",
+  "@todayStreakSoon": {
+    "description": "Sesión activa (1.2)."
   }
 }

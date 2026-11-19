@@ -35,7 +35,7 @@ void main() {
     () async {
       final db = AppDatabase(openEncryptedDatabase(file, key));
       final info = await db.describe();
-      expect(info.schemaVersion, 3);
+      expect(info.schemaVersion, 4);
       expect(info.cipherVersion, isNotEmpty, reason: 'SQLCipher enlazado');
       await insertExercise(db);
       await db.close();

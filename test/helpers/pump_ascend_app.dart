@@ -3,12 +3,13 @@ import 'package:ascend/app/app_config.dart';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/features/exercises/exercise_providers.dart';
-import 'package:flutter/material.dart';
+import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'exercise_seed.dart';
 import 'fake_exercise_repository.dart';
+import 'fake_workout_repository.dart';
 import 'fakes.dart';
 
 /// Dependencias falsas de la app completa, accesibles desde la prueba.
@@ -22,6 +23,11 @@ class AppFakes {
   final guideSource = FileExerciseGuideSource();
 
   final exercises = FakeExerciseRepository();
+
+  /// Sesiones en memoria; los nombres salen del seed real.
+  final workout = FakeWorkoutRepository({
+    for (final e in loadRealSeed().exercises) e.id: e.name,
+  });
 }
 
 extension PumpAscendApp on WidgetTester {
@@ -39,27 +45,30 @@ extension PumpAscendApp on WidgetTester {
           const FakeAccessibilityFeatures(disableAnimations: true);
       addTearDown(platformDispatcher.clearAccessibilityFeaturesTestValue);
     }
+    // La escala de texto va por la plataforma: `MaterialApp` crea su propio
+    // MediaQuery, así que un MediaQuery envolvente se ignoraría.
+    platformDispatcher.textScaleFactorTestValue = textScale;
+    addTearDown(platformDispatcher.clearTextScaleFactorTestValue);
     await pumpWidget(
-      MediaQuery(
-        data: MediaQueryData(
-          textScaler: TextScaler.linear(textScale),
-          disableAnimations: disableAnimations,
-        ),
-        child: ProviderScope(
-          overrides: [
-            appConfigProvider.overrideWithValue(config),
-            clockProvider.overrideWithValue(f.clock),
-            appLogProvider.overrideWithValue(f.log),
-            logStoreProvider.overrideWithValue(f.log),
-            fileSharerProvider.overrideWithValue(f.sharer),
-            databaseDiagnosticsProvider.overrideWithValue(f.database),
-            exerciseRepositoryProvider.overrideWithValue(f.exercises),
-            exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
-            exerciseGuideSourceProvider.overrideWithValue(f.guideSource),
-            settingsRepositoryProvider.overrideWithValue(f.settings),
-          ],
-          child: const AscendApp(),
-        ),
+      ProviderScope(
+        overrides: [
+          appConfigProvider.overrideWithValue(config),
+          clockProvider.overrideWithValue(f.clock),
+          appLogProvider.overrideWithValue(f.log),
+          logStoreProvider.overrideWithValue(f.log),
+          fileSharerProvider.overrideWithValue(f.sharer),
+          databaseDiagnosticsProvider.overrideWithValue(f.database),
+          exerciseRepositoryProvider.overrideWithValue(f.exercises),
+          workoutRepositoryProvider.overrideWithValue(f.workout),
+          // Sin temporizador periódico: impediría que pumpAndSettle acabe.
+          sessionTickProvider.overrideWith(
+            (ref) => Stream.value(f.clock.now()),
+          ),
+          exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
+          exerciseGuideSourceProvider.overrideWithValue(f.guideSource),
+          settingsRepositoryProvider.overrideWithValue(f.settings),
+        ],
+        child: const AscendApp(),
       ),
     );
     await pumpAndSettle();
