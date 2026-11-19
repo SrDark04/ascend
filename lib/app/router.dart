@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 abstract final class AppRoutes {
   static const today = '/today';
   static const train = '/train';
+  static const pickExercises = '/train/pick';
   static const exercises = '/train/exercises';
   static const exerciseNew = '/train/exercises/new';
   static String exerciseDetail(String id) => '/train/exercises/$id';
@@ -61,6 +62,12 @@ GoRouter buildRouter(AppConfig config, {String? initialLocation}) {
                 path: AppRoutes.train,
                 builder: (_, _) => const TrainScreen(),
                 routes: [
+                  // Elegir ejercicios para la sesión (devuelve sus ids).
+                  GoRoute(
+                    path: 'pick',
+                    builder: (_, _) =>
+                        const ExerciseLibraryScreen(pickMode: true),
+                  ),
                   GoRoute(
                     path: 'exercises',
                     builder: (_, _) => const ExerciseLibraryScreen(),

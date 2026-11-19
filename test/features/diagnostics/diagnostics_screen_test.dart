@@ -68,7 +68,7 @@ void main() {
     await t.tap(find.text('Exportar log'));
     await t.pumpAndSettle();
     expect(f.sharer.shared, [f.log.exportPath]);
-    expect(f.log.lastHeader, 'Ascend Dev 0.1.0+1 (dev)');
+    expect(f.log.lastHeader, 'Ascend Dev 0.2.0+2 (dev)');
     expect(find.byType(SnackBar), findsNothing);
   });
 }

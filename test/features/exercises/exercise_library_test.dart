@@ -14,7 +14,7 @@ Future<AppFakes> openLibrary(WidgetTester t, {double textScale = 1}) async {
   final f = await t.pumpAscendApp(textScale: textScale);
   await t.tap(find.text('Entrenar'));
   await t.pumpAndSettle();
-  await t.tap(find.text('Biblioteca de ejercicios'));
+  await t.tap(find.byTooltip('Biblioteca de ejercicios'));
   await t.pumpAndSettle();
   expect(find.byType(ExerciseLibraryScreen), findsOneWidget);
   return f;
