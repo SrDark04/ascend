@@ -442,6 +442,133 @@ void main() {
     );
   });
 
+  group('sesión anterior (valores «fantasma»)', () {
+    /// Registra y termina una sesión; devuelve su id.
+    Future<String> doneSession(
+      Map<String, List<(double, int, double?)>> sets, {
+      Duration after = const Duration(days: 1),
+    }) async {
+      final sid = await start.execute(exerciseIds: sets.keys.toList());
+      for (final MapEntry(key: exerciseId, value: list) in sets.entries) {
+        for (final (kg, reps, rir) in list) {
+          await log(
+            sid,
+            exerciseId,
+            SetInput(type: SetType.working, weightKg: kg, reps: reps, rir: rir),
+          );
+        }
+      }
+      await finish.execute(sessionId: sid);
+      clock.advance(after);
+      return sid;
+    }
+
+    test('sin historial no hay nada', () async {
+      expect(await repo.previousPerformance(['e1']), isEmpty);
+      await start.execute(exerciseIds: ['e1']);
+      expect(
+        await repo.previousPerformance(['e1']),
+        isEmpty,
+        reason: 'la sesión en curso no cuenta',
+      );
+    });
+
+    test(
+      'devuelve las series de la última sesión terminada, en orden',
+      () async {
+        await doneSession({
+          'e1': [(50, 10, null)],
+        });
+        await doneSession({
+          'e1': [(60, 8, 2), (62.5, 6, 1), (62.5, 5, 0)],
+        });
+
+        final prev = (await repo.previousPerformance(['e1']))['e1']!;
+        expect(prev.sets.map((s) => (s.weightKg, s.reps, s.rir)), [
+          (60.0, 8, 2.0),
+          (62.5, 6, 1.0),
+          (62.5, 5, 0.0),
+        ]);
+        expect(prev.localDate.toString(), '2026-11-20');
+        expect(prev.setAt(1)!.weightKg, 62.5);
+        expect(prev.setAt(3), isNull);
+      },
+    );
+
+    test(
+      'ignora la sesión en curso aunque tenga series del ejercicio',
+      () async {
+        await doneSession({
+          'e1': [(60, 8, 2)],
+        });
+        final sid = await start.execute(exerciseIds: ['e1']);
+        await log(
+          sid,
+          'e1',
+          const SetInput(type: SetType.working, weightKg: 99, reps: 3, rir: 0),
+        );
+
+        final prev = (await repo.previousPerformance(['e1']))['e1']!;
+        expect(prev.sets.single.weightKg, 60);
+      },
+    );
+
+    test('ignora sesiones descartadas y series borradas', () async {
+      await doneSession({
+        'e1': [(60, 8, 2), (65, 5, 1)],
+      });
+      // Una sesión posterior terminada y luego descartada.
+      final discarded = await doneSession({
+        'e1': [(100, 3, 0)],
+      });
+      await finish.discard(discarded);
+      // Y se borra una serie de la buena.
+      final good = await repo.previousPerformance(['e1']);
+      await logSet.delete(good['e1']!.sets.last.id);
+
+      final prev = (await repo.previousPerformance(['e1']))['e1']!;
+      expect(prev.sets.map((s) => s.weightKg), [60.0]);
+    });
+
+    test(
+      'un ejercicio que faltó la última vez usa la última sesión que lo tuvo',
+      () async {
+        await doneSession({
+          'e1': [(60, 8, 2)],
+          'e2': [(40, 10, null)],
+        });
+        await doneSession({
+          'e1': [(65, 6, 1)],
+        }); // e2 no se hizo esta vez
+
+        final prev = await repo.previousPerformance(['e1', 'e2']);
+        expect(prev['e1']!.sets.single.weightKg, 65);
+        expect(prev['e2']!.sets.single.weightKg, 40);
+        expect(prev['e1']!.localDate.isAfter(prev['e2']!.localDate), isTrue);
+      },
+    );
+
+    test(
+      'no mezcla ejercicios y un ejercicio sin historial no aparece',
+      () async {
+        await doneSession({
+          'e1': [(60, 8, 2)],
+        });
+        final prev = await repo.previousPerformance(['e1', 'e3']);
+        expect(prev.keys, ['e1']);
+      },
+    );
+
+    test('la mejor serie y el e1RM salen de lo guardado', () async {
+      await doneSession({
+        'e1': [(100, 5, 2), (60, 10, null)],
+      });
+      final prev = (await repo.previousPerformance(['e1']))['e1']!;
+      expect(prev.best!.weightKg, 100);
+      expect(prev.bestE1rm, closeTo(121.7, 0.05));
+    });
+  });
+
   group('recuperación tras un cierre forzado (RNF-05)', () {
     late Directory dir;
 

@@ -139,10 +139,14 @@ class _SessionHeader extends ConsumerWidget {
                   ?.copyWith(fontFeatures: AscendFonts.tabular),
             ),
           ),
-          const Spacer(),
-          Text(
-            l10n.sessionSetsCount(session.totalSets),
-            style: Theme.of(context).textTheme.bodyMedium,
+          const SizedBox(width: AscendSpacing.md),
+          // Flexible: con letra grande se ajusta en vez de desbordar.
+          Expanded(
+            child: Text(
+              l10n.sessionSetsCount(session.totalSets),
+              style: Theme.of(context).textTheme.bodyMedium,
+              textAlign: TextAlign.end,
+            ),
           ),
         ],
       ),

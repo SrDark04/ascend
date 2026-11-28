@@ -107,6 +107,31 @@ void main() {
           width: 340,
         ),
         ...themedScenarios(
+          'con fantasma',
+          (_) => scoped(
+            const DraftSetRow(
+              exerciseId: 'e1',
+              number: 2,
+              ghost: LoggedSet(
+                id: 'g',
+                setIndex: 1,
+                type: SetType.working,
+                weightKg: 52.5,
+                reps: 6,
+                rir: 1,
+                completedAt: null,
+              ),
+              draft: SetDraft(
+                key: 3,
+                type: SetType.working,
+                weightKg: 50,
+                reps: 8,
+              ),
+            ),
+          ),
+          width: 340,
+        ),
+        ...themedScenarios(
           'corrigiendo',
           (_) => scoped(
             const DraftSetRow(

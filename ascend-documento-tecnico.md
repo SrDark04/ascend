@@ -972,6 +972,20 @@ Tabs:
 > - Fuera de este incremento (siguen en el plan): valores «fantasma» y e1RM (1.3),
 >   temporizador de descanso (1.4), historial (1.5) y respaldo (1.6).
 
+> **[Cambio 2026-11-20 — implementación del incremento 1.3, valores «fantasma» y e1RM]**
+> - **Fantasma (RF-03):** cada fila de serie ofrece, en gris, los valores de la
+>   **misma serie** de la última sesión TERMINADA que incluyó ese ejercicio
+>   («Anterior: 50 kg × 8 · RIR 2»); un toque acepta carga, repeticiones y RIR (el
+>   tipo de serie no cambia). Si entonces hubo menos series, no se muestra.
+> - **Mejor serie anterior y e1RM** junto al ejercicio. La mejor serie es la de mayor
+>   e1RM; si ninguna se puede estimar, la de más carga (y más reps). **Los
+>   calentamientos no cuentan** (§3.1).
+> - **e1RM (§3.2.1):** promedio de Epley y Brzycki con `r = reps + RIR`. El límite de
+>   **10 repeticiones se aplica a las registradas** (8 reps a RIR 4 sí se estiman).
+>   Sin estimación con carga 0, reps fuera de 1–10 o RIR fuera de 0–10. Ejemplo del
+>   documento: 100 kg × 5 a RIR 2 ≈ **121,7 kg** (cubierto por una prueba).
+> - Sin cambios de esquema.
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

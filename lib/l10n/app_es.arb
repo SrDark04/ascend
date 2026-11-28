@@ -1326,5 +1326,53 @@
   "todayStreakSoon": "Aquí verás tu racha cuando esté lista (v0.4).",
   "@todayStreakSoon": {
     "description": "Sesión activa (1.2)."
+  },
+  "ghostLabel": "Anterior: {summary}",
+  "@ghostLabel": {
+    "description": "Valores fantasma y e1RM (1.3).",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "ghostSemantics": "Usar los valores de la sesión anterior: {summary}",
+  "@ghostSemantics": {
+    "description": "Valores fantasma y e1RM (1.3).",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "previousBest": "Mejor serie anterior ({date}): {summary}",
+  "@previousBest": {
+    "description": "Valores fantasma y e1RM (1.3).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "previousE1rm": "e1RM ≈ {value}",
+  "@previousE1rm": {
+    "description": "Valores fantasma y e1RM (1.3).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "previousE1rmSemantics": "1RM estimado, aproximadamente {value}",
+  "@previousE1rmSemantics": {
+    "description": "Valores fantasma y e1RM (1.3).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

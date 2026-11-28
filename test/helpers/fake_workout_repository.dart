@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/application/ports/workout_repository.dart';
 import 'package:ascend/domain/common/local_date.dart';
+import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 
 /// Repositorio de sesiones en memoria para pruebas de UI (Drift real no
@@ -33,6 +34,7 @@ class FakeWorkoutRepository implements WorkoutRepository {
     required DateTime startedAt,
     required Duration duration,
     required Map<String, int> setsPerExercise,
+    Map<String, List<SetInput>> customSets = const {},
   }) {
     final s = _Session(
       id: 'seed-${_next++}',
@@ -43,18 +45,21 @@ class FakeWorkoutRepository implements WorkoutRepository {
     for (final MapEntry(key: exerciseId, value: sets)
         in setsPerExercise.entries) {
       s.entries.add(_Entry('e-${_next++}', exerciseId, pos++));
-      for (var i = 0; i < sets; i++) {
+      final custom = customSets[exerciseId];
+      for (var i = 0; i < (custom?.length ?? sets); i++) {
         s.sets.add(
           _Set(
             id: 's-${_next++}',
             exerciseId: exerciseId,
             index: i,
-            input: const SetInput(
-              type: SetType.working,
-              weightKg: 50,
-              reps: 8,
-              rir: 2,
-            ),
+            input:
+                custom?[i] ??
+                const SetInput(
+                  type: SetType.working,
+                  weightKg: 50,
+                  reps: 8,
+                  rir: 2,
+                ),
           ),
         );
       }
@@ -161,6 +166,41 @@ class FakeWorkoutRepository implements WorkoutRepository {
             ),
         ];
       });
+
+  @override
+  Future<Map<String, PreviousPerformance>> previousPerformance(
+    List<String> exerciseIds,
+  ) async {
+    final result = <String, PreviousPerformance>{};
+    final done =
+        _sessions.where((s) => s.endedAt != null && !s.deleted).toList()
+          ..sort((a, b) => b.startedAt.compareTo(a.startedAt));
+    for (final id in {...exerciseIds}) {
+      for (final s in done) {
+        final sets =
+            s.sets.where((x) => x.exerciseId == id && !x.deleted).toList()
+              ..sort((a, b) => a.index.compareTo(b.index));
+        if (sets.isEmpty) continue;
+        result[id] = PreviousPerformance(
+          localDate: s.localDate,
+          sets: [
+            for (final x in sets)
+              LoggedSet(
+                id: x.id,
+                setIndex: x.index,
+                type: x.input.type,
+                weightKg: x.input.weightKg,
+                reps: x.input.reps,
+                rir: x.input.rir,
+                completedAt: x.completedAt,
+              ),
+          ],
+        );
+        break;
+      }
+    }
+    return result;
+  }
 
   @override
   Future<List<String>> exerciseIdsOf(String sessionId) async {

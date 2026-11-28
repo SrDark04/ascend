@@ -1,4 +1,5 @@
 import 'package:ascend/domain/common/local_date.dart';
+import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 
 /// Datos para registrar una serie.
@@ -29,6 +30,14 @@ abstract interface class WorkoutRepository {
 
   /// Últimas sesiones terminadas, de la más reciente a la más antigua.
   Stream<List<SessionSummary>> watchRecentSessions({int limit = 20});
+
+  /// Para cada ejercicio de [exerciseIds], sus series de la sesión
+  /// TERMINADA más reciente que lo incluyó (valores «fantasma»). Ignora la
+  /// sesión en curso, las descartadas y las series borradas; los ejercicios
+  /// sin historial no aparecen en el resultado.
+  Future<Map<String, PreviousPerformance>> previousPerformance(
+    List<String> exerciseIds,
+  );
 
   /// Ids de los ejercicios de una sesión, en su orden.
   Future<List<String>> exerciseIdsOf(String sessionId);

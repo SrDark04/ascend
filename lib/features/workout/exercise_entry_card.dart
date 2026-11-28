@@ -1,8 +1,12 @@
+import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
+import 'package:ascend/features/settings/weight_unit_controller.dart';
 import 'package:ascend/features/workout/session_controller.dart';
 import 'package:ascend/features/workout/set_row.dart';
+import 'package:ascend/features/workout/workout_format.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
+import 'package:ascend/ui/theme/ascend_colors.dart';
 import 'package:ascend/ui/theme/ascend_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,6 +79,9 @@ class ExerciseEntryCard extends ConsumerWidget {
     final drafts = ref.watch(
       sessionControllerProvider.select((s) => s.draftsFor(entry.exerciseId)),
     );
+    final previous = ref
+        .watch(previousPerformanceProvider)
+        .value?[entry.exerciseId];
 
     final rows = <Widget>[];
     var number = 0;
@@ -88,6 +95,7 @@ class ExerciseEntryCard extends ConsumerWidget {
                 exerciseId: entry.exerciseId,
                 draft: editing,
                 number: number,
+                ghost: previous?.setAt(number - 1),
               )
             : CompletedSetRow(
                 key: ValueKey('set-${set.id}'),
@@ -125,6 +133,7 @@ class ExerciseEntryCard extends ConsumerWidget {
           exerciseId: entry.exerciseId,
           draft: d,
           number: number,
+          ghost: previous?.setAt(number - 1),
         ),
       );
     }
@@ -178,10 +187,71 @@ class ExerciseEntryCard extends ConsumerWidget {
                 ),
               ],
             ),
+            if (previous != null) _PreviousBest(previous: previous),
             for (final row in rows) ...[
               row,
               const SizedBox(height: AscendSpacing.xs),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// «Mejor serie anterior (12 nov): 80 kg × 5» y su e1RM estimado.
+class _PreviousBest extends ConsumerWidget {
+  const new({required this.previous});
+
+  final PreviousPerformance previous;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final best = previous.best;
+    if (best == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = context.ascendColors;
+    final unit = ref.watch(weightUnitProvider);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final date = MaterialLocalizations.of(context)
+        .formatShortMonthDay(previous.localDate.toLocalDateTime());
+    final line = l10n.setLine(
+      weightKg: best.weightKg,
+      reps: best.reps,
+      rir: best.rir,
+      unit: unit,
+      locale: locale,
+    );
+    final e1rm = previous.bestE1rm;
+    final e1rmText = e1rm == null
+        ? null
+        : '${weightText(e1rm, unit, locale)} ${l10n.unitName(unit)}';
+    final muted = theme.textTheme.bodySmall?.copyWith(color: colors.textMuted);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AscendSpacing.sm,
+        0,
+        AscendSpacing.sm,
+        AscendSpacing.sm,
+      ),
+      child: MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.previousBest(date, line), style: muted),
+            if (e1rmText != null)
+              Semantics(
+                label: l10n.previousE1rmSemantics(e1rmText),
+                excludeSemantics: true,
+                child: Text(
+                  l10n.previousE1rm(e1rmText),
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: colors.primaryText,
+                  ),
+                ),
+              ),
           ],
         ),
       ),

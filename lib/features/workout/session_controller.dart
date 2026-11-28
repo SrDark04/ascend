@@ -178,6 +178,18 @@ class SessionController extends Notifier<SessionUiState> {
   void setReps(String exerciseId, int key, int reps) =>
       _replace(exerciseId, key, (d) => d.copyWith(reps: reps));
 
+  /// Acepta de un toque los valores de la misma serie de la sesión anterior
+  /// (carga, repeticiones y RIR; el tipo de serie no cambia).
+  void acceptGhost(String exerciseId, int key, LoggedSet ghost) => _replace(
+    exerciseId,
+    key,
+    (d) => d.copyWith(
+      weightKg: ghost.weightKg ?? d.weightKg,
+      reps: ghost.reps ?? d.reps,
+      rir: () => ghost.rir,
+    ),
+  );
+
   /// Elegir el mismo RIR otra vez lo quita.
   void toggleRir(String exerciseId, int key, double rir) => _replace(
     exerciseId,

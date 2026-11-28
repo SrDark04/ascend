@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/features/settings/weight_unit_controller.dart';
 import 'package:ascend/features/workout/session_controller.dart';
@@ -10,6 +12,7 @@ import 'package:ascend/ui/components/stamp_check_button.dart';
 import 'package:ascend/ui/theme/ascend_colors.dart';
 import 'package:ascend/ui/theme/ascend_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -146,12 +149,21 @@ class DraftSetRow extends ConsumerWidget {
     required this.exerciseId,
     required this.draft,
     required this.number,
+    this.ghost,
     super.key,
   });
 
   final String exerciseId;
   final SetDraft draft;
   final int number;
+
+  /// La misma serie de la sesión anterior (valor «fantasma»), si la hubo.
+  final LoggedSet? ghost;
+
+  bool _sameAsDraft(LoggedSet g) =>
+      g.weightKg == draft.weightKg &&
+      g.reps == draft.reps &&
+      g.rir == draft.rir;
 
   static const List<double> _rirOptions = [
     0.0,
@@ -230,6 +242,9 @@ class DraftSetRow extends ConsumerWidget {
     final unit = ref.watch(weightUnitProvider);
     final controller = ref.read(sessionControllerProvider.notifier);
     final editing = draft.editingSetId != null;
+    // El fantasma solo se ofrece mientras la fila no tenga ya esos valores.
+    final g = ghost;
+    final ghostToShow = g == null || editing || _sameAsDraft(g) ? null : g;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -286,6 +301,20 @@ class DraftSetRow extends ConsumerWidget {
                 ],
               ],
             ),
+            if (ghostToShow != null)
+              _GhostHint(
+                line: l10n.setLine(
+                  weightKg: ghostToShow.weightKg,
+                  reps: ghostToShow.reps,
+                  rir: ghostToShow.rir,
+                  unit: unit,
+                  locale: Localizations.localeOf(context).toLanguageTag(),
+                ),
+                onAccept: () {
+                  unawaited(HapticFeedback.selectionClick());
+                  controller.acceptGhost(exerciseId, draft.key, ghostToShow);
+                },
+              ),
             const SizedBox(height: AscendSpacing.sm),
             NumberStepper(
               label: l10n.setWeightLabel,
@@ -354,6 +383,46 @@ class DraftSetRow extends ConsumerWidget {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// «Anterior: 60 kg × 8 · RIR 2», en gris. Un toque acepta esos valores.
+class _GhostHint extends StatelessWidget {
+  const new({required this.line, required this.onAccept});
+
+  final String line;
+  final VoidCallback onAccept;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = context.ascendColors;
+    return Semantics(
+      button: true,
+      label: l10n.ghostSemantics(line),
+      excludeSemantics: true,
+      onTap: onAccept,
+      child: InkWell(
+        onTap: onAccept,
+        borderRadius: BorderRadius.circular(AscendShapes.radius),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AscendShapes.minTouch),
+          child: Row(
+            children: [
+              Icon(Icons.history, size: 18, color: colors.textMuted),
+              const SizedBox(width: AscendSpacing.sm),
+              Flexible(
+                child: Text(
+                  l10n.ghostLabel(line),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.textMuted),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

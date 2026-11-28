@@ -1,6 +1,7 @@
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/application/ports/workout_repository.dart';
 import 'package:ascend/application/usecases/workout_session.dart';
+import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/infrastructure/repositories/drift_workout_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -59,3 +60,26 @@ final sessionTickProvider = StreamProvider<DateTime>((ref) {
   final clock = ref.watch(clockProvider);
   return Stream.periodic(const Duration(seconds: 1), (_) => clock.now());
 });
+
+/// Lo que se hizo la última vez con cada ejercicio de la sesión en curso
+/// (valores «fantasma» y mejor serie). Se pide una vez por sesión; vale
+/// `{}` si no hay sesión o ningún ejercicio tiene historial.
+final previousPerformanceProvider =
+    FutureProvider<Map<String, PreviousPerformance>>((ref) {
+      // La clave incluye el id de la sesión: así se vuelve a pedir en cada
+      // sesión nueva aunque los ejercicios sean los mismos.
+      final key = ref.watch(
+        activeSessionProvider.select((s) {
+          final session = s.value;
+          if (session == null) return '';
+          final ids = session.entries.map((e) => e.exerciseId).join(',');
+          return '${session.id}|$ids';
+        }),
+      );
+      if (key.isEmpty) return const {};
+      final ids = key.split('|').last;
+      if (ids.isEmpty) return const {};
+      return ref
+          .watch(workoutRepositoryProvider)
+          .previousPerformance(ids.split(','));
+    });

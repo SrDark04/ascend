@@ -21,6 +21,20 @@ extension WorkoutL10n on AppLocalizations {
 
   String unitName(WeightUnit unit) => unit == WeightUnit.kg ? unitKg : unitLb;
 
+  /// «60 kg × 8 · RIR 2»: una serie en la unidad elegida.
+  String setLine({
+    required double? weightKg,
+    required int? reps,
+    required double? rir,
+    required WeightUnit unit,
+    required String locale,
+  }) {
+    final weight =
+        '${weightText(weightKg ?? 0, unit, locale)} ${unitName(unit)}';
+    final base = setSummary(weight, reps ?? 0);
+    return rir == null ? base : '$base · ${rirText(rir)}';
+  }
+
   /// RIR para mostrar: «5+» cuando vale 5 o más.
   String rirText(double? rir) {
     if (rir == null) return setRirNone;

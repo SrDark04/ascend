@@ -2,6 +2,7 @@ import 'package:ascend/application/ports/workout_repository.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/local_date.dart';
 import 'package:ascend/domain/common/uuid_v7.dart';
+import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/infrastructure/db/app_database.dart';
 import 'package:drift/drift.dart';
@@ -159,6 +160,48 @@ class DriftWorkoutRepository implements WorkoutRepository {
             .getSingle();
     final total = row.read(count);
     return total ?? 0;
+  }
+
+  @override
+  Future<Map<String, PreviousPerformance>> previousPerformance(
+    List<String> exerciseIds,
+  ) async {
+    final result = <String, PreviousPerformance>{};
+    for (final exerciseId in {...exerciseIds}) {
+      // La sesión terminada más reciente con series de este ejercicio.
+      final latest =
+          await (_db.select(_db.workoutSets).join([
+                  innerJoin(
+                    _db.workoutSessions,
+                    _db.workoutSessions.id.equalsExp(_db.workoutSets.sessionId),
+                  ),
+                ])
+                ..where(
+                  _db.workoutSets.exerciseId.equals(exerciseId) &
+                      _db.workoutSets.deletedAt.isNull() &
+                      _db.workoutSessions.endedAt.isNotNull() &
+                      _db.workoutSessions.deletedAt.isNull(),
+                )
+                ..orderBy([OrderingTerm.desc(_db.workoutSessions.startedAt)])
+                ..limit(1))
+              .getSingleOrNull();
+      if (latest == null) continue;
+
+      final session = latest.readTable(_db.workoutSessions);
+      final rows =
+          await (_db.select(_db.workoutSets)..where(
+                (s) =>
+                    s.sessionId.equals(session.id) &
+                    s.exerciseId.equals(exerciseId) &
+                    s.deletedAt.isNull(),
+              ))
+              .get();
+      result[exerciseId] = PreviousPerformance(
+        localDate: session.localDate,
+        sets: _loggedSets(rows),
+      );
+    }
+    return result;
   }
 
   @override
