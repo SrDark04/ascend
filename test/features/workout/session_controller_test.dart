@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/uuid_v7.dart';
 import 'package:ascend/domain/workout/workout.dart';
+import 'package:ascend/features/workout/rest_timer_controller.dart';
 import 'package:ascend/features/workout/session_controller.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,8 +18,13 @@ void main() {
   late FixedClock clock;
   late FakeLog log;
   late ProviderContainer container;
+  late FakeRestNotifier rest;
+  late StreamController<DateTime> ticks;
 
   setUp(() {
+    rest = FakeRestNotifier();
+    ticks = StreamController<DateTime>.broadcast();
+    addTearDown(ticks.close);
     repo = FakeWorkoutRepository({'e1': 'Press', 'e2': 'Remo'});
     clock = FixedClock(DateTime(2026, 11, 19, 18));
     log = FakeLog();
@@ -26,6 +34,10 @@ void main() {
         idGeneratorProvider.overrideWithValue(UuidV7Generator(clock: clock)),
         appLogProvider.overrideWithValue(log),
         workoutRepositoryProvider.overrideWithValue(repo),
+        restNotifierProvider.overrideWithValue(rest),
+        restAlertsProvider.overrideWithValue(FakeRestAlerts()),
+        restTimerStoreProvider.overrideWithValue(MemoryRestTimerStore()),
+        sessionTickProvider.overrideWith((ref) => ticks.stream),
       ],
     );
     addTearDown(container.dispose);
@@ -161,6 +173,103 @@ void main() {
     clock.advance(const Duration(seconds: 2));
     expect(controller().isFresh(id), isFalse);
     expect(controller().isFresh('desconocida'), isFalse);
+  });
+
+  group('descanso al completar una serie (RF-04)', () {
+    RestTimerState rest0() => container.read(restTimerProvider);
+
+    test(
+      'arranca solo, con 90 s si el ejercicio no tiene configurado',
+      () async {
+        await start();
+        expect(rest0().isIdle, isTrue);
+        final key = ui().draftsFor('e1').single.key;
+        await controller().complete('e1', key);
+        await pumpEventQueue();
+
+        expect(rest0().isRunning, isTrue);
+        expect(rest0().timer!.exerciseId, 'e1');
+        expect(rest0().timer!.exerciseName, 'Press');
+        expect(rest0().timer!.total, const Duration(seconds: 90));
+        expect(rest.scheduled.single.at, rest0().timer!.endsAt);
+      },
+    );
+
+    test('usa el descanso configurado para ese ejercicio', () async {
+      await repo.setExerciseRest('e1', 150);
+      await start();
+      final key = ui().draftsFor('e1').single.key;
+      await controller().complete('e1', key);
+      await pumpEventQueue();
+      expect(rest0().timer!.total, const Duration(seconds: 150));
+    });
+
+    test(
+      'al cambiar el descanso del ejercicio, la siguiente serie lo usa',
+      () async {
+        await start();
+        final key = ui().draftsFor('e1').single.key;
+        await controller().complete('e1', key);
+        await pumpEventQueue();
+        expect(rest0().timer!.total, const Duration(seconds: 90));
+
+        await repo.setExerciseRest('e1', 45);
+        await pumpEventQueue();
+        final next = ui().draftsFor('e1').firstWhere((d) => d.isPending).key;
+        await controller().complete('e1', next);
+        await pumpEventQueue();
+        expect(rest0().timer!.total, const Duration(seconds: 45));
+      },
+    );
+
+    test('volver al predeterminado (null) vuelve a 90 s', () async {
+      await repo.setExerciseRest('e1', 45);
+      await repo.setExerciseRest('e1', null);
+      await start();
+      final key = ui().draftsFor('e1').single.key;
+      await controller().complete('e1', key);
+      await pumpEventQueue();
+      expect(rest0().timer!.total, const Duration(seconds: 90));
+    });
+
+    test('los calentamientos también arrancan descanso', () async {
+      await start();
+      final key = ui().draftsFor('e1').single.key;
+      controller().setType('e1', key, SetType.warmup);
+      await controller().complete('e1', key);
+      await pumpEventQueue();
+      expect(rest0().isRunning, isTrue);
+    });
+
+    test('corregir una serie ya guardada NO arranca un descanso', () async {
+      await start();
+      final key = ui().draftsFor('e1').single.key;
+      await controller().complete('e1', key);
+      await pumpEventQueue();
+      await container.read(restTimerProvider.notifier).skip();
+      expect(rest0().isIdle, isTrue);
+
+      final entry = (await repo.watchActiveSession().first)!.entries.single;
+      controller().beginEdit(entry, entry.sets.single);
+      final editKey = ui()
+          .draftsFor('e1')
+          .firstWhere((d) => d.editingSetId != null)
+          .key;
+      controller().setReps('e1', editKey, 10);
+      await controller().complete('e1', editKey);
+      await pumpEventQueue();
+      expect(rest0().isIdle, isTrue);
+    });
+
+    test('si la serie no se guarda, no hay descanso', () async {
+      await start();
+      final key = ui().draftsFor('e1').single.key;
+      repo.failNextLogSet = true;
+      await controller().complete('e1', key);
+      await pumpEventQueue();
+      expect(rest0().isIdle, isTrue);
+      expect(rest.scheduled, isEmpty);
+    });
   });
 
   group('corregir una serie guardada', () {

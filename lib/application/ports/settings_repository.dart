@@ -8,4 +8,9 @@ abstract interface class SettingsRepository {
   Future<void> saveThemePreference(ThemePreference preference);
   Future<WeightUnit> loadWeightUnit();
   Future<void> saveWeightUnit(WeightUnit unit);
+
+  /// Si ya se mostró la explicación de los permisos del aviso de descanso
+  /// (se muestra una sola vez; después se ofrece desde Perfil).
+  Future<bool> loadRestPermissionPrompted();
+  Future<void> saveRestPermissionPrompted({required bool shown});
 }

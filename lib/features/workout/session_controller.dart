@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/application/usecases/workout_session.dart';
 import 'package:ascend/domain/workout/workout.dart';
+import 'package:ascend/features/workout/rest_timer_controller.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -264,7 +265,23 @@ class SessionController extends Notifier<SessionUiState> {
         exerciseId: exerciseId,
         input: draft.input,
       );
-      if (result is SetSaved) return SaveOutcome.saved;
+      if (result is SetSaved) {
+        // El descanso arranca solo al completar una serie nueva (RF-04),
+        // con el tiempo configurado para el ejercicio (90 s por defecto).
+        final entry = session.entries
+            .where((e) => e.exerciseId == exerciseId)
+            .firstOrNull;
+        unawaited(
+          ref
+              .read(restTimerProvider.notifier)
+              .start(
+                exerciseId: exerciseId,
+                exerciseName: entry?.exerciseName ?? '',
+                seconds: entry?.restSeconds,
+              ),
+        );
+        return SaveOutcome.saved;
+      }
       _revert(exerciseId, key);
       return _outcome(result);
     } on Object catch (e, s) {

@@ -3,6 +3,7 @@ import 'package:ascend/app/router.dart';
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/features/workout/exercise_entry_card.dart';
 import 'package:ascend/features/workout/finish_session_flow.dart';
+import 'package:ascend/features/workout/rest_timer_bar.dart';
 import 'package:ascend/features/workout/workout_format.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
@@ -72,6 +73,7 @@ class ActiveSessionView extends ConsumerWidget {
                   ),
                 ),
         ),
+        const RestTimerBar(),
         DecoratedBox(
           decoration: BoxDecoration(
             border: Border(top: BorderSide(color: context.ascendColors.border)),

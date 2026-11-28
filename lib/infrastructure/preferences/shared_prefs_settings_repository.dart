@@ -10,6 +10,7 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
 
   static const themeKey = 'settings.theme_mode';
   static const weightUnitKey = 'settings.weight_unit';
+  static const restPromptedKey = 'settings.rest_permission_prompted';
 
   final SharedPreferencesAsync _prefs;
 
@@ -28,4 +29,12 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   @override
   Future<void> saveWeightUnit(WeightUnit unit) =>
       _prefs.setString(weightUnitKey, unit.storageKey);
+
+  @override
+  Future<bool> loadRestPermissionPrompted() async =>
+      await _prefs.getBool(restPromptedKey) ?? false;
+
+  @override
+  Future<void> saveRestPermissionPrompted({required bool shown}) =>
+      _prefs.setBool(restPromptedKey, shown);
 }

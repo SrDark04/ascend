@@ -16,6 +16,7 @@ class FakeWorkoutRepository implements WorkoutRepository {
   int _next = 1;
 
   final _sessions = <_Session>[];
+  final _rest = <String, int?>{};
 
   /// Si es `true`, el próximo `logSet` lanza (para probar el revertido).
   bool failNextLogSet = false;
@@ -92,6 +93,7 @@ class FakeWorkoutRepository implements WorkoutRepository {
             exerciseId: e.exerciseId,
             exerciseName: _names[e.exerciseId] ?? e.exerciseId,
             position: e.position,
+            restSeconds: _rest[e.exerciseId],
             sets: [
               for (final set
                   in (s.sets
@@ -200,6 +202,12 @@ class FakeWorkoutRepository implements WorkoutRepository {
       }
     }
     return result;
+  }
+
+  @override
+  Future<void> setExerciseRest(String exerciseId, int? seconds) async {
+    _rest[exerciseId] = seconds;
+    _notify();
   }
 
   @override

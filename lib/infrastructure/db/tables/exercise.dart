@@ -44,6 +44,13 @@ class Exercises extends Table with SyncColumns {
   /// Notas de técnica escritas por el usuario (solo ejercicios propios). v3.
   TextColumn get techniqueNotes => text().nullable()();
 
+  /// Descanso entre series de este ejercicio, en segundos; `null` = el
+  /// predeterminado (90 s). Es un ajuste del usuario, también para los
+  /// ejercicios del seed. v5.
+  IntColumn get defaultRestS => integer().nullable().check(
+    defaultRestS.isNull() | defaultRestS.isBetweenValues(15, 600),
+  )();
+
   @override
   Set<Column> get primaryKey => {id};
 }

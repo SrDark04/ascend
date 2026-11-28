@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:ascend/app/app.dart';
 import 'package:ascend/app/app_config.dart';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
+import 'package:ascend/domain/workout/rest_timer.dart';
 import 'package:ascend/features/exercises/exercise_providers.dart';
+import 'package:ascend/features/workout/rest_timer_controller.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +28,26 @@ class AppFakes {
 
   final exercises = FakeExerciseRepository();
 
+  /// Aviso, vibración y almacén del descanso (falsos).
+  final restNotifier = FakeRestNotifier();
+  final restAlerts = FakeRestAlerts();
+  final restStore = MemoryRestTimerStore();
+
+  /// Descanso «recuperado» al arrancar (como tras un cierre forzado).
+  RestTimer? initialRest;
+
+  /// Reloj de la sesión: los tests lo mueven con `advanceAndTick`.
+  final tick = StreamController<DateTime>.broadcast();
+
+  /// Emite un tick con la hora actual del reloj falso.
+  void emitTick() => tick.add(clock.now());
+
+  /// Avanza el reloj falso y emite un tick (como pasaría un segundo real).
+  void advanceAndTick(Duration d) {
+    clock.advance(d);
+    emitTick();
+  }
+
   /// Sesiones en memoria; los nombres salen del seed real.
   final workout = FakeWorkoutRepository({
     for (final e in loadRealSeed().exercises) e.id: e.name,
@@ -39,6 +63,7 @@ extension PumpAscendApp on WidgetTester {
     bool disableAnimations = true,
   }) async {
     final f = fakes ?? AppFakes();
+    addTearDown(f.tick.close);
     // Las ilustraciones animan en bucle: sin esto, pumpAndSettle no acaba.
     if (disableAnimations) {
       platformDispatcher.accessibilityFeaturesTestValue =
@@ -60,10 +85,13 @@ extension PumpAscendApp on WidgetTester {
           databaseDiagnosticsProvider.overrideWithValue(f.database),
           exerciseRepositoryProvider.overrideWithValue(f.exercises),
           workoutRepositoryProvider.overrideWithValue(f.workout),
-          // Sin temporizador periódico: impediría que pumpAndSettle acabe.
-          sessionTickProvider.overrideWith(
-            (ref) => Stream.value(f.clock.now()),
-          ),
+          // Sin temporizador periódico (impediría que pumpAndSettle acabe):
+          // el reloj de la sesión avanza solo cuando el test lo indica.
+          sessionTickProvider.overrideWith((ref) => f.tick.stream),
+          restNotifierProvider.overrideWithValue(f.restNotifier),
+          restAlertsProvider.overrideWithValue(f.restAlerts),
+          restTimerStoreProvider.overrideWithValue(f.restStore),
+          initialRestTimerProvider.overrideWithValue(f.initialRest),
           exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
           exerciseGuideSourceProvider.overrideWithValue(f.guideSource),
           settingsRepositoryProvider.overrideWithValue(f.settings),

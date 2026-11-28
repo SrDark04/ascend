@@ -63,12 +63,16 @@ final class SessionEntry {
     required this.exerciseName,
     required this.position,
     required this.sets,
+    this.restSeconds,
   });
 
   final String id;
   final String exerciseId;
   final String exerciseName;
   final int position;
+
+  /// Descanso configurado para este ejercicio; `null` = el predeterminado.
+  final int? restSeconds;
 
   /// Ordenadas por `setIndex`.
   final List<LoggedSet> sets;

@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Temporizador de descanso (RF-04, §9). POST_NOTIFICATIONS y VIBRATE los
+         declara el plugin. SCHEDULE_EXACT_ALARM permite que el aviso suene en
+         el segundo exacto aunque la pantalla esté bloqueada; el usuario lo
+         concede desde Ajustes (pantalla «Avisos de descanso»). Sin él, el aviso
+         sigue sonando pero puede retrasarse unos minutos. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <application
         android:label="${appLabel}"
         android:allowBackup="false"
@@ -6,6 +12,10 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!-- Necesario para que el plugin muestre el aviso programado. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

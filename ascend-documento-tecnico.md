@@ -986,6 +986,27 @@ Tabs:
 >   documento: 100 kg × 5 a RIR 2 ≈ **121,7 kg** (cubierto por una prueba).
 > - Sin cambios de esquema.
 
+> **[Cambio 2026-11-28 — implementación del incremento 1.4, temporizador de descanso (RF-04)]**
+> - **Arranca solo** al completar una serie nueva (también los calentamientos; corregir
+>   una serie ya guardada no lo reinicia). Botones **±15 s** y **Saltar**; un descanso
+>   nuevo sustituye al anterior. Terminar o descartar la sesión lo cancela.
+> - **Duración por ejercicio:** `exercise.default_rest_s` (**esquema v5**, 15–600 s,
+>   `null` = 90 s), configurable desde el menú del ejercicio en la sesión; también para
+>   los ejercicios del seed (es un ajuste del usuario, no un dato del ejercicio).
+> - **Aviso:** notificación local programada con una alarma del sistema, así que suena con
+>   la app en segundo plano o la pantalla bloqueada; con la app abierta, además vibra. El
+>   descanso guarda su **hora de fin absoluta** (no un contador) y se recupera si la app
+>   se cierra a mitad.
+> - **Permisos (§9):** `POST_NOTIFICATIONS` (Android 13+) y `SCHEDULE_EXACT_ALARM`. Hay una
+>   **pantalla de justificación** (una vez, al primer descanso sin permisos, y siempre en
+>   Perfil → «Avisos de descanso», con «Probar el aviso»). Sin permisos el temporizador
+>   funciona igual, con advertencia visible; sin alarma exacta el aviso puede retrasarse.
+>   Se declara solo `SCHEDULE_EXACT_ALARM` (no `USE_EXACT_ALARM`, restringido a apps de
+>   alarma) y no se pide `RECEIVE_BOOT_COMPLETED`: un descanso dura minutos.
+> - **Build:** `flutter_local_notifications` 23 exige `compileSdk` 37 y *core library
+>   desugaring*. El aviso usa `tz.UTC` (instante absoluto): no hace falta detectar la zona
+>   horaria hasta los recordatorios de la Fase 2.
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

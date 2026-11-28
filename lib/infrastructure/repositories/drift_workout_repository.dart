@@ -3,6 +3,7 @@ import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/local_date.dart';
 import 'package:ascend/domain/common/uuid_v7.dart';
 import 'package:ascend/domain/workout/previous_performance.dart';
+import 'package:ascend/domain/workout/rest_timer.dart';
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/infrastructure/db/app_database.dart';
 import 'package:drift/drift.dart';
@@ -59,13 +60,16 @@ class DriftWorkoutRepository implements WorkoutRepository {
 
     final entries = <String, SessionExerciseRow>{};
     final names = <String, String>{};
+    final rests = <String, int?>{};
     final sets = <String, Map<String, WorkoutSetRow>>{};
     for (final r in rows) {
       if (r.readTable(_db.workoutSessions).id != session.id) continue;
       final entry = r.readTableOrNull(_db.sessionExercises);
       if (entry == null) continue;
       entries[entry.id] = entry;
-      names[entry.id] = r.readTable(_db.exercises).name;
+      final exercise = r.readTable(_db.exercises);
+      names[entry.id] = exercise.name;
+      rests[entry.id] = exercise.defaultRestS;
       final set = r.readTableOrNull(_db.workoutSets);
       if (set != null) {
         (sets[entry.id] ??= {})[set.id] = set;
@@ -85,6 +89,7 @@ class DriftWorkoutRepository implements WorkoutRepository {
             exerciseId: e.exerciseId,
             exerciseName: names[e.id]!,
             position: e.position,
+            restSeconds: rests[e.id],
             sets: _loggedSets(sets[e.id]?.values ?? const []),
           ),
       ],
@@ -202,6 +207,26 @@ class DriftWorkoutRepository implements WorkoutRepository {
       );
     }
     return result;
+  }
+
+  @override
+  Future<void> setExerciseRest(String exerciseId, int? seconds) async {
+    if (!RestRules.isValidConfigured(seconds)) {
+      throw ArgumentError.value(
+        seconds,
+        'seconds',
+        'debe estar entre ${RestRules.minConfiguredSeconds} y '
+            '${RestRules.maxConfiguredSeconds} s',
+      );
+    }
+    await (_db.update(
+      _db.exercises,
+    )..where((e) => e.id.equals(exerciseId))).write(
+      ExercisesCompanion(
+        defaultRestS: Value(seconds),
+        updatedAt: Value(_clock.now()),
+      ),
+    );
   }
 
   @override

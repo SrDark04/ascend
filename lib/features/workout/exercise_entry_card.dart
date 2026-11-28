@@ -1,6 +1,8 @@
 import 'package:ascend/domain/workout/previous_performance.dart';
+import 'package:ascend/domain/workout/rest_timer.dart';
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/features/settings/weight_unit_controller.dart';
+import 'package:ascend/features/workout/rest_config_sheet.dart';
 import 'package:ascend/features/workout/session_controller.dart';
 import 'package:ascend/features/workout/set_row.dart';
 import 'package:ascend/features/workout/workout_format.dart';
@@ -11,7 +13,7 @@ import 'package:ascend/ui/theme/ascend_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-enum _EntryAction { moveUp, moveDown, remove }
+enum _EntryAction { moveUp, moveDown, rest, remove }
 
 /// Un ejercicio de la sesión con sus series. Las guardadas se ven en una
 /// línea; la pendiente (y la que se corrige) con todos los controles.
@@ -44,6 +46,19 @@ class ExerciseEntryCard extends ConsumerWidget {
       case _EntryAction.moveDown when index < ids.length - 1:
         ids.insert(index + 1, ids.removeAt(index));
         await repo.reorderExercises(session.id, ids);
+      case _EntryAction.rest:
+        final choice = await showModalBottomSheet<RestChoice>(
+          context: context,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => RestConfigSheet(
+            exerciseName: entry.exerciseName,
+            currentSeconds: entry.restSeconds,
+          ),
+        );
+        if (choice != null) {
+          await repo.setExerciseRest(entry.exerciseId, choice.seconds);
+        }
       case _EntryAction.remove:
         if (entry.sets.isNotEmpty) {
           final ok = await showDialog<bool>(
@@ -179,6 +194,16 @@ class ExerciseEntryCard extends ConsumerWidget {
                         value: _EntryAction.moveDown,
                         child: Text(l10n.entryMoveDown),
                       ),
+                    PopupMenuItem(
+                      value: _EntryAction.rest,
+                      child: Text(
+                        l10n.restConfigItem(
+                          l10n.restText(
+                            entry.restSeconds ?? RestRules.defaultSeconds,
+                          ),
+                        ),
+                      ),
+                    ),
                     PopupMenuItem(
                       value: _EntryAction.remove,
                       child: Text(l10n.entryRemove),

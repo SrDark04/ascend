@@ -31,7 +31,7 @@ class AppDatabase extends _$AppDatabase implements DatabaseDiagnostics {
   new(super.e);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -54,6 +54,11 @@ class AppDatabase extends _$AppDatabase implements DatabaseDiagnostics {
       from3To4: (m, schema) async {
         await m.createTable(schema.sessionExercise);
         await m.createIndex(schema.idxSessionExerciseOrder);
+      },
+      // v5 (1.4): descanso configurable por ejercicio. Columna nueva y
+      // vacía (= predeterminado): no toca datos existentes.
+      from4To5: (m, schema) async {
+        await m.addColumn(schema.exercise, schema.exercise.defaultRestS);
       },
     ),
     beforeOpen: (details) async {

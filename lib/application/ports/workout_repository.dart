@@ -39,6 +39,11 @@ abstract interface class WorkoutRepository {
     List<String> exerciseIds,
   );
 
+  /// Fija el descanso entre series de un ejercicio, en segundos (15–600), o
+  /// `null` para volver al predeterminado. Vale también para ejercicios del
+  /// seed: es un ajuste del usuario, no un dato del ejercicio.
+  Future<void> setExerciseRest(String exerciseId, int? seconds);
+
   /// Ids de los ejercicios de una sesión, en su orden.
   Future<List<String>> exerciseIdsOf(String sessionId);
 

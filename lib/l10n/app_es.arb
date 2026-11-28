@@ -1374,5 +1374,237 @@
         "type": "String"
       }
     }
+  },
+  "restNotificationTitle": "Descanso terminado",
+  "@restNotificationTitle": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restNotificationBody": "Toca la siguiente serie de {exercise}.",
+  "@restNotificationBody": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "restTitle": "Descanso",
+  "@restTitle": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restRemainingSemantics": "Descanso de {exercise}: quedan {time}",
+  "@restRemainingSemantics": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restMinus": "Restar 15 segundos",
+  "@restMinus": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restPlus": "Sumar 15 segundos",
+  "@restPlus": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restSkip": "Saltar",
+  "@restSkip": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restFinishedTitle": "¡Descanso terminado!",
+  "@restFinishedTitle": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restFinishedHint": "Toca la siguiente serie de {exercise}.",
+  "@restFinishedHint": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "restDismiss": "Cerrar",
+  "@restDismiss": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restWarningNoAlerts": "Sin permiso de avisos: no sonará con la pantalla apagada.",
+  "@restWarningNoAlerts": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restWarningAction": "Permitir",
+  "@restWarningAction": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restConfigItem": "Descanso: {time}",
+  "@restConfigItem": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restConfigTitle": "Descanso de {exercise}",
+  "@restConfigTitle": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "restConfigHelp": "Se usa después de cada serie de este ejercicio. Durante el descanso puedes sumar o restar 15 s.",
+  "@restConfigHelp": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restConfigSave": "Guardar",
+  "@restConfigSave": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restConfigReset": "Volver al predeterminado ({time})",
+  "@restConfigReset": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restSecondsLabel": "Segundos",
+  "@restSecondsLabel": {
+    "description": "Temporizador de descanso (1.4)."
+  },
+  "restDurationSeconds": "{seconds} s",
+  "@restDurationSeconds": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "restDurationMinutes": "{minutes} min",
+  "@restDurationMinutes": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "restDurationMinSec": "{minutes}:{seconds} min",
+  "@restDurationMinSec": {
+    "description": "Temporizador de descanso (1.4).",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "restAlertsTitle": "Avisos de descanso",
+  "@restAlertsTitle": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restAlertsSubtitle": "Notificaciones y alarmas exactas",
+  "@restAlertsSubtitle": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermSheetIntro": "Ascend puede avisarte cuando termine el descanso entre series. Para eso necesita dos permisos de Android.",
+  "@restPermSheetIntro": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermNotificationsTitle": "Notificaciones",
+  "@restPermNotificationsTitle": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermNotificationsWhy": "Para mostrarte el aviso cuando termine el descanso, incluso con la pantalla bloqueada o con la app en segundo plano.",
+  "@restPermNotificationsWhy": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermExactTitle": "Alarmas exactas",
+  "@restPermExactTitle": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermExactWhy": "Para que el aviso suene justo al terminar el descanso. Sin este permiso puede retrasarse unos minutos.",
+  "@restPermExactWhy": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermGranted": "Permitido",
+  "@restPermGranted": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermDenied": "Sin permiso",
+  "@restPermDenied": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermAllow": "Permitir",
+  "@restPermAllow": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermAllowSemantics": "Permitir {name}",
+  "@restPermAllowSemantics": {
+    "description": "Permisos del aviso de descanso (§9).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "restPermStatusSemantics": "{name}: {status}",
+  "@restPermStatusSemantics": {
+    "description": "Permisos del aviso de descanso (§9).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "restPermNote": "Si no aparece el diálogo, actívalo en los ajustes del teléfono: Aplicaciones → Ascend → Notificaciones.",
+  "@restPermNote": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermWithout": "Sin estos permisos el temporizador funciona, pero el aviso puede no sonar con la pantalla apagada o llegar con retraso.",
+  "@restPermWithout": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermPrivacy": "Ascend no envía nada a internet: los avisos se programan en tu teléfono.",
+  "@restPermPrivacy": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermLater": "Ahora no",
+  "@restPermLater": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restTestButton": "Probar el aviso (5 s)",
+  "@restTestButton": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restTestTitle": "Aviso de prueba",
+  "@restTestTitle": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restTestBody": "Así sonará el aviso de fin de descanso.",
+  "@restTestBody": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restTestScheduled": "Aviso programado. Bloquea la pantalla y espera 5 segundos.",
+  "@restTestScheduled": {
+    "description": "Permisos del aviso de descanso (§9)."
+  },
+  "restPermExactHow": "Android te llevará a Ajustes para activarlo.",
+  "@restPermExactHow": {
+    "description": "Permisos del aviso de descanso (§9)."
   }
 }

@@ -4,6 +4,7 @@
 // «vN → vN+1 conserva los datos».
 import 'package:ascend/infrastructure/db/app_database.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
+import 'package:drift/native.dart' show SqliteException;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,6 +13,7 @@ import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -19,23 +21,80 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('el esquema actual coincide con el último dump (v4)', () async {
-    final schema = await verifier.schemaAt(4);
+  test('el esquema actual coincide con el último dump (v5)', () async {
+    final schema = await verifier.schemaAt(5);
     final db = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(db, 4);
+    await verifier.migrateAndValidate(db, 5);
     await db.close();
   });
 
-  for (final from in [1, 2, 3]) {
-    test('migración v$from → v4 produce exactamente el esquema v4', () async {
+  for (final from in [1, 2, 3, 4]) {
+    test('migración v$from → v5 produce exactamente el esquema v5', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase(DatabaseConnection(connection));
-      await verifier.migrateAndValidate(db, 4);
+      await verifier.migrateAndValidate(db, 5);
       await db.close();
     });
   }
 
-  test('v3 → v4 conserva sesiones y series y permite el orden', () async {
+  test('v4 → v5 conserva todo y el descanso queda sin configurar', () async {
+    final schema = await verifier.schemaAt(4);
+    final old = v4.DatabaseAtV4(schema.newConnection());
+    const t = '2026-11-20T18:00:00.000Z';
+    const insertUser =
+        'INSERT INTO user_profile (id, created_at, updated_at) '
+        "VALUES ('u1', '$t', '$t')";
+    const insertExercise =
+        'INSERT INTO exercise (id, name, mechanics, updated_at) '
+        "VALUES ('e1', 'Remo', 'compound', '$t')";
+    const insertSession =
+        'INSERT INTO workout_session '
+        '(id, user_id, started_at, local_date, session_rpe, updated_at) '
+        "VALUES ('s1', 'u1', '$t', '2026-11-20', 7, '$t')";
+    const insertEntry =
+        'INSERT INTO session_exercise '
+        '(id, session_id, exercise_id, position, updated_at) '
+        "VALUES ('x1', 's1', 'e1', 0, '$t')";
+    const insertSet =
+        'INSERT INTO workout_set '
+        '(id, session_id, exercise_id, set_index, weight_kg, reps, rir, '
+        'updated_at) '
+        "VALUES ('w1', 's1', 'e1', 0, 62.5, 8, 2, '$t')";
+    for (final sql in [
+      insertUser,
+      insertExercise,
+      insertSession,
+      insertEntry,
+      insertSet,
+    ]) {
+      await old.customStatement(sql);
+    }
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    final exercise = await db.select(db.exercises).getSingle();
+    expect(exercise.name, 'Remo');
+    expect(exercise.defaultRestS, isNull, reason: 'usa el predeterminado');
+    final set = await db.select(db.workoutSets).getSingle();
+    expect((set.weightKg, set.reps, set.rir), (62.5, 8, 2.0));
+    expect((await db.select(db.workoutSessions).getSingle()).sessionRpe, 7);
+    expect(await db.select(db.sessionExercises).get(), hasLength(1));
+
+    // La columna nueva acepta 15–600 s y rechaza lo demás.
+    await (db.update(db.exercises)..where((e) => e.id.equals('e1'))).write(
+      const ExercisesCompanion(defaultRestS: Value(120)),
+    );
+    expect((await db.select(db.exercises).getSingle()).defaultRestS, 120);
+    await expectLater(
+      (db.update(db.exercises)..where((e) => e.id.equals('e1'))).write(
+        const ExercisesCompanion(defaultRestS: Value(5)),
+      ),
+      throwsA(isA<SqliteException>()),
+    );
+    await db.close();
+  });
+
+  test('v3 → v5 conserva sesiones y series y permite el orden', () async {
     final schema = await verifier.schemaAt(3);
     final old = v3.DatabaseAtV3(schema.newConnection());
     const t = '2026-11-17T18:00:00.000Z';
@@ -77,12 +136,12 @@ void main() {
     expect(await db.select(db.sessionExercises).get(), hasLength(1));
     await db.close();
 
-    final check = v4.DatabaseAtV4(schema.newConnection());
+    final check = v5.DatabaseAtV5(schema.newConnection());
     expect(await check.select(check.workoutSet).get(), hasLength(1));
     await check.close();
   });
 
-  test('v2 → v4 conserva ejercicios ocultos y añade notas vacías', () async {
+  test('v2 → v5 conserva ejercicios ocultos y añade notas vacías', () async {
     final schema = await verifier.schemaAt(2);
     final old = v2.DatabaseAtV2(schema.newConnection());
     const t = '2026-11-17T18:00:00.000Z';
@@ -100,12 +159,12 @@ void main() {
     expect(e.techniqueNotes, isNull, reason: 'columna nueva vacía');
     await db.close();
 
-    final check = v4.DatabaseAtV4(schema.newConnection());
+    final check = v5.DatabaseAtV5(schema.newConnection());
     expect(await check.select(check.exercise).get(), hasLength(1));
     await check.close();
   });
 
-  test('v1 → v4 conserva sesiones, series y ejercicios', () async {
+  test('v1 → v5 conserva sesiones, series y ejercicios', () async {
     final schema = await verifier.schemaAt(1);
     final old = v1.DatabaseAtV1(schema.newConnection());
     const t = '2026-11-10T18:00:00.000Z';
@@ -158,7 +217,7 @@ void main() {
     await db.close();
 
     // Y el resultado se lee con el esquema v4 generado.
-    final check = v4.DatabaseAtV4(schema.newConnection());
+    final check = v5.DatabaseAtV5(schema.newConnection());
     expect(await check.select(check.exercise).get(), hasLength(1));
     await check.close();
   });

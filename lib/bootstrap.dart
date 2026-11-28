@@ -11,10 +11,12 @@ import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/units.dart';
 import 'package:ascend/domain/settings/theme_preference.dart';
 import 'package:ascend/features/exercises/exercise_providers.dart';
+import 'package:ascend/features/workout/rest_timer_controller.dart';
 import 'package:ascend/infrastructure/db/app_database.dart';
 import 'package:ascend/infrastructure/db/database_key.dart';
 import 'package:ascend/infrastructure/db/open_database.dart';
 import 'package:ascend/infrastructure/logging/rotating_file_log.dart';
+import 'package:ascend/infrastructure/preferences/shared_prefs_rest_timer_store.dart';
 import 'package:ascend/infrastructure/preferences/shared_prefs_settings_repository.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
@@ -37,6 +39,15 @@ Future<void> bootstrap(AppConfig config) async {
   );
   installErrorHandlers(log);
   log.info('Arranque ${config.flavor.name} $appVersion+$appBuildNumber');
+
+  // Descanso que seguía en marcha cuando la app se cerró (si ya terminó, el
+  // aviso programado ya sonó y se descarta).
+  final restStore = SharedPrefsRestTimerStore();
+  var restTimer = await restStore.load().catchError((Object _) => null);
+  if (restTimer != null && restTimer.hasEnded(clock.now())) {
+    await restStore.clear();
+    restTimer = null;
+  }
 
   final database = AppDatabase(_lazyEncryptedDatabase(config, supportDir, log));
 
@@ -61,6 +72,7 @@ Future<void> bootstrap(AppConfig config) async {
       settingsRepositoryProvider.overrideWithValue(settings),
       initialThemePreferenceProvider.overrideWithValue(theme),
       initialWeightUnitProvider.overrideWithValue(unit),
+      initialRestTimerProvider.overrideWithValue(restTimer),
     ],
   );
 

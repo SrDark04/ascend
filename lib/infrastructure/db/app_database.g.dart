@@ -1137,6 +1137,20 @@ class $ExercisesTable extends Exercises
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _defaultRestSMeta = const VerificationMeta(
+    'defaultRestS',
+  );
+  @override
+  late final GeneratedColumn<int> defaultRestS = GeneratedColumn<int>(
+    'default_rest_s',
+    aliasedName,
+    true,
+    check: () =>
+        defaultRestS.isNull() |
+        ComparableExpr(defaultRestS).isBetweenValues(15, 600),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     updatedAt,
@@ -1149,6 +1163,7 @@ class $ExercisesTable extends Exercises
     isCustom,
     archivedAt,
     techniqueNotes,
+    defaultRestS,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1231,6 +1246,15 @@ class $ExercisesTable extends Exercises
         ),
       );
     }
+    if (data.containsKey('default_rest_s')) {
+      context.handle(
+        _defaultRestSMeta,
+        defaultRestS.isAcceptableOrUnknown(
+          data['default_rest_s']!,
+          _defaultRestSMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1280,6 +1304,10 @@ class $ExercisesTable extends Exercises
         DriftSqlType.string,
         data['${effectivePrefix}technique_notes'],
       ),
+      defaultRestS: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}default_rest_s'],
+      ),
     );
   }
 
@@ -1305,6 +1333,11 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
 
   /// Notas de técnica escritas por el usuario (solo ejercicios propios). v3.
   final String? techniqueNotes;
+
+  /// Descanso entre series de este ejercicio, en segundos; `null` = el
+  /// predeterminado (90 s). Es un ajuste del usuario, también para los
+  /// ejercicios del seed. v5.
+  final int? defaultRestS;
   const ExerciseRow({
     required this.updatedAt,
     this.deletedAt,
@@ -1316,6 +1349,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     required this.isCustom,
     this.archivedAt,
     this.techniqueNotes,
+    this.defaultRestS,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1339,6 +1373,9 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     }
     if (!nullToAbsent || techniqueNotes != null) {
       map['technique_notes'] = Variable<String>(techniqueNotes);
+    }
+    if (!nullToAbsent || defaultRestS != null) {
+      map['default_rest_s'] = Variable<int>(defaultRestS);
     }
     return map;
   }
@@ -1365,6 +1402,9 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       techniqueNotes: techniqueNotes == null && nullToAbsent
           ? const Value.absent()
           : Value(techniqueNotes),
+      defaultRestS: defaultRestS == null && nullToAbsent
+          ? const Value.absent()
+          : Value(defaultRestS),
     );
   }
 
@@ -1384,6 +1424,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       isCustom: serializer.fromJson<bool>(json['isCustom']),
       archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       techniqueNotes: serializer.fromJson<String?>(json['techniqueNotes']),
+      defaultRestS: serializer.fromJson<int?>(json['defaultRestS']),
     );
   }
   @override
@@ -1400,6 +1441,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       'isCustom': serializer.toJson<bool>(isCustom),
       'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'techniqueNotes': serializer.toJson<String?>(techniqueNotes),
+      'defaultRestS': serializer.toJson<int?>(defaultRestS),
     };
   }
 
@@ -1414,6 +1456,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     bool? isCustom,
     Value<DateTime?> archivedAt = const Value.absent(),
     Value<String?> techniqueNotes = const Value.absent(),
+    Value<int?> defaultRestS = const Value.absent(),
   }) => ExerciseRow(
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
@@ -1427,6 +1470,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     techniqueNotes: techniqueNotes.present
         ? techniqueNotes.value
         : this.techniqueNotes,
+    defaultRestS: defaultRestS.present ? defaultRestS.value : this.defaultRestS,
   );
   ExerciseRow copyWithCompanion(ExercisesCompanion data) {
     return ExerciseRow(
@@ -1446,6 +1490,9 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
       techniqueNotes: data.techniqueNotes.present
           ? data.techniqueNotes.value
           : this.techniqueNotes,
+      defaultRestS: data.defaultRestS.present
+          ? data.defaultRestS.value
+          : this.defaultRestS,
     );
   }
 
@@ -1461,7 +1508,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           ..write('isUnilateral: $isUnilateral, ')
           ..write('isCustom: $isCustom, ')
           ..write('archivedAt: $archivedAt, ')
-          ..write('techniqueNotes: $techniqueNotes')
+          ..write('techniqueNotes: $techniqueNotes, ')
+          ..write('defaultRestS: $defaultRestS')
           ..write(')'))
         .toString();
   }
@@ -1478,6 +1526,7 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
     isCustom,
     archivedAt,
     techniqueNotes,
+    defaultRestS,
   );
   @override
   bool operator ==(Object other) =>
@@ -1492,7 +1541,8 @@ class ExerciseRow extends DataClass implements Insertable<ExerciseRow> {
           other.isUnilateral == this.isUnilateral &&
           other.isCustom == this.isCustom &&
           other.archivedAt == this.archivedAt &&
-          other.techniqueNotes == this.techniqueNotes);
+          other.techniqueNotes == this.techniqueNotes &&
+          other.defaultRestS == this.defaultRestS);
 }
 
 class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
@@ -1506,6 +1556,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
   final Value<bool> isCustom;
   final Value<DateTime?> archivedAt;
   final Value<String?> techniqueNotes;
+  final Value<int?> defaultRestS;
   final Value<int> rowid;
   const ExercisesCompanion({
     this.updatedAt = const Value.absent(),
@@ -1518,6 +1569,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     this.isCustom = const Value.absent(),
     this.archivedAt = const Value.absent(),
     this.techniqueNotes = const Value.absent(),
+    this.defaultRestS = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ExercisesCompanion.insert({
@@ -1531,6 +1583,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     this.isCustom = const Value.absent(),
     this.archivedAt = const Value.absent(),
     this.techniqueNotes = const Value.absent(),
+    this.defaultRestS = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : updatedAt = Value(updatedAt),
        id = Value(id),
@@ -1546,6 +1599,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     Expression<bool>? isCustom,
     Expression<DateTime>? archivedAt,
     Expression<String>? techniqueNotes,
+    Expression<int>? defaultRestS,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1559,6 +1613,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
       if (isCustom != null) 'is_custom': isCustom,
       if (archivedAt != null) 'archived_at': archivedAt,
       if (techniqueNotes != null) 'technique_notes': techniqueNotes,
+      if (defaultRestS != null) 'default_rest_s': defaultRestS,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1574,6 +1629,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     Value<bool>? isCustom,
     Value<DateTime?>? archivedAt,
     Value<String?>? techniqueNotes,
+    Value<int?>? defaultRestS,
     Value<int>? rowid,
   }) {
     return ExercisesCompanion(
@@ -1587,6 +1643,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
       isCustom: isCustom ?? this.isCustom,
       archivedAt: archivedAt ?? this.archivedAt,
       techniqueNotes: techniqueNotes ?? this.techniqueNotes,
+      defaultRestS: defaultRestS ?? this.defaultRestS,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1624,6 +1681,9 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
     if (techniqueNotes.present) {
       map['technique_notes'] = Variable<String>(techniqueNotes.value);
     }
+    if (defaultRestS.present) {
+      map['default_rest_s'] = Variable<int>(defaultRestS.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1643,6 +1703,7 @@ class ExercisesCompanion extends UpdateCompanion<ExerciseRow> {
           ..write('isCustom: $isCustom, ')
           ..write('archivedAt: $archivedAt, ')
           ..write('techniqueNotes: $techniqueNotes, ')
+          ..write('defaultRestS: $defaultRestS, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4680,6 +4741,7 @@ typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
   Value<bool> isCustom,
   Value<DateTime?> archivedAt,
   Value<String?> techniqueNotes,
+  Value<int?> defaultRestS,
   Value<int> rowid,
 });
 typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
@@ -4693,6 +4755,7 @@ typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<bool> isCustom,
   Value<DateTime?> archivedAt,
   Value<String?> techniqueNotes,
+  Value<int?> defaultRestS,
   Value<int> rowid,
 });
 
@@ -4815,6 +4878,11 @@ class $$ExercisesTableFilterComposer
 
   ColumnFilters<String> get techniqueNotes => $composableBuilder(
     column: $table.techniqueNotes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get defaultRestS => $composableBuilder(
+    column: $table.defaultRestS,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4952,6 +5020,11 @@ class $$ExercisesTableOrderingComposer
     column: $table.techniqueNotes,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get defaultRestS => $composableBuilder(
+    column: $table.defaultRestS,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExercisesTableAnnotationComposer
@@ -4996,6 +5069,11 @@ class $$ExercisesTableAnnotationComposer
 
   GeneratedColumn<String> get techniqueNotes => $composableBuilder(
     column: $table.techniqueNotes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get defaultRestS => $composableBuilder(
+    column: $table.defaultRestS,
     builder: (column) => column,
   );
 
@@ -5117,6 +5195,7 @@ class $$ExercisesTableTableManager
                 Value<bool> isCustom = const Value.absent(),
                 Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String?> techniqueNotes = const Value.absent(),
+                Value<int?> defaultRestS = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion(
                 updatedAt: updatedAt,
@@ -5129,6 +5208,7 @@ class $$ExercisesTableTableManager
                 isCustom: isCustom,
                 archivedAt: archivedAt,
                 techniqueNotes: techniqueNotes,
+                defaultRestS: defaultRestS,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -5143,6 +5223,7 @@ class $$ExercisesTableTableManager
                 Value<bool> isCustom = const Value.absent(),
                 Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String?> techniqueNotes = const Value.absent(),
+                Value<int?> defaultRestS = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion.insert(
                 updatedAt: updatedAt,
@@ -5155,6 +5236,7 @@ class $$ExercisesTableTableManager
                 isCustom: isCustom,
                 archivedAt: archivedAt,
                 techniqueNotes: techniqueNotes,
+                defaultRestS: defaultRestS,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

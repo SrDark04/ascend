@@ -19,6 +19,16 @@ extension WorkoutL10n on AppLocalizations {
     return durationHoursMinutes(d.inHours, minutes % 60);
   }
 
+  /// «45 s», «2 min» o «1:30 min».
+  String restText(int seconds) {
+    if (seconds < 60) return restDurationSeconds(seconds);
+    final minutes = seconds ~/ 60;
+    final rest = seconds % 60;
+    return rest == 0
+        ? restDurationMinutes(minutes)
+        : restDurationMinSec(minutes, rest.toString().padLeft(2, '0'));
+  }
+
   String unitName(WeightUnit unit) => unit == WeightUnit.kg ? unitKg : unitLb;
 
   /// «60 kg × 8 · RIR 2»: una serie en la unidad elegida.

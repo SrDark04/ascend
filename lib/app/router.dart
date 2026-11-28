@@ -9,6 +9,7 @@ import 'package:ascend/features/profile/profile_screen.dart';
 import 'package:ascend/features/progress/progress_screen.dart';
 import 'package:ascend/features/shell/app_shell.dart';
 import 'package:ascend/features/today/today_screen.dart';
+import 'package:ascend/features/workout/rest_permissions.dart';
 import 'package:ascend/features/workout/train_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,7 @@ abstract final class AppRoutes {
   static const history = '/history';
   static const progress = '/progress';
   static const profile = '/profile';
+  static const restAlerts = '/profile/rest-alerts';
   static const diagnostics = '/profile/diagnostics';
   static const designSystem = '/profile/diagnostics/design-system';
   static const levelGallery = '/profile/diagnostics/levels';
@@ -111,6 +113,10 @@ GoRouter buildRouter(AppConfig config, {String? initialLocation}) {
                 path: AppRoutes.profile,
                 builder: (_, _) => const ProfileScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'rest-alerts',
+                    builder: (_, _) => const RestAlertsScreen(),
+                  ),
                   GoRoute(
                     path: 'diagnostics',
                     builder: (_, _) => const DiagnosticsScreen(),

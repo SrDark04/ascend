@@ -569,6 +569,76 @@ void main() {
     });
   });
 
+  group('descanso por ejercicio (RF-04)', () {
+    test(
+      'sin configurar, la entrada no trae descanso (usa el de 90 s)',
+      () async {
+        await start.execute(exerciseIds: ['e1']);
+        expect((await active()).entries.single.restSeconds, isNull);
+      },
+    );
+
+    test('se guarda por ejercicio y llega a la sesión en curso', () async {
+      await start.execute(exerciseIds: ['e1', 'e2']);
+      await repo.setExerciseRest('e1', 150);
+
+      final entries = (await active()).entries;
+      expect(entries.firstWhere((e) => e.exerciseId == 'e1').restSeconds, 150);
+      expect(
+        entries.firstWhere((e) => e.exerciseId == 'e2').restSeconds,
+        isNull,
+        reason: 'los demás ejercicios no cambian',
+      );
+    });
+
+    test('el stream de la sesión se actualiza al cambiarlo', () async {
+      await start.execute(exerciseIds: ['e1']);
+      final values = <int?>[];
+      final sub = repo.watchActiveSession().listen(
+        (s) => values.add(s?.entries.single.restSeconds),
+      );
+      await pumpEventQueue();
+      await repo.setExerciseRest('e1', 60);
+      await pumpEventQueue();
+      await sub.cancel();
+      expect(values, [null, 60]);
+    });
+
+    test('null vuelve al predeterminado', () async {
+      await start.execute(exerciseIds: ['e1']);
+      await repo.setExerciseRest('e1', 120);
+      await repo.setExerciseRest('e1', null);
+      expect((await active()).entries.single.restSeconds, isNull);
+    });
+
+    test('acepta de 15 a 600 s y rechaza lo demás sin tocar nada', () async {
+      await start.execute(exerciseIds: ['e1']);
+      for (final ok in [15, 90, 600]) {
+        await repo.setExerciseRest('e1', ok);
+        expect((await active()).entries.single.restSeconds, ok);
+      }
+      for (final bad in [0, 14, 601, -30]) {
+        await expectLater(
+          repo.setExerciseRest('e1', bad),
+          throwsArgumentError,
+          reason: '$bad',
+        );
+      }
+      expect((await active()).entries.single.restSeconds, 600);
+    });
+
+    test('anota updated_at del ejercicio', () async {
+      final before = clock.now();
+      clock.advance(const Duration(minutes: 3));
+      await repo.setExerciseRest('e1', 75);
+      final row = await (db.select(
+        db.exercises,
+      )..where((e) => e.id.equals('e1'))).getSingle();
+      expect(row.updatedAt.isAfter(before), isTrue);
+      expect(row.defaultRestS, 75);
+    });
+  });
+
   group('recuperación tras un cierre forzado (RNF-05)', () {
     late Directory dir;
 

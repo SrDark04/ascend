@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/domain/workout/workout.dart';
 import 'package:ascend/features/settings/weight_unit_controller.dart';
+import 'package:ascend/features/workout/rest_permissions.dart';
 import 'package:ascend/features/workout/session_controller.dart';
 import 'package:ascend/features/workout/workout_format.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
@@ -221,6 +222,11 @@ class DraftSetRow extends ConsumerWidget {
     final outcome = await ref
         .read(sessionControllerProvider.notifier)
         .complete(exerciseId, draft.key);
+    // Primera vez que arranca un descanso sin todos los permisos: se
+    // explica para qué sirven (una sola vez).
+    if (outcome == SaveOutcome.saved && draft.editingSetId == null) {
+      if (context.mounted) await maybePromptRestPermissions(context, ref);
+    }
     final message = switch (outcome) {
       SaveOutcome.saved => null,
       SaveOutcome.invalid => l10n.sessionInvalidSet,
