@@ -1041,6 +1041,15 @@ Tabs:
 >   recordatorio) sigue en la Fase 6; el decodificador y su validación (`BackupFile.decode`)
 >   ya existen y se prueban, y una prueba reconstruye cada fila idéntica desde el archivo.
 
+> **[Cambio 2026-11-29 — versión 0.3.0 (fin de la Fase 1)]**
+> - `0.3.0+3` (`pubspec.yaml` y `lib/app/app_version.dart`). Incluye biblioteca de ejercicios
+>   y guías, sesión activa, valores fantasma y e1RM, temporizador de descanso, historial y
+>   respaldo básico. Esquema de BD **v5**.
+> - Release verificado: R8, firmado con la llave propia, permisos `SCHEDULE_EXACT_ALARM`,
+>   `POST_NOTIFICATIONS` y `VIBRATE`; **sin `INTERNET`**. `versionCode` por ABI = 2000 + build.
+> - Antes de instalarla en `prod`: exportar un respaldo desde Ascend (§5.6) y guardarlo fuera
+>   del teléfono.
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

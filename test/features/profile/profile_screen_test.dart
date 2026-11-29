@@ -32,7 +32,7 @@ Future<void> tapVersion(WidgetTester t, AppFakes f, int times) async {
 void main() {
   testWidgets('muestra versión, build y flavor', (t) async {
     await openProfile(t);
-    expect(find.text('0.2.0 (2) · dev'), findsOneWidget);
+    expect(find.text('0.3.0 (3) · dev'), findsOneWidget);
   });
 
   testWidgets('cambia el tema y lo guarda', (t) async {

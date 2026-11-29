@@ -75,7 +75,7 @@ void main() {
     expect(f.backupStore.lastName, 'ascend-backup-2026-11-10.ascend');
     final file = BackupFile.decode(f.backupStore.files.values.single);
     expect(file.rowCount, 3);
-    expect(file.appVersion, startsWith('0.2.0+'));
+    expect(file.appVersion, startsWith('0.3.0+'));
 
     // Se abre la hoja de compartir con ese archivo.
     expect(f.sharer.shared, ['/tmp/backups/ascend-backup-2026-11-10.ascend']);
