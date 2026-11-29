@@ -3,7 +3,9 @@ import 'package:ascend/features/diagnostics/design_system_screen.dart';
 import 'package:ascend/features/diagnostics/diagnostics_screen.dart';
 import 'package:ascend/features/exercises/exercise_form_screen.dart';
 import 'package:ascend/features/exercises/exercise_library_screen.dart';
+import 'package:ascend/features/history/exercise_history_screen.dart';
 import 'package:ascend/features/history/history_screen.dart';
+import 'package:ascend/features/history/session_detail_screen.dart';
 import 'package:ascend/features/levels/level_gallery_screen.dart';
 import 'package:ascend/features/profile/profile_screen.dart';
 import 'package:ascend/features/progress/progress_screen.dart';
@@ -23,6 +25,8 @@ abstract final class AppRoutes {
   static const exerciseNew = '/train/exercises/new';
   static String exerciseDetail(String id) => '/train/exercises/$id';
   static const history = '/history';
+  static String historySession(String id) => '/history/session/$id';
+  static String historyExercise(String id) => '/history/exercise/$id';
   static const progress = '/progress';
   static const profile = '/profile';
   static const restAlerts = '/profile/rest-alerts';
@@ -96,6 +100,20 @@ GoRouter buildRouter(AppConfig config, {String? initialLocation}) {
               GoRoute(
                 path: AppRoutes.history,
                 builder: (_, _) => const HistoryScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'session/:id',
+                    builder: (_, state) => SessionDetailScreen(
+                      sessionId: state.pathParameters['id']!,
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'exercise/:id',
+                    builder: (_, state) => ExerciseHistoryScreen(
+                      exerciseId: state.pathParameters['id']!,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

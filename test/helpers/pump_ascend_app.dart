@@ -4,6 +4,7 @@ import 'package:ascend/app/app.dart';
 import 'package:ascend/app/app_config.dart';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
+import 'package:ascend/domain/common/units.dart';
 import 'package:ascend/domain/workout/rest_timer.dart';
 import 'package:ascend/features/exercises/exercise_providers.dart';
 import 'package:ascend/features/workout/rest_timer_controller.dart';
@@ -35,6 +36,9 @@ class AppFakes {
 
   /// Descanso «recuperado» al arrancar (como tras un cierre forzado).
   RestTimer? initialRest;
+
+  /// Unidad de carga al arrancar (como la que dejó guardada el usuario).
+  WeightUnit initialUnit = WeightUnit.kg;
 
   /// Reloj de la sesión: los tests lo mueven con `advanceAndTick`.
   final tick = StreamController<DateTime>.broadcast();
@@ -92,6 +96,7 @@ extension PumpAscendApp on WidgetTester {
           restAlertsProvider.overrideWithValue(f.restAlerts),
           restTimerStoreProvider.overrideWithValue(f.restStore),
           initialRestTimerProvider.overrideWithValue(f.initialRest),
+          initialWeightUnitProvider.overrideWithValue(f.initialUnit),
           exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
           exerciseGuideSourceProvider.overrideWithValue(f.guideSource),
           settingsRepositoryProvider.overrideWithValue(f.settings),

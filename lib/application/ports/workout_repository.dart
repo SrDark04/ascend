@@ -1,4 +1,5 @@
 import 'package:ascend/domain/common/local_date.dart';
+import 'package:ascend/domain/workout/history.dart';
 import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 
@@ -28,8 +29,21 @@ abstract interface class WorkoutRepository {
   /// `null`. Sobrevive a un cierre forzado de la app (RNF-05).
   Stream<ActiveSession?> watchActiveSession();
 
-  /// Últimas sesiones terminadas, de la más reciente a la más antigua.
-  Stream<List<SessionSummary>> watchRecentSessions({int limit = 20});
+  /// Sesiones terminadas, de la más reciente a la más antigua. `limit` nulo
+  /// devuelve todas (historial); sin descartadas.
+  Stream<List<SessionSummary>> watchRecentSessions({int? limit = 20});
+
+  /// Una sesión terminada con todo su contenido; `null` si no existe, sigue
+  /// en curso o fue descartada (la pantalla de detalle se cierra sola).
+  Stream<SessionDetail?> watchSession(String sessionId);
+
+  /// Ejercicios con al menos una serie en una sesión terminada, el último
+  /// entrenado primero.
+  Stream<List<ExerciseHistoryItem>> watchExercisesWithHistory();
+
+  /// Lo hecho con [exerciseId] en cada sesión terminada, la más reciente
+  /// primero. Ignora series y sesiones descartadas.
+  Stream<List<ExerciseSessionLog>> watchExerciseHistory(String exerciseId);
 
   /// Para cada ejercicio de [exerciseIds], sus series de la sesión
   /// TERMINADA más reciente que lo incluyó (valores «fantasma»). Ignora la
@@ -80,4 +94,8 @@ abstract interface class WorkoutRepository {
 
   /// Descarta la sesión con todo lo que contiene (borrado lógico).
   Future<void> discardSession(String sessionId);
+
+  /// Descarta todas las sesiones cuyas notas valgan exactamente [notes]
+  /// (marca de los datos de ejemplo de desarrollo). Devuelve cuántas.
+  Future<int> discardSessionsWithNotes(String notes);
 }

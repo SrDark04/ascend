@@ -2,6 +2,7 @@ import 'package:ascend/application/ports/workout_repository.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/local_date.dart';
 import 'package:ascend/domain/common/uuid_v7.dart';
+import 'package:ascend/domain/workout/history.dart';
 import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/rest_timer.dart';
 import 'package:ascend/domain/workout/workout.dart';
@@ -117,54 +118,202 @@ class DriftWorkoutRepository implements WorkoutRepository {
   }
 
   @override
-  Stream<List<SessionSummary>> watchRecentSessions({int limit = 20}) {
+  Stream<List<SessionSummary>> watchRecentSessions({int? limit = 20}) {
     final query = _db.select(_db.workoutSessions)
       ..where((s) => s.endedAt.isNotNull() & s.deletedAt.isNull())
-      ..orderBy([(s) => OrderingTerm.desc(s.startedAt)])
-      ..limit(limit);
-    return query.watch().asyncMap((sessions) async {
-      return [
-        for (final s in sessions)
-          SessionSummary(
-            id: s.id,
-            localDate: s.localDate,
-            startedAt: s.startedAt,
-            endedAt: s.endedAt,
-            exerciseNames: await _exerciseNames(s.id),
-            setCount: await _setCount(s.id),
-          ),
-      ];
+      ..orderBy([(s) => OrderingTerm.desc(s.startedAt)]);
+    if (limit != null) query.limit(limit);
+    return query.watch().asyncMap(_summaries);
+  }
+
+  /// Resúmenes con 3 consultas en total (no 2 por sesión): el historial
+  /// puede tener cientos de sesiones.
+  Future<List<SessionSummary>> _summaries(
+    List<WorkoutSessionRow> sessions,
+  ) async {
+    if (sessions.isEmpty) return const [];
+    final ids = [for (final s in sessions) s.id];
+
+    final entryRows =
+        await (_db.select(_db.sessionExercises).join([
+                innerJoin(
+                  _db.exercises,
+                  _db.exercises.id.equalsExp(_db.sessionExercises.exerciseId),
+                ),
+              ])
+              ..where(
+                _db.sessionExercises.sessionId.isIn(ids) &
+                    _db.sessionExercises.deletedAt.isNull(),
+              )
+              ..orderBy([OrderingTerm.asc(_db.sessionExercises.position)]))
+            .get();
+    final names = <String, List<String>>{};
+    for (final r in entryRows) {
+      final e = r.readTable(_db.sessionExercises);
+      (names[e.sessionId] ??= []).add(r.readTable(_db.exercises).name);
+    }
+
+    final setRows = await (_db.select(
+      _db.workoutSets,
+    )..where((x) => x.sessionId.isIn(ids) & x.deletedAt.isNull())).get();
+    final sets = <String, List<LoggedSet>>{};
+    for (final row in setRows) {
+      (sets[row.sessionId] ??= []).addAll(_loggedSets([row]));
+    }
+
+    return [
+      for (final s in sessions)
+        SessionSummary(
+          id: s.id,
+          localDate: s.localDate,
+          startedAt: s.startedAt,
+          endedAt: s.endedAt,
+          exerciseNames: names[s.id] ?? const [],
+          setCount: sets[s.id]?.length ?? 0,
+          volumeKg: setsVolumeKg(sets[s.id] ?? const []),
+          sessionRpe: s.sessionRpe,
+        ),
+    ];
+  }
+
+  @override
+  Stream<SessionDetail?> watchSession(String sessionId) {
+    final query = _db.select(_db.workoutSessions)
+      ..where(
+        (s) =>
+            s.id.equals(sessionId) &
+            s.endedAt.isNotNull() &
+            s.deletedAt.isNull(),
+      );
+    return query.watchSingleOrNull().asyncMap((session) async {
+      if (session == null) return null;
+      final entryRows =
+          await (_db.select(_db.sessionExercises).join([
+                  innerJoin(
+                    _db.exercises,
+                    _db.exercises.id.equalsExp(_db.sessionExercises.exerciseId),
+                  ),
+                ])
+                ..where(
+                  _db.sessionExercises.sessionId.equals(sessionId) &
+                      _db.sessionExercises.deletedAt.isNull(),
+                )
+                ..orderBy([OrderingTerm.asc(_db.sessionExercises.position)]))
+              .get();
+      final setRows =
+          await (_db.select(_db.workoutSets)..where(
+                (x) => x.sessionId.equals(sessionId) & x.deletedAt.isNull(),
+              ))
+              .get();
+      return SessionDetail(
+        id: session.id,
+        localDate: session.localDate,
+        startedAt: session.startedAt,
+        endedAt: session.endedAt,
+        sessionRpe: session.sessionRpe,
+        notes: session.notes,
+        entries: [
+          for (final r in entryRows)
+            SessionEntry(
+              id: r.readTable(_db.sessionExercises).id,
+              exerciseId: r.readTable(_db.sessionExercises).exerciseId,
+              exerciseName: r.readTable(_db.exercises).name,
+              position: r.readTable(_db.sessionExercises).position,
+              restSeconds: r.readTable(_db.exercises).defaultRestS,
+              sets: _loggedSets(
+                setRows.where(
+                  (x) =>
+                      x.exerciseId ==
+                      r.readTable(_db.sessionExercises).exerciseId,
+                ),
+              ),
+            ),
+        ],
+      );
     });
   }
 
-  Future<List<String>> _exerciseNames(String sessionId) async {
+  /// Series (no borradas) de sesiones terminadas y no descartadas, con su
+  /// sesión; opcionalmente de un solo ejercicio. Las más recientes primero.
+  Future<List<TypedResult>> _finishedSets({String? exerciseId}) {
     final query =
-        _db.select(_db.sessionExercises).join([
+        _db.select(_db.workoutSets).join([
+            innerJoin(
+              _db.workoutSessions,
+              _db.workoutSessions.id.equalsExp(_db.workoutSets.sessionId),
+            ),
             innerJoin(
               _db.exercises,
-              _db.exercises.id.equalsExp(_db.sessionExercises.exerciseId),
+              _db.exercises.id.equalsExp(_db.workoutSets.exerciseId),
             ),
           ])
           ..where(
-            _db.sessionExercises.sessionId.equals(sessionId) &
-                _db.sessionExercises.deletedAt.isNull(),
+            _db.workoutSets.deletedAt.isNull() &
+                _db.workoutSessions.endedAt.isNotNull() &
+                _db.workoutSessions.deletedAt.isNull() &
+                (exerciseId == null
+                    ? const Constant(true)
+                    : _db.workoutSets.exerciseId.equals(exerciseId)),
           )
-          ..orderBy([OrderingTerm.asc(_db.sessionExercises.position)]);
-    return [for (final r in await query.get()) r.readTable(_db.exercises).name];
+          ..orderBy([OrderingTerm.desc(_db.workoutSessions.startedAt)]);
+    return query.get();
   }
 
-  Future<int> _setCount(String sessionId) async {
-    final count = _db.workoutSets.id.count();
-    final row =
-        await (_db.selectOnly(_db.workoutSets)
-              ..addColumns([count])
-              ..where(
-                _db.workoutSets.sessionId.equals(sessionId) &
-                    _db.workoutSets.deletedAt.isNull(),
-              ))
-            .getSingle();
-    final total = row.read(count);
-    return total ?? 0;
+  @override
+  Stream<List<ExerciseHistoryItem>> watchExercisesWithHistory() {
+    // Cualquier cambio en las sesiones (terminar, descartar) vuelve a leer.
+    return _db.select(_db.workoutSessions).watch().asyncMap((_) async {
+      final rows = await _finishedSets();
+      final sessionIds = <String, Set<String>>{};
+      final names = <String, String>{};
+      final last = <String, ({DateTime at, LocalDate date})>{};
+      for (final r in rows) {
+        final set = r.readTable(_db.workoutSets);
+        final session = r.readTable(_db.workoutSessions);
+        final id = set.exerciseId;
+        names[id] = r.readTable(_db.exercises).name;
+        (sessionIds[id] ??= {}).add(session.id);
+        final seen = last[id];
+        if (seen == null || session.startedAt.isAfter(seen.at)) {
+          last[id] = (at: session.startedAt, date: session.localDate);
+        }
+      }
+      final items = [
+        for (final id in names.keys)
+          ExerciseHistoryItem(
+            exerciseId: id,
+            name: names[id]!,
+            sessionCount: sessionIds[id]!.length,
+            lastDate: last[id]!.date,
+          ),
+      ]..sort((a, b) => b.lastDate.compareTo(a.lastDate));
+      return items;
+    });
+  }
+
+  @override
+  Stream<List<ExerciseSessionLog>> watchExerciseHistory(String exerciseId) {
+    return _db.select(_db.workoutSessions).watch().asyncMap((_) async {
+      final rows = await _finishedSets(exerciseId: exerciseId);
+      // Vienen ordenadas por sesión, la más reciente primero.
+      final order = <String>[];
+      final dates = <String, LocalDate>{};
+      final grouped = <String, List<WorkoutSetRow>>{};
+      for (final r in rows) {
+        final session = r.readTable(_db.workoutSessions);
+        if (!grouped.containsKey(session.id)) order.add(session.id);
+        dates[session.id] = session.localDate;
+        (grouped[session.id] ??= []).add(r.readTable(_db.workoutSets));
+      }
+      return [
+        for (final id in order)
+          ExerciseSessionLog(
+            sessionId: id,
+            localDate: dates[id]!,
+            sets: _loggedSets(grouped[id]!),
+          ),
+      ];
+    });
   }
 
   @override
@@ -501,5 +650,16 @@ class DriftWorkoutRepository implements WorkoutRepository {
         ),
       );
     });
+  }
+
+  @override
+  Future<int> discardSessionsWithNotes(String notes) async {
+    final rows = await (_db.select(
+      _db.workoutSessions,
+    )..where((s) => s.notes.equals(notes) & s.deletedAt.isNull())).get();
+    for (final r in rows) {
+      await discardSession(r.id);
+    }
+    return rows.length;
   }
 }

@@ -4,6 +4,7 @@ import 'package:ascend/app/app_config.dart';
 import 'package:ascend/app/app_version.dart';
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/app/router.dart';
+import 'package:ascend/features/workout/workout_providers.dart';
 import 'package:ascend/l10n/gen/app_localizations.dart';
 import 'package:ascend/ui/components/ascend_button.dart';
 import 'package:ascend/ui/theme/ascend_colors.dart';
@@ -41,6 +42,30 @@ class _DiagnosticsScreenState extends ConsumerState<DiagnosticsScreen> {
       ref.read(appLogProvider).error('Diagnóstico de BD falló', e, s);
       return l10n.diagnosticsDatabaseError;
     }
+  }
+
+  Future<void> _seedHistory() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final count = await ref.read(seedDevHistoryProvider).execute();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          count == 0
+              ? l10n.devSeedHistoryMissing
+              : l10n.devSeedHistoryDone(count),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _clearSeededHistory() async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final count = await ref.read(seedDevHistoryProvider).clear();
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.devSeedHistoryCleared(count))),
+    );
   }
 
   Future<void> _exportLog() async {
@@ -191,6 +216,18 @@ class _DiagnosticsScreenState extends ConsumerState<DiagnosticsScreen> {
               subtitle: Text(l10n.levelGallerySubtitle),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.go(AppRoutes.levelGallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.add_chart),
+              title: Text(l10n.devSeedHistoryTitle),
+              subtitle: Text(l10n.devSeedHistorySubtitle),
+              onTap: () => unawaited(_seedHistory()),
+            ),
+            ListTile(
+              leading: const Icon(Icons.delete_sweep_outlined),
+              title: Text(l10n.devSeedHistoryClear),
+              subtitle: Text(l10n.devSeedHistoryClearSubtitle),
+              onTap: () => unawaited(_clearSeededHistory()),
             ),
           ],
         ],

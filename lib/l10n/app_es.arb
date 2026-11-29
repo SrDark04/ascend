@@ -276,7 +276,7 @@
   "@historyEmptyTitle": {
     "description": "Estado vacío de Historial."
   },
-  "historyEmptyMessage": "Tus entrenamientos aparecerán aquí. Disponible en v0.3.",
+  "historyEmptyMessage": "Tus entrenamientos terminados aparecerán aquí.",
   "@historyEmptyMessage": {
     "description": "Estado vacío de Historial."
   },
@@ -1187,7 +1187,7 @@
   "@repeatEmpty": {
     "description": "Sesión activa (1.2)."
   },
-  "repeatSummary": "{exercises} ejercicios · {sets} series",
+  "repeatSummary": "{exercises, plural, =1{1 ejercicio} other{{exercises} ejercicios}} · {sets, plural, =1{1 serie} other{{sets} series}}",
   "@repeatSummary": {
     "description": "Sesión activa (1.2).",
     "placeholders": {
@@ -1606,5 +1606,230 @@
   "restPermExactHow": "Android te llevará a Ajustes para activarlo.",
   "@restPermExactHow": {
     "description": "Permisos del aviso de descanso (§9)."
+  },
+  "historySegmentSessions": "Sesiones",
+  "@historySegmentSessions": {
+    "description": "Historial (1.5)."
+  },
+  "historySegmentExercises": "Ejercicios",
+  "@historySegmentExercises": {
+    "description": "Historial (1.5)."
+  },
+  "historySearchHint": "Buscar ejercicio",
+  "@historySearchHint": {
+    "description": "Historial (1.5)."
+  },
+  "historyNoMatches": "Ningún ejercicio coincide con la búsqueda.",
+  "@historyNoMatches": {
+    "description": "Historial (1.5)."
+  },
+  "historyExercisesEmptyTitle": "Sin ejercicios entrenados",
+  "@historyExercisesEmptyTitle": {
+    "description": "Historial (1.5)."
+  },
+  "historyExercisesEmptyMessage": "Aquí verás cada ejercicio que hayas registrado en una sesión terminada.",
+  "@historyExercisesEmptyMessage": {
+    "description": "Historial (1.5)."
+  },
+  "historySessionsCount": "{count, plural, =1{1 sesión} other{{count} sesiones}}",
+  "@historySessionsCount": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyLastTrained": "Último: {date}",
+  "@historyLastTrained": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCardVolume": "Volumen {value}",
+  "@historyCardVolume": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCardRpe": "Esfuerzo {value}/10",
+  "@historyCardRpe": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCardSemantics": "Sesión del {date}. {summary}. {exercises}",
+  "@historyCardSemantics": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      },
+      "exercises": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDetailTitle": "Sesión",
+  "@sessionDetailTitle": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailDuration": "Duración",
+  "@sessionDetailDuration": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailSets": "Series",
+  "@sessionDetailSets": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailVolume": "Volumen",
+  "@sessionDetailVolume": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailEffort": "Esfuerzo",
+  "@sessionDetailEffort": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailEffortValue": "{value}/10",
+  "@sessionDetailEffortValue": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDetailEffortNone": "Sin valorar",
+  "@sessionDetailEffortNone": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailNotes": "Notas",
+  "@sessionDetailNotes": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailRepeat": "Repetir esta sesión",
+  "@sessionDetailRepeat": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailRepeatBusy": "Ya tienes una sesión en curso. Termínala antes de repetir otra.",
+  "@sessionDetailRepeatBusy": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailDelete": "Eliminar sesión",
+  "@sessionDetailDelete": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailDeleteTitle": "¿Eliminar esta sesión?",
+  "@sessionDetailDeleteTitle": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailDeleteMessage": "{sets, plural, =1{Se eliminará la sesión con su serie.} other{Se eliminará la sesión con sus {sets} series.}} No se puede deshacer.",
+  "@sessionDetailDeleteMessage": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDetailDeleteConfirm": "Eliminar",
+  "@sessionDetailDeleteConfirm": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailDeleted": "Sesión eliminada",
+  "@sessionDetailDeleted": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailNotFound": "Esta sesión ya no existe.",
+  "@sessionDetailNotFound": {
+    "description": "Historial (1.5)."
+  },
+  "sessionDetailExerciseHistory": "Ver historial de {exercise}",
+  "@sessionDetailExerciseHistory": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDetailBestSet": "Mejor serie",
+  "@sessionDetailBestSet": {
+    "description": "Historial (1.5)."
+  },
+  "exerciseHistoryBestE1rm": "Mejor e1RM",
+  "@exerciseHistoryBestE1rm": {
+    "description": "Historial (1.5)."
+  },
+  "exerciseHistoryNoE1rm": "Sin estimar",
+  "@exerciseHistoryNoE1rm": {
+    "description": "Historial (1.5)."
+  },
+  "exerciseHistorySessionsTitle": "Sesiones",
+  "@exerciseHistorySessionsTitle": {
+    "description": "Historial (1.5)."
+  },
+  "exerciseHistoryEmpty": "Este ejercicio aún no tiene sesiones terminadas.",
+  "@exerciseHistoryEmpty": {
+    "description": "Historial (1.5)."
+  },
+  "exerciseHistoryOpenSession": "Abrir la sesión del {date}",
+  "@exerciseHistoryOpenSession": {
+    "description": "Historial (1.5).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "devSeedHistoryTitle": "Cargar sesiones de ejemplo",
+  "@devSeedHistoryTitle": {
+    "description": "Solo dev."
+  },
+  "devSeedHistorySubtitle": "12 sesiones de las últimas 6 semanas para probar el historial",
+  "@devSeedHistorySubtitle": {
+    "description": "Solo dev."
+  },
+  "devSeedHistoryDone": "{count, plural, =1{1 sesión de ejemplo creada} other{{count} sesiones de ejemplo creadas}}",
+  "@devSeedHistoryDone": {
+    "description": "Solo dev.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "devSeedHistoryMissing": "Faltan ejercicios en la biblioteca para crear el ejemplo",
+  "@devSeedHistoryMissing": {
+    "description": "Solo dev."
+  },
+  "devSeedHistoryClear": "Borrar sesiones de ejemplo",
+  "@devSeedHistoryClear": {
+    "description": "Solo dev."
+  },
+  "devSeedHistoryClearSubtitle": "Solo quita las creadas con «Cargar sesiones de ejemplo»",
+  "@devSeedHistoryClearSubtitle": {
+    "description": "Solo dev."
+  },
+  "devSeedHistoryCleared": "{count, plural, =0{No había sesiones de ejemplo} =1{1 sesión de ejemplo borrada} other{{count} sesiones de ejemplo borradas}}",
+  "@devSeedHistoryCleared": {
+    "description": "Solo dev.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

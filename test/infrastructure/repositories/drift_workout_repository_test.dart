@@ -569,6 +569,249 @@ void main() {
     });
   });
 
+  group('historial (RF-05)', () {
+    /// Entrena y termina una sesión; devuelve su id. El reloj avanza
+    /// [afterDays] días antes de empezar.
+    Future<String> trained(
+      Map<String, List<SetInput>> byExercise, {
+      int afterDays = 1,
+      double? rpe,
+      String? notes,
+    }) async {
+      clock.advance(Duration(days: afterDays));
+      final sid = await start.execute(exerciseIds: byExercise.keys.toList());
+      for (final MapEntry(key: exerciseId, value: sets) in byExercise.entries) {
+        for (final input in sets) {
+          await log(sid, exerciseId, input);
+        }
+      }
+      clock.advance(const Duration(minutes: 50));
+      await finish.execute(sessionId: sid, sessionRpe: rpe, notes: notes);
+      return sid;
+    }
+
+    const warmup = SetInput(
+      type: SetType.warmup,
+      weightKg: 30,
+      reps: 10,
+      rir: null,
+    );
+
+    test('lista todas las sesiones terminadas, la última primero', () async {
+      final a = await trained({
+        'e1': [working],
+      });
+      final b = await trained({
+        'e2': [working, working],
+      });
+      final c = await trained({
+        'e1': [working],
+      });
+      final all = await repo.watchRecentSessions(limit: null).first;
+      expect(all.map((s) => s.id), [c, b, a]);
+      expect(
+        (await repo.watchRecentSessions(limit: 2).first).map((s) => s.id),
+        [c, b],
+      );
+    });
+
+    test(
+      'resumen: ejercicios en orden, series, volumen sin calentar y sRPE',
+      () async {
+        await trained({
+          'e2': [working],
+          'e1': [warmup, working, working],
+        }, rpe: 7.5);
+        final s = (await repo.watchRecentSessions(limit: null).first).single;
+        expect(s.exerciseNames, ['Remo con barra', 'Press de banca']);
+        expect(s.setCount, 4);
+        expect(s.volumeKg, 60 * 8 * 3, reason: 'sin el calentamiento');
+        expect(s.sessionRpe, 7.5);
+        expect(s.duration, const Duration(minutes: 50));
+      },
+    );
+
+    test('no incluye la sesión en curso ni las descartadas', () async {
+      final done = await trained({
+        'e1': [working],
+      });
+      final dropped = await trained({
+        'e2': [working],
+      });
+      await repo.discardSession(dropped);
+      await start.execute(exerciseIds: ['e3']); // en curso
+      final all = await repo.watchRecentSessions(limit: null).first;
+      expect(all.map((s) => s.id), [done]);
+    });
+
+    test('las series borradas no cuentan en series ni volumen', () async {
+      final sid = await start.execute(exerciseIds: ['e1']);
+      final first = (await log(sid, 'e1')) as SetSaved;
+      await log(sid, 'e1');
+      await repo.deleteSet(first.id);
+      await finish.execute(sessionId: sid);
+      final s = (await repo.watchRecentSessions(limit: null).first).single;
+      expect(s.setCount, 1);
+      expect(s.volumeKg, 480);
+    });
+
+    test('el stream se actualiza al terminar una sesión', () async {
+      final seen = <int>[];
+      final sub = repo
+          .watchRecentSessions(limit: null)
+          .listen((l) => seen.add(l.length));
+      await pumpEventQueue();
+      await trained({
+        'e1': [working],
+      });
+      await pumpEventQueue();
+      await sub.cancel();
+      expect(seen.first, 0);
+      expect(seen.last, 1);
+    });
+
+    test('detalle: ejercicios, series, notas y sRPE', () async {
+      final sid = await trained(
+        {
+          'e1': [warmup, working],
+          'e2': [working],
+        },
+        rpe: 8,
+        notes: 'Buen día',
+      );
+      final d = (await repo.watchSession(sid).first)!;
+      expect(d.localDate.toString(), '2026-11-20');
+      expect(d.sessionRpe, 8);
+      expect(d.notes, 'Buen día');
+      expect(d.duration, const Duration(minutes: 50));
+      expect(d.entries.map((e) => e.exerciseName), [
+        'Press de banca',
+        'Remo con barra',
+      ]);
+      expect(d.entries.first.sets.map((s) => s.type), [
+        SetType.warmup,
+        SetType.working,
+      ]);
+      expect(d.entries.last.sets.single.weightKg, 60);
+      expect(d.totalSets, 3);
+      expect(d.volumeKg, 480 + 480);
+    });
+
+    test('detalle: null si no existe, sigue en curso o se descartó', () async {
+      expect(await repo.watchSession('nada').first, isNull);
+      final live = await start.execute(exerciseIds: ['e1']);
+      expect(await repo.watchSession(live).first, isNull);
+      await log(live, 'e1');
+      await finish.execute(sessionId: live);
+      expect(await repo.watchSession(live).first, isNotNull);
+      await repo.discardSession(live);
+      expect(await repo.watchSession(live).first, isNull);
+    });
+
+    test('detalle: emite null cuando se descarta mientras se mira', () async {
+      final sid = await trained({
+        'e1': [working],
+      });
+      final seen = <bool>[];
+      final sub = repo.watchSession(sid).listen((d) => seen.add(d != null));
+      await pumpEventQueue();
+      await repo.discardSession(sid);
+      await pumpEventQueue();
+      await sub.cancel();
+      expect(seen, [true, false]);
+    });
+
+    test(
+      'historial de un ejercicio: por sesión, la más reciente primero',
+      () async {
+        final a = await trained({
+          'e1': [working],
+          'e2': [working],
+        });
+        final b = await trained({
+          'e1': [warmup, working, working],
+        });
+        await trained({
+          'e2': [working],
+        }); // otro ejercicio
+        final logs = await repo.watchExerciseHistory('e1').first;
+        expect(logs.map((l) => l.sessionId), [b, a]);
+        expect(logs.first.sets, hasLength(3));
+        expect(logs.last.sets, hasLength(1));
+        expect(logs.first.localDate.toString(), '2026-11-21');
+        expect(logs.first.bestE1rm, isNotNull);
+      },
+    );
+
+    test(
+      'historial de un ejercicio ignora en curso, descartadas y borradas',
+      () async {
+        final keep = await trained({
+          'e1': [working],
+        });
+        final dropped = await trained({
+          'e1': [working],
+        });
+        await repo.discardSession(dropped);
+        final live = await start.execute(exerciseIds: ['e1']);
+        await log(live, 'e1');
+        final logs = await repo.watchExerciseHistory('e1').first;
+        expect(logs.map((l) => l.sessionId), [keep]);
+        expect(await repo.watchExerciseHistory('e3').first, isEmpty);
+      },
+    );
+
+    test('ejercicios con historial: sesiones, última fecha y orden', () async {
+      await trained({
+        'e1': [working],
+        'e2': [working],
+      });
+      await trained({
+        'e1': [working, working],
+      });
+      await trained({
+        'e3': [working],
+      });
+      final items = await repo.watchExercisesWithHistory().first;
+      expect(items.map((i) => i.name), [
+        'Sentadilla',
+        'Press de banca',
+        'Remo con barra',
+      ], reason: 'el último entrenado primero');
+      final press = items.firstWhere((i) => i.exerciseId == 'e1');
+      expect(press.sessionCount, 2, reason: 'sesiones, no series');
+      expect(press.lastDate.toString(), '2026-11-21');
+      final row = items.firstWhere((i) => i.exerciseId == 'e2');
+      expect(row.sessionCount, 1);
+      expect(row.lastDate.toString(), '2026-11-20');
+    });
+
+    test('ejercicios con historial no incluye sesiones descartadas', () async {
+      final sid = await trained({
+        'e3': [working],
+      });
+      await repo.discardSession(sid);
+      expect(await repo.watchExercisesWithHistory().first, isEmpty);
+    });
+
+    test('descartar por notas solo quita las sesiones marcadas', () async {
+      final real = await trained({
+        'e1': [working],
+      }, notes: 'mi nota');
+      await trained({
+        'e1': [working],
+      }, notes: 'marca');
+      await trained({
+        'e2': [working],
+      }, notes: 'marca');
+      expect(await repo.discardSessionsWithNotes('marca'), 2);
+      expect(await repo.discardSessionsWithNotes('marca'), 0);
+      final left = await repo.watchRecentSessions(limit: null).first;
+      expect(left.map((s) => s.id), [real]);
+      expect(await repo.watchExerciseHistory('e2').first, isEmpty);
+    });
+  });
+
   group('descanso por ejercicio (RF-04)', () {
     test(
       'sin configurar, la entrada no trae descanso (usa el de 90 s)',

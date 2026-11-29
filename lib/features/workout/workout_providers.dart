@@ -1,8 +1,11 @@
 import 'package:ascend/app/providers.dart';
 import 'package:ascend/application/ports/workout_repository.dart';
+import 'package:ascend/application/usecases/seed_dev_history.dart';
 import 'package:ascend/application/usecases/workout_session.dart';
+import 'package:ascend/domain/workout/history.dart';
 import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
+import 'package:ascend/features/exercises/exercise_providers.dart';
 import 'package:ascend/infrastructure/repositories/drift_workout_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -83,3 +86,40 @@ final previousPerformanceProvider =
           .watch(workoutRepositoryProvider)
           .previousPerformance(ids.split(','));
     });
+
+/// El historial completo de sesiones terminadas (RF-05), de la más reciente
+/// a la más antigua.
+final historySessionsProvider = StreamProvider<List<SessionSummary>>(
+  (ref) =>
+      ref.watch(workoutRepositoryProvider).watchRecentSessions(limit: null),
+);
+
+/// Una sesión terminada; `null` cuando se elimina.
+// ignore: specify_nonobvious_property_types
+final sessionDetailProvider = StreamProvider.autoDispose
+    .family<SessionDetail?, String>(
+      (ref, id) => ref.watch(workoutRepositoryProvider).watchSession(id),
+    );
+
+/// Ejercicios con historial, el último entrenado primero.
+final exercisesWithHistoryProvider = StreamProvider<List<ExerciseHistoryItem>>(
+  (ref) => ref.watch(workoutRepositoryProvider).watchExercisesWithHistory(),
+);
+
+/// Lo hecho con un ejercicio en cada sesión terminada.
+// ignore: specify_nonobvious_property_types
+final exerciseHistoryProvider = StreamProvider.autoDispose
+    .family<List<ExerciseSessionLog>, String>(
+      (ref, id) =>
+          ref.watch(workoutRepositoryProvider).watchExerciseHistory(id),
+    );
+
+/// Datos de ejemplo para probar el historial (solo se usa en dev).
+final seedDevHistoryProvider = Provider<SeedDevHistory>(
+  (ref) => SeedDevHistory(
+    workouts: ref.watch(workoutRepositoryProvider),
+    exercises: ref.watch(exerciseRepositoryProvider),
+    clock: ref.watch(clockProvider),
+    ids: ref.watch(idGeneratorProvider),
+  ),
+);

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ascend/application/ports/workout_repository.dart';
 import 'package:ascend/domain/common/local_date.dart';
+import 'package:ascend/domain/workout/history.dart';
 import 'package:ascend/domain/workout/previous_performance.dart';
 import 'package:ascend/domain/workout/workout.dart';
 
@@ -36,12 +37,18 @@ class FakeWorkoutRepository implements WorkoutRepository {
     required Duration duration,
     required Map<String, int> setsPerExercise,
     Map<String, List<SetInput>> customSets = const {},
+    double? sessionRpe,
+    String? notes,
   }) {
-    final s = _Session(
-      id: 'seed-${_next++}',
-      startedAt: startedAt,
-      localDate: LocalDate.fromDateTime(startedAt),
-    )..endedAt = startedAt.add(duration);
+    final s =
+        _Session(
+            id: 'seed-${_next++}',
+            startedAt: startedAt,
+            localDate: LocalDate.fromDateTime(startedAt),
+          )
+          ..endedAt = startedAt.add(duration)
+          ..rpe = sessionRpe
+          ..notes = notes;
     var pos = 0;
     for (final MapEntry(key: exerciseId, value: sets)
         in setsPerExercise.entries) {
@@ -146,13 +153,13 @@ class FakeWorkoutRepository implements WorkoutRepository {
   Stream<ActiveSession?> watchActiveSession() => _watch(_snapshot);
 
   @override
-  Stream<List<SessionSummary>> watchRecentSessions({int limit = 20}) =>
+  Stream<List<SessionSummary>> watchRecentSessions({int? limit = 20}) =>
       _watch(() {
         final done =
             _sessions.where((s) => s.endedAt != null && !s.deleted).toList()
               ..sort((a, b) => b.startedAt.compareTo(a.startedAt));
         return [
-          for (final s in done.take(limit))
+          for (final s in (limit == null ? done : done.take(limit)))
             SessionSummary(
               id: s.id,
               localDate: s.localDate,
@@ -165,9 +172,113 @@ class FakeWorkoutRepository implements WorkoutRepository {
                   _names[e.exerciseId] ?? e.exerciseId,
               ],
               setCount: s.sets.where((x) => !x.deleted).length,
+              volumeKg: setsVolumeKg(_loggedOf(s, null)),
+              sessionRpe: s.rpe,
             ),
         ];
       });
+
+  List<LoggedSet> _loggedOf(_Session s, String? exerciseId) {
+    final list =
+        s.sets
+            .where(
+              (x) =>
+                  !x.deleted &&
+                  (exerciseId == null || x.exerciseId == exerciseId),
+            )
+            .toList()
+          ..sort((a, b) => a.index.compareTo(b.index));
+    return [
+      for (final x in list)
+        LoggedSet(
+          id: x.id,
+          setIndex: x.index,
+          type: x.input.type,
+          weightKg: x.input.weightKg,
+          reps: x.input.reps,
+          rir: x.input.rir,
+          completedAt: x.completedAt,
+        ),
+    ];
+  }
+
+  List<_Session> get _finished =>
+      _sessions.where((s) => s.endedAt != null && !s.deleted).toList()
+        ..sort((a, b) => b.startedAt.compareTo(a.startedAt));
+
+  @override
+  Stream<SessionDetail?> watchSession(String sessionId) => _watch(() {
+    final s = _finished.where((x) => x.id == sessionId).firstOrNull;
+    if (s == null) return null;
+    final entries = s.entries.where((e) => !e.deleted).toList()
+      ..sort((a, b) => a.position.compareTo(b.position));
+    return SessionDetail(
+      id: s.id,
+      localDate: s.localDate,
+      startedAt: s.startedAt,
+      endedAt: s.endedAt,
+      sessionRpe: s.rpe,
+      notes: s.notes,
+      entries: [
+        for (final e in entries)
+          SessionEntry(
+            id: e.id,
+            exerciseId: e.exerciseId,
+            exerciseName: _names[e.exerciseId] ?? e.exerciseId,
+            position: e.position,
+            restSeconds: _rest[e.exerciseId],
+            sets: _loggedOf(s, e.exerciseId),
+          ),
+      ],
+    );
+  });
+
+  @override
+  Stream<List<ExerciseHistoryItem>> watchExercisesWithHistory() => _watch(() {
+    final count = <String, int>{};
+    final last = <String, LocalDate>{};
+    for (final s in _finished) {
+      for (final id in {
+        for (final x in s.sets.where((x) => !x.deleted)) x.exerciseId,
+      }) {
+        count[id] = (count[id] ?? 0) + 1;
+        last.putIfAbsent(id, () => s.localDate); // _finished: recientes antes
+      }
+    }
+    return [
+      for (final id in count.keys)
+        ExerciseHistoryItem(
+          exerciseId: id,
+          name: _names[id] ?? id,
+          sessionCount: count[id]!,
+          lastDate: last[id]!,
+        ),
+    ]..sort((a, b) => b.lastDate.compareTo(a.lastDate));
+  });
+
+  @override
+  Stream<List<ExerciseSessionLog>> watchExerciseHistory(String exerciseId) =>
+      _watch(() {
+        return [
+          for (final s in _finished)
+            if (_loggedOf(s, exerciseId).isNotEmpty)
+              ExerciseSessionLog(
+                sessionId: s.id,
+                localDate: s.localDate,
+                sets: _loggedOf(s, exerciseId),
+              ),
+        ];
+      });
+
+  @override
+  Future<int> discardSessionsWithNotes(String notes) async {
+    final hit = _sessions.where((s) => s.notes == notes && !s.deleted).toList();
+    for (final s in hit) {
+      s.deleted = true;
+    }
+    _notify();
+    return hit.length;
+  }
 
   @override
   Future<Map<String, PreviousPerformance>> previousPerformance(

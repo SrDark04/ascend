@@ -1007,6 +1007,22 @@ Tabs:
 >   desugaring*. El aviso usa `tz.UTC` (instante absoluto): no hace falta detectar la zona
 >   horaria hasta los recordatorios de la Fase 2.
 
+> **[Cambio 2026-11-28 — implementación del incremento 1.5, historial (RF-05)]**
+> - **Sin cambios de esquema** (sigue en v5): todo sale de `workout_session`,
+>   `session_exercise` y `workout_set`, ignorando lo descartado (borrado lógico).
+> - **Pestaña Historial** con dos vistas: **Sesiones** (agrupadas por mes, la más reciente
+>   primero; duración, ejercicios, series, volumen y sRPE) y **Ejercicios** (con buscador
+>   sin distinguir tildes/mayúsculas, sesiones y última fecha).
+> - **Detalle de sesión:** totales, notas, series de cada ejercicio con su tipo, e1RM y
+>   «Mejor serie»; desde ahí se puede **repetir la sesión** (no si ya hay una en curso) o
+>   **eliminarla** (con confirmación; borrado lógico).
+> - **Historial por ejercicio:** mejor e1RM, y lo hecho en cada sesión, con enlace a la sesión.
+> - **Volumen** = Σ kg × reps de series de trabajo; **los calentamientos no cuentan** (§3.1).
+>   Se muestra en la unidad elegida (la BD sigue en kg).
+> - El calendario tipo *heatmap* del §7.4 queda para la Fase 2 junto con las rachas (RF-08).
+> - **Solo dev:** Diagnóstico → «Cargar sesiones de ejemplo» (12 sesiones con progresión) y
+>   «Borrar sesiones de ejemplo» (solo las marcadas en sus notas).
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

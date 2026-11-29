@@ -109,6 +109,8 @@ final class SessionSummary {
     required this.exerciseNames,
     required this.setCount,
     this.endedAt,
+    this.volumeKg = 0,
+    this.sessionRpe,
   });
 
   final String id;
@@ -117,6 +119,12 @@ final class SessionSummary {
   final DateTime? endedAt;
   final List<String> exerciseNames;
   final int setCount;
+
+  /// kg × reps de las series de trabajo (sin calentamientos).
+  final double volumeKg;
+
+  /// sRPE (CR-10, 0–10); `null` si no se valoró.
+  final double? sessionRpe;
 
   Duration? get duration =>
       endedAt == null ? null : sessionDuration(startedAt, endedAt!);
