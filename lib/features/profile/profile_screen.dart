@@ -155,6 +155,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.restAlerts),
           ),
+          ListTile(
+            leading: const Icon(Icons.save_alt),
+            title: Text(l10n.backupTitle),
+            subtitle: Text(l10n.backupSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go(AppRoutes.backup),
+          ),
           header(l10n.aboutSectionTitle),
           ListTile(
             leading: const Icon(Icons.info_outline),

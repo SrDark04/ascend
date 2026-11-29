@@ -1023,6 +1023,24 @@ Tabs:
 > - **Solo dev:** Diagnóstico → «Cargar sesiones de ejemplo» (12 sesiones con progresión) y
 >   «Borrar sesiones de ejemplo» (solo las marcadas en sus notas).
 
+> **[Cambio 2026-11-28 — implementación del incremento 1.6, respaldo básico (RF-18)]**
+> - **Perfil → «Respaldo de datos»:** «Exportar respaldo» genera
+>   `ascend-backup-AAAA-MM-DD.ascend` y abre la hoja de compartir del sistema (Drive, correo,
+>   PC…). Muestra cuándo se generó el último y explica qué incluye y la privacidad.
+> - **Formato (versión 1):** JSON comprimido con gzip: `format: "ascend-backup"`,
+>   `formatVersion`, `createdAt` (UTC), `appVersion`, `schemaVersion` (la de la BD, para
+>   migrar al restaurar), `preferences` (unidad, tema) y `tables` con **todas las filas de
+>   todas las tablas** (`db.allTables`, así una tabla nueva entra sola), **incluidas las
+>   borradas lógicamente** para poder fusionar. Fechas en ISO 8601; `LocalDate` como
+>   `AAAA-MM-DD`. Se lee en una transacción: todas las tablas del mismo instante.
+> - **Sin `archive`:** el gzip de la biblioteca estándar basta; no se añade dependencia.
+> - **Sin cifrar por ahora** (el cifrado con contraseña es de la Fase 6): la pantalla lo
+>   advierte (§9). El archivo temporal vive en `cache/backups` y se sustituye en cada
+>   exportación; Ascend no lo envía a ninguna parte.
+> - **Restaurar** (reemplazar/fusionar, migración, cifrado, respaldo automático semanal y
+>   recordatorio) sigue en la Fase 6; el decodificador y su validación (`BackupFile.decode`)
+>   ya existen y se prueban, y una prueba reconstruye cada fila idéntica desde el archivo.
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

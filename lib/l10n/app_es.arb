@@ -1831,5 +1831,100 @@
         "type": "int"
       }
     }
+  },
+  "backupTitle": "Respaldo de datos",
+  "@backupTitle": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupSubtitle": "Exporta tus entrenamientos a un archivo",
+  "@backupSubtitle": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupIntro": "Ascend guarda todo solo en este teléfono. Si lo pierdes o desinstalas la app, los datos se pierden. Exporta un respaldo y guárdalo fuera del teléfono: Drive, correo o tu computador.",
+  "@backupIntro": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupIncludesTitle": "Qué incluye",
+  "@backupIncludesTitle": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupIncludes": "Sesiones y series, ejercicios (también los propios), descansos configurados y tus ajustes.",
+  "@backupIncludes": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupPrivacyTitle": "Privacidad",
+  "@backupPrivacyTitle": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupPrivacy": "El archivo no está cifrado y contiene tus datos de entrenamiento. Guárdalo en un lugar privado. Ascend no lo envía a ninguna parte: tú eliges a dónde va.",
+  "@backupPrivacy": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupBeforeUpdate": "Haz un respaldo antes de instalar una nueva versión de Ascend.",
+  "@backupBeforeUpdate": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupRestoreNote": "Restaurar desde el archivo llegará en una próxima versión. Los respaldos de hoy serán compatibles.",
+  "@backupRestoreNote": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupAction": "Exportar respaldo",
+  "@backupAction": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupWorking": "Generando respaldo…",
+  "@backupWorking": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupLast": "Último respaldo generado: {date}",
+  "@backupLast": {
+    "description": "Respaldo (1.6).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "Aún no has generado ningún respaldo.",
+  "@backupNever": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupDone": "Respaldo listo · {rows} registros · {size}",
+  "@backupDone": {
+    "description": "Respaldo (1.6).",
+    "placeholders": {
+      "rows": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFailed": "No se pudo generar el respaldo. Inténtalo de nuevo.",
+  "@backupFailed": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupShareSubject": "Respaldo de Ascend",
+  "@backupShareSubject": {
+    "description": "Respaldo (1.6)."
+  },
+  "backupSizeKb": "{kb} KB",
+  "@backupSizeKb": {
+    "description": "Respaldo (1.6).",
+    "placeholders": {
+      "kb": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSizeMb": "{mb} MB",
+  "@backupSizeMb": {
+    "description": "Respaldo (1.6).",
+    "placeholders": {
+      "mb": {
+        "type": "String"
+      }
+    }
   }
 }

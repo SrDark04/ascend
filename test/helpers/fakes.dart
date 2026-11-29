@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:ascend/application/ports/app_log.dart';
+import 'package:ascend/application/ports/backup_ports.dart';
 import 'package:ascend/application/ports/database_diagnostics.dart';
 import 'package:ascend/application/ports/file_sharer.dart';
 import 'package:ascend/application/ports/rest_ports.dart';
 import 'package:ascend/application/ports/settings_repository.dart';
+import 'package:ascend/domain/backup/backup_file.dart';
 import 'package:ascend/domain/common/units.dart';
 import 'package:ascend/domain/settings/theme_preference.dart';
 import 'package:ascend/domain/workout/rest_timer.dart';
@@ -11,6 +15,7 @@ class FakeSettingsRepository implements SettingsRepository {
   ThemePreference theme = ThemePreference.system;
   WeightUnit unit = WeightUnit.kg;
   bool restPrompted = false;
+  DateTime? lastBackupAt;
 
   @override
   Future<ThemePreference> loadThemePreference() async => theme;
@@ -31,6 +36,12 @@ class FakeSettingsRepository implements SettingsRepository {
   @override
   Future<void> saveRestPermissionPrompted({required bool shown}) async =>
       restPrompted = shown;
+
+  @override
+  Future<DateTime?> loadLastBackupAt() async => lastBackupAt;
+
+  @override
+  Future<void> saveLastBackupAt(DateTime when) async => lastBackupAt = when;
 }
 
 /// Registro en memoria.
@@ -150,5 +161,52 @@ class MemoryRestTimerStore implements RestTimerStore {
   Future<void> clear() async {
     saved = null;
     clears++;
+  }
+}
+
+/// Origen de datos del respaldo falso: devuelve las tablas que se le den.
+class FakeBackupDataSource implements BackupDataSource {
+  int version = 5;
+  Map<String, List<BackupRow>> tables = {
+    'exercise': [
+      {'id': 'e1', 'name': 'Press'},
+    ],
+    'workout_set': [
+      {'id': 's1', 'reps': 8},
+      {'id': 's2', 'reps': 6},
+    ],
+  };
+
+  /// Si se asigna, `dumpTables` lanza esto.
+  Exception? failure;
+
+  /// Si se asigna, `dumpTables` espera a que se complete (lectura lenta).
+  Completer<void>? gate;
+  int dumps = 0;
+
+  @override
+  Future<int> schemaVersion() async => version;
+
+  @override
+  Future<Map<String, List<BackupRow>>> dumpTables() async {
+    dumps++;
+    await gate?.future;
+    if (failure != null) throw failure!;
+    return tables;
+  }
+}
+
+/// Almacén de respaldos en memoria: guarda lo que se escribe.
+class MemoryBackupStore implements BackupStore {
+  final files = <String, List<int>>{};
+  String? lastName;
+
+  @override
+  Future<String> write(String fileName, List<int> bytes) async {
+    files
+      ..clear()
+      ..[fileName] = bytes;
+    lastName = fileName;
+    return '/tmp/backups/$fileName';
   }
 }

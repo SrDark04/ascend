@@ -18,6 +18,9 @@ Future<AppFakes> openProfile(
 }
 
 Future<void> tapVersion(WidgetTester t, AppFakes f, int times) async {
+  // La lista crece con cada ajuste nuevo: la versión puede quedar abajo.
+  await t.ensureVisible(find.text('Versión'));
+  await t.pumpAndSettle();
   for (var i = 0; i < times; i++) {
     await t.tap(find.text('Versión'));
     await t.pump(const Duration(milliseconds: 50));

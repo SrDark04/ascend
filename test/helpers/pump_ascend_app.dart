@@ -6,6 +6,7 @@ import 'package:ascend/app/providers.dart';
 import 'package:ascend/domain/common/clock.dart';
 import 'package:ascend/domain/common/units.dart';
 import 'package:ascend/domain/workout/rest_timer.dart';
+import 'package:ascend/features/backup/backup_controller.dart';
 import 'package:ascend/features/exercises/exercise_providers.dart';
 import 'package:ascend/features/workout/rest_timer_controller.dart';
 import 'package:ascend/features/workout/workout_providers.dart';
@@ -33,6 +34,10 @@ class AppFakes {
   final restNotifier = FakeRestNotifier();
   final restAlerts = FakeRestAlerts();
   final restStore = MemoryRestTimerStore();
+
+  /// Origen de datos y almacén del respaldo (falsos).
+  final backupSource = FakeBackupDataSource();
+  final backupStore = MemoryBackupStore();
 
   /// Descanso «recuperado» al arrancar (como tras un cierre forzado).
   RestTimer? initialRest;
@@ -96,6 +101,8 @@ extension PumpAscendApp on WidgetTester {
           restAlertsProvider.overrideWithValue(f.restAlerts),
           restTimerStoreProvider.overrideWithValue(f.restStore),
           initialRestTimerProvider.overrideWithValue(f.initialRest),
+          backupDataSourceProvider.overrideWithValue(f.backupSource),
+          backupStoreProvider.overrideWithValue(f.backupStore),
           initialWeightUnitProvider.overrideWithValue(f.initialUnit),
           exerciseSeedSourceProvider.overrideWithValue(f.seedSource),
           exerciseGuideSourceProvider.overrideWithValue(f.guideSource),

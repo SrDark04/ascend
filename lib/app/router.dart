@@ -1,4 +1,5 @@
 import 'package:ascend/app/app_config.dart';
+import 'package:ascend/features/backup/backup_screen.dart';
 import 'package:ascend/features/diagnostics/design_system_screen.dart';
 import 'package:ascend/features/diagnostics/diagnostics_screen.dart';
 import 'package:ascend/features/exercises/exercise_form_screen.dart';
@@ -30,6 +31,7 @@ abstract final class AppRoutes {
   static const progress = '/progress';
   static const profile = '/profile';
   static const restAlerts = '/profile/rest-alerts';
+  static const backup = '/profile/backup';
   static const diagnostics = '/profile/diagnostics';
   static const designSystem = '/profile/diagnostics/design-system';
   static const levelGallery = '/profile/diagnostics/levels';
@@ -134,6 +136,10 @@ GoRouter buildRouter(AppConfig config, {String? initialLocation}) {
                   GoRoute(
                     path: 'rest-alerts',
                     builder: (_, _) => const RestAlertsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'backup',
+                    builder: (_, _) => const BackupScreen(),
                   ),
                   GoRoute(
                     path: 'diagnostics',

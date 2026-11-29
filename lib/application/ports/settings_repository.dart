@@ -13,4 +13,8 @@ abstract interface class SettingsRepository {
   /// (se muestra una sola vez; después se ofrece desde Perfil).
   Future<bool> loadRestPermissionPrompted();
   Future<void> saveRestPermissionPrompted({required bool shown});
+
+  /// Cuándo se generó el último respaldo (UTC), o `null` si nunca.
+  Future<DateTime?> loadLastBackupAt();
+  Future<void> saveLastBackupAt(DateTime when);
 }
