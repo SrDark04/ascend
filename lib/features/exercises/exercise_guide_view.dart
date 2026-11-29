@@ -1,3 +1,4 @@
+import 'package:ascend/domain/exercises/body_muscle.dart';
 import 'package:ascend/domain/exercises/exercise.dart';
 import 'package:ascend/domain/exercises/exercise_guide.dart';
 import 'package:ascend/features/exercises/exercise_l10n.dart';
@@ -10,10 +11,19 @@ import 'package:flutter/material.dart';
 
 /// Ilustración y guía de técnica de un ejercicio (1.1b).
 class ExerciseGuideView extends StatelessWidget {
-  const new({required this.exercise, required this.catalog, super.key});
+  const new({
+    required this.exercise,
+    required this.catalog,
+    super.key,
+    this.muscleNames = const {},
+  });
 
   final Exercise exercise;
   final ExerciseGuideCatalog catalog;
+
+  /// Nombre de cada músculo por id (para describir la imagen al lector de
+  /// pantalla).
+  final Map<String, String> muscleNames;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +32,13 @@ class ExerciseGuideView extends StatelessWidget {
     final colors = context.ascendColors;
     final pattern = catalog.patternFor(exercise.id);
     final guide = catalog.guideFor(exercise.id);
+    final primary = BodyMuscle.fromIds(exercise.primaryMuscleIds);
+    final secondary = BodyMuscle.fromIds(exercise.secondaryMuscleIds)
+        .difference(primary);
+    String names(Iterable<String> ids) =>
+        [for (final id in ids) ?muscleNames[id]].join(', ');
+    final primaryNames = names(exercise.primaryMuscleIds);
+    final secondaryNames = names(exercise.secondaryMuscleIds);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -35,13 +52,27 @@ class ExerciseGuideView extends StatelessWidget {
                   child: MovementIllustration(
                     pattern: pattern,
                     equipment: exercise.equipment,
-                    semanticLabel: l10n.illustrationSemantics(
-                      l10n.movementPatternName(pattern),
-                    ),
+                    primary: primary,
+                    secondary: secondary,
+                    semanticLabel: [
+                      l10n.illustrationSemantics(
+                        l10n.movementPatternName(pattern),
+                      ),
+                      if (primaryNames.isNotEmpty)
+                        l10n.illustrationMusclesPrimary(primaryNames),
+                      if (secondaryNames.isNotEmpty)
+                        l10n.illustrationMusclesSecondary(secondaryNames),
+                      if (catalog.isApproximate(exercise.id))
+                        l10n.illustrationApproximate,
+                    ].join(' '),
                     startLabel: l10n.illustrationStart,
                     endLabel: l10n.illustrationEnd,
                   ),
                 ),
+                if (primary.isNotEmpty || secondary.isNotEmpty) ...[
+                  const SizedBox(height: AscendSpacing.sm),
+                  _MuscleLegend(showSecondary: secondary.isNotEmpty),
+                ],
                 const SizedBox(height: AscendSpacing.sm),
                 ExcludeSemantics(
                   child: Text(
@@ -50,6 +81,17 @@ class ExerciseGuideView extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
+                if (catalog.isApproximate(exercise.id)) ...[
+                  const SizedBox(height: AscendSpacing.xs),
+                  Text(
+                    l10n.illustrationApproximate,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colors.textMuted,
+                      fontStyle: FontStyle.italic,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ],
             ),
           ),
@@ -228,6 +270,51 @@ class _Notice extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Leyenda de los colores de la ilustración. Es decorativa: el lector de
+/// pantalla ya recibe los músculos en la descripción de la imagen.
+class _MuscleLegend extends StatelessWidget {
+  const new({required this.showSecondary});
+
+  final bool showSecondary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final accent = context.ascendColors.primaryText;
+
+    Widget item(String label, {required bool solid}) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 14,
+          height: 14,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: accent.withValues(alpha: solid ? 0.95 : 0.4),
+            border: solid ? null : Border.all(color: accent),
+          ),
+        ),
+        const SizedBox(width: AscendSpacing.xs),
+        Text(label, style: theme.textTheme.bodySmall),
+      ],
+    );
+
+    return ExcludeSemantics(
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: AscendSpacing.lg,
+        runSpacing: AscendSpacing.xs,
+        children: [
+          item(l10n.illustrationLegendPrimary, solid: true),
+          if (showSecondary)
+            item(l10n.illustrationLegendSecondary, solid: false),
+        ],
       ),
     );
   }

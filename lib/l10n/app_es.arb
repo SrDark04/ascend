@@ -1926,5 +1926,91 @@
         "type": "String"
       }
     }
+  },
+  "illustrationMusclesPrimary": "Músculos principales: {names}.",
+  "@illustrationMusclesPrimary": {
+    "description": "Guía de técnica: músculos iluminados (1.7).",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "illustrationMusclesSecondary": "Secundarios: {names}.",
+  "@illustrationMusclesSecondary": {
+    "description": "Guía de técnica: músculos iluminados (1.7).",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "illustrationLegendPrimary": "Principal",
+  "@illustrationLegendPrimary": {
+    "description": "Guía de técnica: músculos iluminados (1.7)."
+  },
+  "illustrationLegendSecondary": "Secundario",
+  "@illustrationLegendSecondary": {
+    "description": "Guía de técnica: músculos iluminados (1.7)."
+  },
+  "patternInvertedRow": "Remo invertido (bajo la barra)",
+  "@patternInvertedRow": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternFacePull": "Face pull",
+  "@patternFacePull": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternWristCurl": "Flexión de muñeca",
+  "@patternWristCurl": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternWristRoller": "Rodillo de muñeca",
+  "@patternWristRoller": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternPinchHold": "Agarre de pinza (isométrico)",
+  "@patternPinchHold": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternKickbackStanding": "Patada de glúteo de pie",
+  "@patternKickbackStanding": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternKickbackQuadruped": "Patada de glúteo en cuadrupedia",
+  "@patternKickbackQuadruped": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternDeadBug": "Dead bug",
+  "@patternDeadBug": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternSuperman": "Superman",
+  "@patternSuperman": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternTurkishGetUp": "Levantamiento turco",
+  "@patternTurkishGetUp": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternLyingLegRaise": "Elevación de piernas tumbado",
+  "@patternLyingLegRaise": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternHollowHold": "Posición hueca (isométrico)",
+  "@patternHollowHold": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternBirdDog": "Pájaro-perro",
+  "@patternBirdDog": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "patternLSit": "L-sit (isométrico)",
+  "@patternLSit": {
+    "description": "Guía de técnica (1.8)."
+  },
+  "illustrationApproximate": "Ilustración aproximada: el movimiento real de este ejercicio es algo distinto.",
+  "@illustrationApproximate": {
+    "description": "Guía de técnica (1.8)."
   }
 }

@@ -93,8 +93,9 @@ def solve_front(k):
 # props: floor | bench(x0,x1,y) | seat(x0,x1,y) | bar(y) (barra fija) | pad(x0,x1,y)
 # anchor: punto de la polea/banda (para equipo polea/banda)
 P = {}
-def pat(name, view, start, end, props=(), anchor=None, label=''):
-    P[name] = dict(view=view, start=start, end=end, props=list(props), anchor=anchor, label=label)
+def pat(name, view, start, end, props=(), anchor=None, label='', wrist=0):
+    # wrist: barrido (grados) de la muñeca; mueve solo la mano, no el antebrazo.
+    P[name] = dict(view=view, start=start, end=end, props=list(props), anchor=anchor, label=label, wrist=wrist)
 
 pat('squat', 'side',
     dict(torso=8, ua=25, fa=170, th=0, sh=0),
@@ -202,6 +203,59 @@ pat('pallofPress', 'side',
     dict(torso=0, ua=12, fa=120, th=4, sh=-4),
     dict(torso=0, ua=88, fa=90, th=4, sh=-4), ['floor'], anchor=(.04, .48), label='Antirrotación')
 
+
+# --- Patrones añadidos para cubrir todo el seed (1.8) -----------------------------
+pat('invertedRow', 'side',
+    dict(root='toes', at=(.14, FLOOR - .01), torso=77.7, ua=180, fa=180, th=-77.7, sh=-77.7, foot=-77.7),
+    dict(root='toes', at=(.14, FLOOR - .01), torso=66, ua=95, fa=-138, th=-66, sh=-66, foot=-66),
+    ['floor', ('bar', .5)], label='Remo invertido')
+pat('facePull', 'side',
+    dict(torso=0, ua=88, fa=88, th=0, sh=0),
+    dict(torso=0, ua=-80, fa=120, th=0, sh=0), ['floor'], anchor=(.96, .2), label='Face pull')
+pat('wristCurl', 'side',
+    dict(root='pelvis', at=(.42, .62), torso=30, ua=10, fa=80, th=90, sh=0),
+    dict(root='pelvis', at=(.42, .62), torso=30, ua=10, fa=80, th=90, sh=0),
+    ['floor', ('seat', .24, .52, .66)], label='Flexión de muñeca', wrist=55)
+pat('wristRoller', 'side',
+    dict(torso=0, ua=88, fa=88, th=0, sh=0),
+    dict(torso=0, ua=88, fa=88, th=0, sh=0), ['floor'], label='Rodillo de muñeca', wrist=55)
+pat('pinchHold', 'side',
+    dict(torso=0, ua=3, fa=3, th=0, sh=0),
+    dict(torso=0, ua=3, fa=3, th=0, sh=0), ['floor'], label='Agarre de pinza (isométrico)')
+pat('kickbackStanding', 'side',
+    dict(root='pelvis', at=(.5, .53), torso=12, ua=35, fa=35, th=0, sh=0, thB=0, shB=0),
+    dict(root='pelvis', at=(.5, .53), torso=12, ua=35, fa=35, th=-38, sh=-38, thB=0, shB=0),
+    ['floor'], label='Patada de glúteo de pie')
+pat('kickbackQuadruped', 'side',
+    dict(root='pelvis', at=(.47, .73), torso=73, ua=0, fa=0, th=0, sh=-90, foot=-90, thB=0, shB=-90, footB=-90),
+    dict(root='pelvis', at=(.47, .73), torso=73, ua=0, fa=0, th=-95, sh=-175, foot=-175, thB=0, shB=-90, footB=-90),
+    ['floor'], label='Patada de glúteo en cuadrupedia')
+pat('deadBug', 'side',
+    dict(root='pelvis', at=(.55, .86), torso=-88, ua=180, fa=180, th=180, sh=-90),
+    dict(root='pelvis', at=(.55, .86), torso=-88, ua=-100, fa=-100, uaB=180, faB=180, th=180, sh=-90, thB=96, shB=96),
+    ['floor'], label='Dead bug')
+pat('superman', 'side',
+    dict(root='pelvis', at=(.57, .84), torso=-88, ua=-92, fa=-92, th=92, sh=92, foot=90),
+    dict(root='pelvis', at=(.57, .84), torso=-80, ua=-108, fa=-110, th=108, sh=112, foot=112),
+    ['floor'], label='Superman')
+pat('turkishGetUp', 'side',
+    dict(root='pelvis', at=(.55, .86), torso=-88, ua=180, fa=180, uaB=-72, faB=-60, th=135, sh=30, thB=92, shB=92),
+    dict(torso=0, ua=150, fa=165, uaB=8, faB=8, th=0, sh=0), ['floor'], label='Levantamiento turco')
+pat('lyingLegRaise', 'side',
+    dict(root='pelvis', at=(.55, .86), torso=-88, ua=88, fa=88, th=94, sh=94),
+    dict(root='pelvis', at=(.55, .86), torso=-88, ua=88, fa=88, th=172, sh=172), ['floor'], label='Elevación de piernas tumbado')
+pat('hollowHold', 'side',
+    dict(root='pelvis', at=(.55, .86), torso=-72, ua=-100, fa=-100, th=100, sh=100),
+    dict(root='pelvis', at=(.55, .86), torso=-72, ua=-100, fa=-100, th=100, sh=100), ['floor'], label='Posición hueca (isométrico)')
+pat('birdDog', 'side',
+    dict(root='pelvis', at=(.47, .73), torso=73, ua=0, fa=0, th=0, sh=-90, foot=-90, thB=0, shB=-90, footB=-90),
+    dict(root='pelvis', at=(.47, .73), torso=73, ua=0, fa=0, uaB=90, faB=90, th=-95, sh=-95, foot=-95, thB=0, shB=-90, footB=-90),
+    ['floor'], label='Pájaro-perro')
+pat('lSit', 'side',
+    dict(root='hands', at=(.5, .55), torso=0, ua=0, fa=0, th=90, sh=90, foot=90),
+    dict(root='hands', at=(.5, .55), torso=0, ua=0, fa=0, th=90, sh=90, foot=90),
+    [('bars', .55)], label='L-sit (isométrico)')
+
 # --- Vista previa ------------------------------------------------------------
 BONES = [('neck', 'pelvis'), ('shoulderX', 'elbowX'), ('elbowX', 'handX'), ('pelvis', 'kneeX'),
          ('kneeX', 'ankleX'), ('ankleX', 'toeX'), ('neck', 'shoulderX'), ('pelvis', 'hipX'), ('hipX', 'kneeX')]
@@ -289,8 +343,9 @@ def emit_dart(path):
             pts = pose(name, which)
             frames.append('[' + ', '.join(fmt(pts[j]) for j in joints) + ']')
         anchor = 'null' if not p['anchor'] else fmt(p['anchor'])
+        wrist = f"    wrist: {p['wrist']},\n" if p.get('wrist') else ''
         out.append(f"  MovementPattern.{name}: _PatternData(\n    front: {str(p['view'] == 'front').lower()},\n"
-                   f"    start: {frames[0]},\n    end: {frames[1]},\n    props: [{', '.join(props)}],\n    anchor: {anchor},\n  ),")
+                   f"    start: {frames[0]},\n    end: {frames[1]},\n    props: [{', '.join(props)}],\n    anchor: {anchor},\n{wrist}  ),")
     out.append('};')
     path.write_text('\n'.join(out) + '\n')
 

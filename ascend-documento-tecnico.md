@@ -1050,6 +1050,35 @@ Tabs:
 > - Antes de instalarla en `prod`: exportar un respaldo desde Ascend (§5.6) y guardarlo fuera
 >   del teléfono.
 
+> **[Cambio 2026-11-29 — mejora de las ilustraciones: maniquí con músculos iluminados]**
+> - Las figuras de palitos pasan a un **maniquí con volumen** (tronco, cabeza, brazos y piernas
+>   con contorno y relleno, lado lejano atenuado) que sigue siendo vectorial, animado entre las
+>   dos posturas del patrón y sin red. Las posturas (`tool/illustrations/poses.py`) no cambian.
+> - **Músculos iluminados según el ejercicio:** los principales en rojo intenso y los
+>   secundarios más suaves y con contorno. Salen de los músculos del ejercicio (seed y
+>   propios) mediante `BodyMuscle`, así que valen para los 290 ejercicios sin dibujar nada
+>   más. Hay leyenda (Principal / Secundario) y la descripción para el lector de pantalla
+>   nombra los músculos: el significado no depende solo del color.
+> - **Decisión de contenido:** no se usan ilustraciones, GIFs ni APIs de terceros. Las APIs
+>   (ExerciseDB, MuscleWiki) exigen red, y los paquetes de tiendas, Workout Labs (de pago) y
+>   Everkinetic (CC BY-SA, sin verificar) no encajan con un repo público y una app sin red.
+>   Las fotos de `free-exercise-db` (Unlicense) quedaron descartadas por su procedencia poco
+>   documentada y por ser estáticas.
+> - Sin cambios de esquema.
+
+> **[Cambio 2026-11-29 — todos los ejercicios del seed tienen maniquí (47 patrones)]**
+> - Antes: 267/290 con ilustración; los 23 restantes se habían dejado sin ella a propósito
+>   («mejor nada que una engañosa»). Ahora: **290/290**.
+> - **14 patrones nuevos:** remo invertido, face pull, flexión de muñeca, rodillo de muñeca,
+>   agarre de pinza, patada de glúteo (de pie y en cuadrupedia), dead bug, superman,
+>   levantamiento turco, elevación de piernas tumbado, posición hueca, pájaro-perro y L-sit.
+>   Los de antebrazo mueven solo la **muñeca** (barrido de la mano), no el antebrazo.
+> - **5 ilustraciones aproximadas** (plancha de Copenhague, levantamiento turco, molino, halo y
+>   rotación de tronco en máquina): se parecen pero no son exactamente ese movimiento. La ficha
+>   lo dice («Ilustración aproximada…») y el lector de pantalla también.
+> - Siguen sin ilustración los **ejercicios propios** (no tienen patrón asignado); las **guías
+>   de texto** siguen en 59/290 (se amplían por fases).
+
 ## 8. Métricas y gráficas
 
 Reglas (skill `dataviz`): una serie protagonista en rojo, contexto en grises; ejes y cuadrículas tenues; etiquetas directas en vez de leyendas; tooltips con valor + fecha; mismas reglas en claro y oscuro; cada gráfica con un **«¿Qué significa esto?»** desplegable.

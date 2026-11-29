@@ -52,6 +52,20 @@ extension ExerciseL10n on AppLocalizations {
     MovementPattern.swing => patternSwing,
     MovementPattern.carry => patternCarry,
     MovementPattern.pallofPress => patternPallofPress,
+    MovementPattern.invertedRow => patternInvertedRow,
+    MovementPattern.facePull => patternFacePull,
+    MovementPattern.wristCurl => patternWristCurl,
+    MovementPattern.wristRoller => patternWristRoller,
+    MovementPattern.pinchHold => patternPinchHold,
+    MovementPattern.kickbackStanding => patternKickbackStanding,
+    MovementPattern.kickbackQuadruped => patternKickbackQuadruped,
+    MovementPattern.deadBug => patternDeadBug,
+    MovementPattern.superman => patternSuperman,
+    MovementPattern.turkishGetUp => patternTurkishGetUp,
+    MovementPattern.lyingLegRaise => patternLyingLegRaise,
+    MovementPattern.hollowHold => patternHollowHold,
+    MovementPattern.birdDog => patternBirdDog,
+    MovementPattern.lSit => patternLSit,
   };
 
   String muscleRegionName(MuscleRegion r) => switch (r) {

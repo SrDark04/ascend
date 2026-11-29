@@ -1,3 +1,4 @@
+import 'package:ascend/domain/exercises/body_muscle.dart';
 import 'package:ascend/domain/exercises/exercise.dart';
 import 'package:ascend/features/exercises/exercise_form_screen.dart';
 import 'package:ascend/features/exercises/exercise_library_screen.dart';
@@ -231,6 +232,33 @@ void main() {
     await scrollTo(t, find.text('Errores comunes'));
     await scrollTo(t, find.textContaining('Orientativo'));
     expect(find.text('Guía en preparación'), findsNothing);
+  });
+
+  testWidgets('la ilustración ilumina los músculos y los describe', (t) async {
+    final handle = t.ensureSemantics();
+    await openLibrary(t);
+    await search(t, 'press de banca con barra');
+    await t.tap(find.text('Press de banca con barra'));
+    await t.pumpAndSettle();
+
+    final illustration = t.widget<MovementIllustration>(
+      find.byType(MovementIllustration),
+    );
+    expect(illustration.primary, {BodyMuscle.chest});
+    expect(illustration.secondary, {BodyMuscle.frontDelt, BodyMuscle.triceps});
+    // Leyenda visible (no depende solo del color) y descripción completa.
+    expect(find.text('Principal'), findsOneWidget);
+    expect(find.text('Secundario'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        RegExp(
+          r'Ilustración del movimiento.*Músculos principales: Pecho\. '
+          'Secundarios: .*Deltoide anterior.*',
+        ),
+      ),
+      findsOneWidget,
+    );
+    handle.dispose();
   });
 
   testWidgets('sin guía escrita muestra «Guía en preparación»', (t) async {

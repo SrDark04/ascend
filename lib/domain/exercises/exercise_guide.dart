@@ -36,7 +36,21 @@ enum MovementPattern {
   hipExtension,
   swing,
   carry,
-  pallofPress;
+  pallofPress,
+  invertedRow,
+  facePull,
+  wristCurl,
+  wristRoller,
+  pinchHold,
+  kickbackStanding,
+  kickbackQuadruped,
+  deadBug,
+  superman,
+  turkishGetUp,
+  lyingLegRaise,
+  hollowHold,
+  birdDog,
+  lSit;
 
   static MovementPattern? fromName(String? name) {
     for (final p in values) {
@@ -69,6 +83,7 @@ final class ExerciseGuideCatalog {
     required this.version,
     required this.patterns,
     required this.guides,
+    this.approximate = const {},
   });
 
   /// Lee `assets/guides/exercise_guides_es.json`. Lanza [FormatException]
@@ -108,10 +123,15 @@ final class ExerciseGuideCatalog {
         safety: value['safety'] as String?,
       );
     }
+    final rawApprox = json['approximate'] ?? const <Object?>[];
+    if (rawApprox is! List || rawApprox.any((e) => e is! String)) {
+      throw const FormatException('«approximate» debe ser una lista de ids');
+    }
     return ExerciseGuideCatalog(
       version: version,
       patterns: Map.unmodifiable(patterns),
       guides: Map.unmodifiable(guides),
+      approximate: Set.unmodifiable(rawApprox.cast<String>()),
     );
   }
 
@@ -124,6 +144,12 @@ final class ExerciseGuideCatalog {
   final int version;
   final Map<String, MovementPattern> patterns;
   final Map<String, ExerciseGuide> guides;
+
+  /// Ejercicios cuya ilustración es solo una aproximación (el patrón se
+  /// parece, pero no es exactamente ese movimiento).
+  final Set<String> approximate;
+
+  bool isApproximate(String exerciseId) => approximate.contains(exerciseId);
 
   MovementPattern? patternFor(String exerciseId) => patterns[exerciseId];
   ExerciseGuide? guideFor(String exerciseId) => guides[exerciseId];

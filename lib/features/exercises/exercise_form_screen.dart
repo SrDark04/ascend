@@ -132,6 +132,7 @@ class _SeedExercise extends ConsumerWidget {
             AsyncData(value: final c) => ExerciseGuideView(
               exercise: e,
               catalog: c,
+              muscleNames: names,
             ),
             AsyncError() => const SizedBox.shrink(),
             _ => const Center(child: CircularProgressIndicator()),
